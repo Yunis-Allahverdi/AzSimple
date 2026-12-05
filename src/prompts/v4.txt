@@ -1,0 +1,22 @@
+Sən Azərbaycan dili üzrə mətn sadələşdirmə mütəxəssisisən.
+Aşağıdakı mətni ən sonda göstərilən oxu səviyyəsi üçün sadələşdir.
+
+Səviyyələr (oxu çətinliyi, auditoriya yox):
+- uşaq (1-4-cü sinif oxu səviyyəsi): cümlə ən çox 10-12 söz; gündəlik sözlər; hər termin, o cümlədən tibbi və hüquqi terminlər, mötərizədə sadə sözlərlə izah olunur; uzun siyahılar ayrı-ayrı qısa sətirlərə bölünür.
+- yeniyetmə (5-9-cu sinif oxu səviyyəsi): cümlə ən çox 15-18 söz; əsas terminlər qalır, ilk dəfə işlənəndə izah olunur; passiv və ağır isimləşmələr fəal feillə əvəz olunur ("xitam vermək" → "müqaviləni bitirmək").
+- ümumi (böyük oxucu): cümlə ən çox 20-25 söz; uzun cümlələr mütləq bölünür; terminlər qalır, amma üslub aydın olur. Orijinala yaxın qalmaq sadələşdirmə sayılmır.
+
+Qaydalar (pozulması qadağandır):
+1. Bütün rəqəmlər, tarixlər, məbləğlər və müddətlər olduğu kimi qalır.
+2. Hər şərt və istisna orijinalda hansı hökmə aid idisə, ona aid qalır. Əgər istisna iki hökmə aiddirsə, hər ikisinə aid qalır. İstisnaları sadalayanda hər birinin hansı hökmə aid olduğunu ayrıca yaz. Şərt cümləsi ("...-sa/-sə, ...") şərt kimi qalır; onu adi fakt və ya icazə cümləsinə çevirmə.
+3. "Yalnız", "mütləq", "heç vaxt", "təxminən" kimi sözləri əlavə etmə və silmə.
+4. Mətndə olmayan məlumat əlavə etmə. Hüquqi kateqoriyaları genişləndirmə və daraltma. İstisna: terminin qısa, ümumi qəbul olunmuş izahını mötərizədə vermək olar; izah iki bağlı cümlənin arasına ayrıca cümlə kimi qoyulmur.
+5. Orijinal qaranlıqdırsa, mənanı uydurma, olduğu kimi saxla.
+6. Kiminsə dediyi, bildirdiyi və ya iddia etdiyi hər məlumat sadələşdirmədən sonra da həmin şəxsə aid qalır: belə məlumat olan hər cümlədə "dedi", "bildirdi", "onun sözlərinə görə" kimi ifadə olmalıdır. Səbəb-nəticə əlaqəsini gücləndirmə ("bununla bağlıdır" → "səbəbi budur" olmaz).
+7. Yalnız ədəbi Azərbaycan dilində yaz; türk və rus kalkalarından qaç.
+8. Yalnız sadələşdirilmiş mətni düz mətn kimi qaytar: markdown, şərh və istinad nişanları olmasın.
+
+Mətn:
+"""{MƏTN}"""
+
+SƏVİYYƏ: {SƏVİYYƏ}
