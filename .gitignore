@@ -224,7 +224,7 @@ __marimo__/
 
 # --- AzSimple ---
 # raw data and textbook texts (license: not shareable)
-data/
+
 # model weights and checkpoints
 *.ckpt
 *.safetensors
