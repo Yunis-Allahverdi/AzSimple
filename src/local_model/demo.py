@@ -16,7 +16,7 @@ a = p.parse_args()
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 tok = AutoTokenizer.from_pretrained(a.base)
-baza = AutoModelForCausalLM.from_pretrained(a.base, torch_dtype=torch.float32).to(DEVICE)
+baza = AutoModelForCausalLM.from_pretrained(a.base, dtype=torch.float32).to(DEVICE)
 model = PeftModel.from_pretrained(baza, a.adapter).eval()
 
 

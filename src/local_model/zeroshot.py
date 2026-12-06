@@ -21,7 +21,7 @@ torch.manual_seed(42)
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 tok = AutoTokenizer.from_pretrained(a.model)
 model = AutoModelForCausalLM.from_pretrained(
-    a.model, torch_dtype=torch.bfloat16 if DEVICE == "cuda" else torch.float32).to(DEVICE).eval()
+    a.model, dtype=torch.bfloat16 if DEVICE == "cuda" else torch.float32).to(DEVICE).eval()
 PROMPT = open(a.prompt, encoding="utf-8").read()
 assert "{MƏTN}" in PROMPT and "{SƏVİYYƏ}" in PROMPT, "prompt-da boş yerlər tapılmadı"
 
