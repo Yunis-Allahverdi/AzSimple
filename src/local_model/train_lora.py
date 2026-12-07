@@ -1,18 +1,15 @@
 """LoRA fine-tune (smoke test və tam öyrətmə üçün eyni skript).
 
-Data (JSONL), iki format qəbul olunur:
-  1) {"text": ..., "level": "uşaq", "simple": "..."}                       (bir sətir = bir nümunə)
-  2) ortaq format: {"text": ..., "simple": {"usaq": ..., "yeniyetme": ..., "umumi": ...}}
-     (hər boş olmayan səviyyə ayrıca nümunə olur)
+Data (JSONL): hər sətir bir nümunədir, Hissə 2-nin formatı {id, domain, level, text, simple}.
+level: "uşaq" / "yeniyetmə" / "ümumi" (və ya usaq / yeniyetme / umumi).
+Öyrətmə prompt-u (Hissə 2 ilə razılaşdırılıb, 7 dek): "Mətni {səviyyə} səviyyəsi üçün sadələşdir:\n{mətn}".
+Zero-shot və benchmark isə v4 prompt ilə (zeroshot.py).
 
 Smoke test (CPU):
   python src/local_model/train_lora.py --model Qwen/Qwen2.5-0.5B-Instruct \
       --train src/local_model/smoke_3.jsonl --epochs 30 --lr 1e-3 --batch_size 1 --grad_accum 1 \
       --r 8 --alpha 16 --warmup 0 --run runs/lora_smoke_cpu
-Tam öyrətmə (GPU, 20GB slice):
-  python src/local_model/train_lora.py --model Qwen/Qwen2.5-3B-Instruct \
-      --train data/parallel_v1_train.jsonl --dev data/parallel_v1_dev.jsonl \
-      --epochs 2 --batch_size 4 --grad_accum 4 --max_len 1024 --grad_ckpt --run runs/lora_qwen3b_v1
+Tam öyrətmə (GPU, 20GB slice): sbatch src/local_model/train.sbatch
 Kəsilsə, eyni əmrə --resume əlavə et: son checkpoint-dən davam edir.
 """
 import argparse, glob, json, math, os, random, time
@@ -29,7 +26,7 @@ p.add_argument("--model", default="Qwen/Qwen2.5-0.5B-Instruct")
 p.add_argument("--train", required=True)
 p.add_argument("--dev", default=None)
 p.add_argument("--run", required=True)
-p.add_argument("--epochs", type=int, default=2)
+p.add_argument("--epochs", type=int, default=3)
 p.add_argument("--lr", type=float, default=2e-4)
 p.add_argument("--batch_size", type=int, default=4)
 p.add_argument("--grad_accum", type=int, default=4, help="effektiv batch = batch_size x grad_accum")
@@ -64,16 +61,14 @@ model.print_trainable_parameters()
 
 # ---------- data ----------
 def oxu(yol):
-    """JSONL -> [(text, level, simple)] siyahısı."""
+    """JSONL -> [(text, level, simple)] siyahısı. Səviyyə adı v4/qisa_prompt-dakı kimi olur (uşaq/yeniyetmə/ümumi)."""
     numuneler = []
     for setir in open(yol, encoding="utf-8"):
         q = json.loads(setir)
-        if isinstance(q.get("simple"), dict):
-            for acar, ad in SEVIYYELER.items():
-                if q["simple"].get(acar):
-                    numuneler.append((q["text"], ad, q["simple"][acar]))
-        else:
-            numuneler.append((q["text"], q["level"], q["simple"]))
+        level = SEVIYYELER.get(q["level"], q["level"])  # "usaq" -> "uşaq"
+        assert level in SEVIYYELER.values(), f"naməlum səviyyə: {q['level']} ({q.get('id')})"
+        assert isinstance(q["simple"], str), f"simple mətn olmalıdır ({q.get('id')})"
+        numuneler.append((q["text"], level, q["simple"]))
     return numuneler
 
 

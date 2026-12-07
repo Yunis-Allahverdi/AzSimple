@@ -15,7 +15,8 @@
 | `data/pilot_19.jsonl` | Eyni 19 mətn ortaq JSONL formatında (id: `law_001`…`law_015`, `bank_001`…`bank_004`) |
 | `src/prompts/v4.txt` | Ortaq prompt (zero-shot üçün) |
 
-Öyrətmə datası Hissə 2-dən (parallel_v1.jsonl), gold test set Həftə 2-də gələcək.
+Öyrətmə datası Hissə 2-dən: `data/train/{train,val,test}.jsonl`, format `{id, domain, level, text, simple}`.
+Smoke data (19 mətn, ~57 cüt) hazırdır; 500+ cüt 8 dek, tam train/val/test 12 dek. Ümumi həcm ~3.000 cüt (pulsuz Gemini kvotası; 10k minimumundan az — məqalədə əsaslandırılır), ona görə 3 epoch.
 
 ## Run-lar (`runs/`)
 | Run | Nə edir | Nəticə |
@@ -62,14 +63,13 @@ GPU serverində torch CUDA 12.8 build ilə: `pip install torch --index-url https
 
 ## LoRA parametrləri (smoke test)
 `r=8, lora_alpha=16, lora_dropout=0.05, target_modules=q/k/v/o_proj, lr=1e-3, AdamW`.
-Öyrətmədə qısa təlimat işlənir: `Mətni {səviyyə} səviyyəsi üçün sadələşdir:\n{mətn}`.
-Son format Hissə 2 ilə razılaşdırılacaq.
+Öyrətmədə qısa təlimat işlənir: `Mətni {səviyyə} səviyyəsi üçün sadələşdir:\n{mətn}` (Hissə 2 ilə razılaşdırılıb, 7 dek). Zero-shot və benchmark v4 ilə.
 
 ## Tam öyrətmə (GPU)
 `train_lora.py` həm smoke test, həm tam öyrətmə üçündür: batch + gradient accumulation, max_len kəsmə,
 dev loss (hər epoch), hər `--save_every` addımda checkpoint (adapter + optimizer + scheduler + RNG),
 `--resume` ilə kəsildiyi yerdən davam (CPU-da yoxlanılıb: kəsilib-davam edən run fasiləsiz run ilə eyni nəticəni verir).
-Ortaq JSONL formatını (`simple: {usaq, yeniyetme, umumi}`) birbaşa qəbul edir.
+Hissə 2-nin train formatını (`{id, domain, level, text, simple}`) oxuyur; nested format train üçün işlədilmir (filtr yoxdur).
 Slurm: `sbatch src/local_model/train.sbatch` (kəsilsə: `RESUME=--resume sbatch ...`).
 
 ## Demo
