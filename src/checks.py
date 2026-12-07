@@ -24,6 +24,14 @@ PROTECTED_WORDS = {
     "-dək": r"dək\b",  # "2027-dək", "ilədək", "... a dək"
 }
 
+# Əlavə edilməsi qadağan olan sözlər (prompt qaydası 3): orijinalda yoxdursa, çıxışda da olmamalıdır
+NO_ADD_WORDS = {
+    "yalnız": r"yalnız",
+    "mütləq": r"mütləq",
+    "heç vaxt": r"heç vaxt",
+    "təxminən": r"təxminən",
+}
+
 # Rəqəmlər: 16,5 / 3,60 / 2026 / 5.1 kimi formatlar
 NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -76,6 +84,12 @@ def check_level(original, simple, level):
         if re.search(pattern, orig_lower) and not re.search(pattern, out_lower):
             missing_words.append(name)
 
+    # 2b) Əlavə edilmiş qadağan sözlər
+    added_words = []
+    for name, pattern in NO_ADD_WORDS.items():
+        if re.search(pattern, out_lower) and not re.search(pattern, orig_lower):
+            added_words.append(name)
+
     # 3) Uzun cümlələr
     limit = MAX_SENT_WORDS[level]
     long_sentences = 0
@@ -94,6 +108,7 @@ def check_level(original, simple, level):
     return {
         "missing_numbers": missing_numbers,
         "missing_words": missing_words,
+        "added_words": added_words,
         "long_sentences": long_sentences,
         "format_noise": format_noise,
         "attribution_ok": attribution_ok,
@@ -114,6 +129,8 @@ def level_problems(c):
         probs.append("rəqəm=" + ",".join(c["missing_numbers"]))
     if c["missing_words"]:
         probs.append("söz=" + ",".join(c["missing_words"]))
+    if c.get("added_words"):
+        probs.append("əlavə=" + ",".join(c["added_words"]))
     if c["long_sentences"]:
         probs.append("uzun=" + str(c["long_sentences"]))
     if c["format_noise"]:

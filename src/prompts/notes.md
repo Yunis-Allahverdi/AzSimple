@@ -18,7 +18,9 @@ Bu fayl sadələşdirmə prompt-unun necə inkişaf etdiyini qeyd edir. Məqalə
 | v3 | İstisnaları sadalayanda hər birinin aid olduğu hökm ayrıca yazılır; termin izahı mötərizədə icazəlidir, ayrıca cümlə kimi yox | v2: izah cümləsi iki bağlı cümlənin arasına düşdü, istinad ("Bu səbəbə görə") pozuldu |
 | v4 | Şərt cümləsi şərt kimi qalır; "təxminən" qorunan sözlərə əlavə olundu; **sitatın kimə aid olduğu qaydası**; səbəb-nəticəni gücləndirmə qadağası | v3: xəbərdə iddia fakta çevrildi (3 səviyyənin hamısında); bankda şərt icazəyə çevrildi |
 
-**Hazırkı final: v4** (`src/prompts/v4.txt`)
+| v5 (sınaq, rədd edildi) | Bir sorğuda 3 səviyyə, JSON çıxış; sonradan "qayda 0: məlumat atılmır" əlavə olundu (sınanmayıb) | Pulsuz kvota: gündə 500 sorğu; v4 ilə bir bənd = 3 sorğu |
+
+**Hazırkı final: v4** (`src/prompts/v4.txt`). v5 kodda saxlanılır (`--prompt v5`), datasetdə istifadə olunmur.
 
 ## Test 1 — v1, Əmək Məcəlləsi, maddə 15-16 (real, ~500 söz)
 
@@ -68,6 +70,30 @@ Tapıntılar:
 
 **Nəticə: v4 final.**
 
+## Pilot generasiya — v4 və v5, Gemini API (6 dek)
+
+Model: `gemini-3.1-flash-lite`, temperature 0.3. Mənbə: 19 real paraqraf (Əmək Məcəlləsi m.15–16 — 15, Unibank 5.1–5.4 — 4). Pipeline: `src/generate.py`, yoxlama: `src/checks.py`.
+
+**Kvota (Free tier, AI Studio):** 3.1 Flash Lite — 15 RPM, 500 RPD; 3.6/3.8 Flash — 20 RPD (istifadəyə yaramır). v4 sürəti: median 22 san/bənd.
+
+| | v4 (3 sorğu/bənd) | v5 (1 sorğu/bənd, 2-ci run) |
+|---|---|---|
+| Uzunluq nisbəti (çıxış/orijinal): uşaq / yeniyetmə / ümumi | 1.13 / 1.17 / 1.22 | 0.85 / 0.91 / 1.00 |
+| Orta cümlə (söz): uşaq / yeniyetmə / ümumi | 8.1 / 13.9 / 13.1 | 7.4 / 11.5 / 14.2 |
+| Uşaq–ümumi oxşarlığı (difflib) | 0.28 | 0.20 |
+| Ciddi avtomatik səhv (16 bənd × 3) | 2 | 6 |
+
+Tapıntılar:
+- ✅ v5-də səviyyələr daha aydın fərqlənir (v4-də ümumi cümlələr yeniyetmədən qısa idi)
+- ❌ v5 sistemli şəkildə ~15% qısaldır və detal atır: `qanun_ca0cdb277c` uşaq — "İnzibati Xətalar Məcəlləsi ilə müəyyən olunmuş hallarda" şərti itdi (v4 saxlamışdı); `qanun_f489096ccc` ümumi — "yalnız" və "üçüncü şəxslərə" əlavə olundu
+- ⚠️ v5 iki dəfə işlədildi (eyni prompt, temperature 0.3) — hər ikisində eyni tendensiya (uzunluq ~0.85). "Qayda 0" sonradan prompt-a əlavə olundu, amma vaxt/kvota səbəbindən sınanmadı
+- ⚠️ v4 bank, uşaq: termin səhv izah olundu ("Kreditin pul dəyəri (valyuta məzənnəsi)") və təkrar cümlə — avtomatik yoxlama tutmur → insan yoxlaması lazımdır
+- ⚠️ "heç bir" itməsi 4/4 halda mənanı dəyişmədi (inkar feildə qalır) → `export_train.py`-da yumşaq yoxlama; "istisna" itməsi isə ciddi qalır
+
+**Qərar: dataset v4 ilə qurulur.** Səbəblər: (1) layihənin tezisi hüquqi şərtlərin itməsini ölçməkdir — omission-lu data ilə fine-tune modeli də şərt atmağa öyrədər; (2) benchmark (Hissə 3) da v4 ilə gedir — bütün layihədə bir prompt; (3) kvota daxilində ~3k cüt (≈1000 bənd) + əsaslandırma kurs tələbinə uyğundur.
+
+Bu müqayisə özü məqalə üçün nəticədir: "bir sorğuda çox səviyyə → kvotaya qənaət, amma omission artır".
+
 ## Səhv taksonomiyası (Hissə 3 benchmark üçün)
 
 Testlərdə real müşahidə olunan səhv növləri:
@@ -93,6 +119,7 @@ Testlərdən çıxan avtomatik yoxlanıla bilən qaydalar:
 - Cümlə uzunluğu: uşaq ≤12, yeniyetmə ≤18, ümumi ≤25 söz
 - Markdown (`**`, `#`) və `[rəqəm]` nişanları yoxdur
 - Orijinalda "bildirib/deyib/sözlərinə görə" varsa, çıxışda da olmalıdır
+- Orijinalda olmayan "yalnız / mütləq / heç vaxt / təxminən" çıxışa əlavə olunmayıb (6 dek, v5 sınağından sonra)
 
 ## Açıq qərarlar (komanda ilə)
 
