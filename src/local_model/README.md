@@ -1,6 +1,6 @@
 # Hissə 5: Lokal model (LoRA fine-tune) və demo
 
-**Məsul:** Fatimə · **Status:** GPU-suz hazırlıq bitib (6 dekabr), GPU mərhələsi gözləyir.
+**Məsul:** Fatimə · **Status:** Həftə 1: hazırlıq + 4 namizədin zero-shot sınağı bitib, model seçilib (6 dekabr). Tam fine-tune komandanın GPU-sunu gözləyir.
 
 ## Məqsəd
 1-3B açıq modeli (Qwen2.5-Instruct) LoRA ilə Azərbaycanca mətn sadələşdirməyə öyrətmək
@@ -15,7 +15,8 @@
 | `data/pilot_19.jsonl` | Eyni 19 mətn ortaq JSONL formatında (id: `law_001`…`law_015`, `bank_001`…`bank_004`) |
 | `src/prompts/v4.txt` | Ortaq prompt (zero-shot üçün) |
 
-Öyrətmə datası Hissə 2-dən (parallel_v1.jsonl), gold test set Həftə 2-də gələcək.
+Öyrətmə datası Hissə 2-dən: `data/train/{train,val,test}.jsonl`, format `{id, domain, level, text, simple}`.
+Smoke data (19 mətn, ~57 cüt) hazırdır; 500+ cüt 8 dek, tam train/val/test 12 dek. Ümumi həcm ~3.000 cüt (pulsuz Gemini kvotası; 10k minimumundan az — məqalədə əsaslandırılır), ona görə 3 epoch.
 
 ## Run-lar (`runs/`)
 | Run | Nə edir | Nəticə |
@@ -25,6 +26,23 @@
 | `lora_smoke_cpu/` | LoRA smoke test: 3 uydurma nümunə, 30 epoch, CPU | Loss 0.063 → 0.002; model kiçik subset-i overfit edə bilir (kod işləyir) |
 
 Hər run-un qovluğunda `params.json` (model, parametrlər, seed, tarix) var.
+
+## Zero-shot namizədlər və model seçimi (6 dek, Colab T4)
+v4 prompt, 19 ortaq mətn × 3 səviyyə, `do_sample=False`, max_new_tokens=512. Çıxışlar: `runs/zeroshot_<model>/`.
+
+| Model | Müşahidə | Markdown (usaq/yen/umumi, /19) |
+|---|---|---|
+| Qwen2.5-1.5B-Instruct (fp16) | Sadələşdirmir: prompt qaydalarını təkrarlayır, halüsinasiya, dil səhvləri | 1 / 5 / 1 |
+| Qwen2.5-3B-Instruct (fp16) | Orijinalı demək olar köçürür, sonda şərh əlavə edir | 16 / 16 / 18 |
+| Llama-3.2-3B-Instruct (fp16) | Orijinalı demək olar eynilə köçürür, format təmiz | 0 / 0 / 0 |
+| gemma-2-2b-it (fp32, eager) | Köçürür, bəzən hissə atır (məna itkisi), `"""` dırnaqları | 0 / 0 / 0 |
+
+Nəticə: heç bir namizəd zero-shot-da Azərbaycanca sadələşdirmir → fine-tune lazımdır.
+Avtomatik "rəqəm itib" yoxlaması (5-9/19) əl ilə təsdiqlənməlidir (köçürən modellərdə də çıxır, şübhəlidir).
+
+**Seçim:** əsas model **Qwen2.5-3B-Instruct** (Team Manual 20GB slice üçün yaddaş ölçüsünü bu model üçün verir; markdown vərdişi fine-tune ilə düzəlir),
+ikinci model **Llama-3.2-3B-Instruct** (ən təmiz format; plan bonusu: 2 lokal modelin müqayisəsi).
+Hər ikisinin fine-tune olunmamış zero-shot nəticəsi baseline kimi istifadə olunur.
 
 ## Oxunaqlılıq göstəriciləri
 - orta cümlə uzunluğu (söz),
@@ -45,14 +63,20 @@ GPU serverində torch CUDA 12.8 build ilə: `pip install torch --index-url https
 
 ## LoRA parametrləri (smoke test)
 `r=8, lora_alpha=16, lora_dropout=0.05, target_modules=q/k/v/o_proj, lr=1e-3, AdamW`.
-Öyrətmədə qısa təlimat işlənir: `Mətni {səviyyə} səviyyəsi üçün sadələşdir:\n{mətn}`.
-Son format Hissə 2 ilə razılaşdırılacaq.
+Öyrətmədə qısa təlimat işlənir: `Mətni {səviyyə} səviyyəsi üçün sadələşdir:\n{mətn}` (Hissə 2 ilə razılaşdırılıb, 7 dek). Zero-shot və benchmark v4 ilə.
+
+## Tam öyrətmə (GPU)
+`train_lora.py` həm smoke test, həm tam öyrətmə üçündür: batch + gradient accumulation, max_len kəsmə,
+dev loss (hər epoch), hər `--save_every` addımda checkpoint (adapter + optimizer + scheduler + RNG),
+`--resume` ilə kəsildiyi yerdən davam (CPU-da yoxlanılıb: kəsilib-davam edən run fasiləsiz run ilə eyni nəticəni verir).
+Hissə 2-nin train formatını (`{id, domain, level, text, simple}`) oxuyur; nested format train üçün işlədilmir (filtr yoxdur).
+Slurm: `sbatch src/local_model/train.sbatch` (kəsilsə: `RESUME=--resume sbatch ...`).
 
 ## Demo
 Gradio: mətn → səviyyə seç → sadə mətn + oxunaqlılıq (əvvəl → sonra). Hazırda smoke-test adapteri ilə işləyir.
 
 ## Növbəti addımlar (GPU)
-1. Qwen2.5-1.5B və 3B zero-shot, 19 mətn × 3 səviyyə → pilot çıxışlar Hissə 3-ə.
+1. Zero-shot pilot çıxışları Hissə 3-ə (İlahə) vermək.
 2. Hissə 2-nin ilk 500-1000 cütü ilə smoke test.
 3. Tam fine-tune (sbatch, checkpoint + resume), gold test üzərində qiymətləndirmə, "GPT-nin %-i".
 
