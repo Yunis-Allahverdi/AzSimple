@@ -44,7 +44,11 @@ a = p.parse_args()
 random.seed(a.seed)
 torch.manual_seed(a.seed)
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-DTYPE = torch.bfloat16 if DEVICE == "cuda" else torch.float32
+# bf16 A100-də; T4 bf16 dəstəkləmir -> fp16 (LoRA qatları peft tərəfindən fp32 saxlanılır)
+if DEVICE == "cuda":
+    DTYPE = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+else:
+    DTYPE = torch.float32
 os.makedirs(a.run, exist_ok=True)
 
 # ---------- model ----------
@@ -145,7 +149,7 @@ def dev_loss():
 
 
 # ---------- öyrətmə ----------
-json.dump({**vars(a), "device": DEVICE, "train_examples": len(train), "dev_examples": len(dev),
+json.dump({**vars(a), "device": DEVICE, "dtype": str(DTYPE), "train_examples": len(train), "dev_examples": len(dev),
            "total_steps": total_steps, "date": time.strftime("%Y-%m-%d %H:%M")},
           open(f"{a.run}/params.json", "w"), indent=1)
 log = open(f"{a.run}/log.jsonl", "a")
