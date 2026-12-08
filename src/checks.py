@@ -21,7 +21,7 @@ PROTECTED_WORDS = {
     "təxminən": r"təxminən",
     "heç bir": r"heç bir",
     "istisna": r"istisna",
-    "-dək": r"dək\b",  # "2027-dək", "ilədək", "... a dək"
+    "-dək": r"\b(?!edək\b|gedək\b)\w*dək\b",  # "edək/gedək" feildir, "-dək" deyil  # "2027-dək", "ilədək", "... a dək"
 }
 
 # Əlavə edilməsi qadağan olan sözlər (prompt qaydası 3): orijinalda yoxdursa, çıxışda da olmamalıdır

@@ -22,6 +22,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from checks import check_level
+
 ROOT = Path(__file__).resolve().parent.parent
 LEVEL_NAMES = {"usaq": "uşaq", "yeniyetme": "yeniyetmə", "umumi": "ümumi"}
 # "heç bir" gücləndiricidir: inkar feildə qalırsa məna dəyişmir (pilotda 4/4 hal belə idi)
@@ -34,7 +37,9 @@ parser.add_argument("--out", default=str(ROOT / "data" / "train"))
 parser.add_argument("--val", type=int, default=10, help="val faizi")
 parser.add_argument("--test", type=int, default=10, help="test faizi")
 parser.add_argument("--seed", default="42")
-parser.add_argument("--domains", default="qanun,bank", help="xeber sintetikdir, daxil etmə")
+parser.add_argument("--domains", default="qanun,bank,xeber")
+# sintetik test mətnləri datasetə girmir (prompt reqressiya testləri üçündür)
+EXCLUDE_SOURCES = {"xeber.txt"}
 args = parser.parse_args()
 
 allowed_domains = set(args.domains.split(","))
@@ -50,6 +55,9 @@ for line in open(args.inp, encoding="utf-8"):
     if not line.strip():
         continue
     rec = json.loads(line)
+    if rec.get("source") in EXCLUDE_SOURCES:
+        dropped["sintetik"] += 3
+        continue
     if rec["domain"] not in allowed_domains:
         dropped["domain:" + rec["domain"]] += 3
         continue
@@ -66,7 +74,7 @@ for line in open(args.inp, encoding="utf-8"):
 
     for level, name in LEVEL_NAMES.items():
         simple = rec["simple"].get(level, "").strip()
-        c = rec.get("checks", {}).get(level)
+        c = check_level(rec["text"], simple, level) if simple else None  # yoxlama hər dəfə yenidən (checks.py düzəlişləri köhnə qeydlərə də tətbiq olunur)
         if not simple:
             dropped["boş"] += 1
             continue
