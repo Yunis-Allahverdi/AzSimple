@@ -49,6 +49,37 @@ python -m src.eval.evaluate_outputs \
 python -m src.eval.readability data/generated/parallel_v1.jsonl
 ```
 
+### 5. Səviyyə klassifikatoru (`level_classifier.py`)
+Mətni `usaq` / `yeniyetme` / `umumi` səviyyələrinə təsnif edir və model çıxışlarının **"istənilən səviyyəyə düşdümü?"** faizini ölçür.
+
+```bash
+# A) Leylanın korpusu üzərində öyrətmə (avtomatik stratified split + 5-fold CV)
+python -m src.eval.level_classifier train \
+  --corpus data/corpus_v1.jsonl \
+  --features combined \
+  --out-model runs/level_classifier.joblib \
+  --out-metrics runs/level_classifier_metrics.json
+
+# B) Ayrı train/val/test faylları ilə öyrətmə
+python -m src.eval.level_classifier train \
+  --train data/train/train.jsonl \
+  --val data/train/val.jsonl \
+  --test data/train/test.jsonl \
+  --features combined \
+  --out-model runs/level_classifier.joblib
+
+# C) Model çıxışlarını yoxlama ("istənilən səviyyəyə düşdümü?" faizi)
+python -m src.eval.level_classifier evaluate \
+  --model runs/level_classifier.joblib \
+  --pred runs/zeroshot_Qwen2.5-3B-Instruct/outputs.jsonl \
+  --out runs/zeroshot_Qwen2.5-3B-Instruct/level_eval.json
+
+# D) Tək mətn üzərində proqnoz
+python -m src.eval.level_classifier predict \
+  --model runs/level_classifier.joblib \
+  --text "Dövlət orqanı iş qaydalarına nəzarət edir."
+```
+
 ## Dəstəklənən JSONL formatları
 - **Çoxsəviyyəli:** `{"id": "...", "domain": "qanun", "text": "...", "simple": {"usaq": "...", "yeniyetme": "...", "umumi": "..."}}`
 - **Təksəviyyəli:** `{"id": "...", "domain": "qanun", "level": "uşaq", "text": "...", "simple": "..."}`
