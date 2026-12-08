@@ -34,7 +34,9 @@ parser.add_argument("--out", default=str(ROOT / "data" / "train"))
 parser.add_argument("--val", type=int, default=10, help="val faizi")
 parser.add_argument("--test", type=int, default=10, help="test faizi")
 parser.add_argument("--seed", default="42")
-parser.add_argument("--domains", default="qanun,bank", help="xeber sintetikdir, daxil etmə")
+parser.add_argument("--domains", default="qanun,bank,xeber")
+# sintetik test mətnləri datasetə girmir (prompt reqressiya testləri üçündür)
+EXCLUDE_SOURCES = {"xeber.txt"}
 args = parser.parse_args()
 
 allowed_domains = set(args.domains.split(","))
@@ -50,6 +52,9 @@ for line in open(args.inp, encoding="utf-8"):
     if not line.strip():
         continue
     rec = json.loads(line)
+    if rec.get("source") in EXCLUDE_SOURCES:
+        dropped["sintetik"] += 3
+        continue
     if rec["domain"] not in allowed_domains:
         dropped["domain:" + rec["domain"]] += 3
         continue
