@@ -22,6 +22,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from checks import check_level
+
 ROOT = Path(__file__).resolve().parent.parent
 LEVEL_NAMES = {"usaq": "uşaq", "yeniyetme": "yeniyetmə", "umumi": "ümumi"}
 # "heç bir" gücləndiricidir: inkar feildə qalırsa məna dəyişmir (pilotda 4/4 hal belə idi)
@@ -71,7 +74,7 @@ for line in open(args.inp, encoding="utf-8"):
 
     for level, name in LEVEL_NAMES.items():
         simple = rec["simple"].get(level, "").strip()
-        c = rec.get("checks", {}).get(level)
+        c = check_level(rec["text"], simple, level) if simple else None  # yoxlama hər dəfə yenidən (checks.py düzəlişləri köhnə qeydlərə də tətbiq olunur)
         if not simple:
             dropped["boş"] += 1
             continue
