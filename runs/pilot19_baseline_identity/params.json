@@ -1,0 +1,6 @@
+{
+  "model": "identity",
+  "texts": 19,
+  "normalized_from": "baseline_identity",
+  "source_brackets_cleaned": true
+}

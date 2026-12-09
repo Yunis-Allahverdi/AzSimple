@@ -1,0 +1,17 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "prompt_version": "v4",
+  "do_sample": false,
+  "max_new_tokens": 512,
+  "dtype": "float16",
+  "gpu": "Colab T4",
+  "texts": 19,
+  "levels": [
+    "usaq",
+    "yeniyetme",
+    "umumi"
+  ],
+  "date": "2026-12-06 15:27",
+  "normalized_from": "zeroshot_Qwen2.5-3B-Instruct",
+  "source_brackets_cleaned": true
+}
