@@ -20,9 +20,11 @@ Kəsilsə, yenidən işə salanda qaldığı yerdən (tamamlanmamış ID-lərdə
 """
 
 import argparse
+import concurrent.futures
 import json
 import os
 import sys
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -123,6 +125,7 @@ def main():
     p.add_argument("--temperature", type=float, default=0.3)
     p.add_argument("--max-tokens", type=int, default=700)
     p.add_argument("--pause", type=float, default=1.0, help="sorğular arası pauza (san)")
+    p.add_argument("--workers", type=int, default=1, help="paralel işçi sayı (standart: 1)")
     p.add_argument("--limit", type=int, default=None, help="yalnız ilk N tamamlanmamış mətn")
     args = p.parse_args()
 
@@ -151,13 +154,14 @@ def main():
     if args.limit is not None:
         todo = todo[: args.limit]
 
-    print(f"Provider: {args.provider} | Model: {args.model} | Prompt: v4 | Temp: {args.temperature}")
+    print(f"Provider: {args.provider} | Model: {args.model} | Prompt: v4 | Temp: {args.temperature} | Workers: {args.workers}")
     print(f"Cəmi: {len(sources)} | Hazır: {len(done_ids)} | İndi işlənəcək: {len(todo)}")
 
-    written = 0
-    for idx, item in enumerate(todo, 1):
+    lock = threading.Lock()
+    state = {"written": 0, "done_count": 0}
+
+    def process_item(item):
         simple = {}
-        ok = True
         for lv in LEVELS:
             prompt_text = template.replace("{MƏTN}", item["text"]).replace("{SƏVİYYƏ}", LEVEL_NAMES[lv])
             try:
@@ -166,15 +170,11 @@ def main():
                 )
                 simple[lv] = raw_out  # XAM çıxış dəyişdirilmədən saxlanır!
             except Exception as e:
-                print(f"  [ERR] {item['id']} [{lv}]: {e}")
-                ok = False
-                break
+                with lock:
+                    print(f"  [ERR] {item['id']} [{lv}]: {e}", flush=True)
+                return
             if args.pause > 0:
                 time.sleep(args.pause)
-
-        if not ok:
-            print(f"  {item['id']} yazılmadı — növbəti işə salmada təkrarlanacaq.")
-            continue
 
         rec = {
             "id": item["id"],
@@ -192,11 +192,25 @@ def main():
             "notes": "",
             "created_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         }
-        with open(out_path, "a", encoding="utf-8") as f:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-        written += 1
-        print(f"  [{idx}/{len(todo)}] {item['id']} ({item['domain']}) OK — "
-              + " ".join(f"{lv}={len(simple[lv].split())}w" for lv in LEVELS))
+        with lock:
+            with open(out_path, "a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            state["written"] += 1
+            state["done_count"] += 1
+            print(
+                f"  [{state['done_count']}/{len(todo)}] {item['id']} ({item['domain']}) OK — "
+                + " ".join(f"{lv}={len(simple[lv].split())}w" for lv in LEVELS),
+                flush=True,
+            )
+
+    if args.workers <= 1:
+        for item in todo:
+            process_item(item)
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as ex:
+            list(ex.map(process_item, todo))
+
+    written = state["written"]
 
     params = {
         "provider": args.provider,
