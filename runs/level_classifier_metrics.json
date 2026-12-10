@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "date": "2026-12-10T18:05:35",
+    "source": "data/train/train.jsonl",
+    "features": "combined",
+    "C": 1.0,
+    "train_count": 387,
+    "train_distribution": {
+      "usaq": 123,
+      "yeniyetme": 134,
+      "umumi": 130
+    }
+  },
+  "cv": {
+    "folds": 5,
+    "macro_f1_mean": 51.92,
+    "macro_f1_std": 4.27
+  },
+  "splits": {
+    "val": {
+      "count": 40,
+      "accuracy": 60.0,
+      "macro_f1": 59.52,
+      "confusion_matrix": {
+        "labels": [
+          "usaq",
+          "yeniyetme",
+          "umumi"
+        ],
+        "matrix": [
+          [
+            10,
+            2,
+            0
+          ],
+          [
+            2,
+            8,
+            4
+          ],
+          [
+            4,
+            4,
+            6
+          ]
+        ]
+      },
+      "per_class": {
+        "usaq": {
+          "precision": 62.5,
+          "recall": 83.33,
+          "f1": 71.43,
+          "support": 12
+        },
+        "yeniyetme": {
+          "precision": 57.14,
+          "recall": 57.14,
+          "f1": 57.14,
+          "support": 14
+        },
+        "umumi": {
+          "precision": 60.0,
+          "recall": 42.86,
+          "f1": 50.0,
+          "support": 14
+        }
+      }
+    },
+    "test": {
+      "count": 48,
+      "accuracy": 64.58,
+      "macro_f1": 62.61,
+      "confusion_matrix": {
+        "labels": [
+          "usaq",
+          "yeniyetme",
+          "umumi"
+        ],
+        "matrix": [
+          [
+            15,
+            0,
+            1
+          ],
+          [
+            7,
+            6,
+            3
+          ],
+          [
+            3,
+            3,
+            10
+          ]
+        ]
+      },
+      "per_class": {
+        "usaq": {
+          "precision": 60.0,
+          "recall": 93.75,
+          "f1": 73.17,
+          "support": 16
+        },
+        "yeniyetme": {
+          "precision": 66.67,
+          "recall": 37.5,
+          "f1": 48.0,
+          "support": 16
+        },
+        "umumi": {
+          "precision": 71.43,
+          "recall": 62.5,
+          "f1": 66.67,
+          "support": 16
+        }
+      }
+    }
+  }
+}

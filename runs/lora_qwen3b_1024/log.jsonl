@@ -1,0 +1,11 @@
+{"step": 10, "epoch": 1, "train_loss": 1.1523, "lr": 0.00017808219178082192, "min": 1.3}
+{"step": 20, "epoch": 1, "train_loss": 0.9263, "lr": 0.00015068493150684933, "min": 2.7}
+{"epoch_end": 1, "step": 25, "dev_loss": 0.8541}
+{"step": 30, "epoch": 2, "train_loss": 0.9011, "lr": 0.0001232876712328767, "min": 4.0}
+{"step": 40, "epoch": 2, "train_loss": 0.821, "lr": 9.58904109589041e-05, "min": 5.4}
+{"step": 50, "epoch": 2, "train_loss": 0.8229, "lr": 6.84931506849315e-05, "min": 6.6}
+{"epoch_end": 2, "step": 50, "dev_loss": 0.8182}
+{"step": 60, "epoch": 3, "train_loss": 0.753, "lr": 4.1095890410958905e-05, "min": 8.0}
+{"step": 70, "epoch": 3, "train_loss": 0.7552, "lr": 1.3698630136986302e-05, "min": 9.4}
+{"step": 75, "epoch": 3, "train_loss": 0.788, "lr": 0.0, "min": 9.9}
+{"epoch_end": 3, "step": 75, "dev_loss": 0.8186}

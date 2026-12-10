@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "date": "2026-12-10T18:05:36",
+    "classifier_model": "runs/level_classifier.joblib",
+    "pred_file": "runs/benchmark_identity/outputs.jsonl",
+    "count": 150
+  },
+  "overall_target_hit_rate": 33.33,
+  "by_target_level": {
+    "usaq": {
+      "count": 50,
+      "hit_rate": 2.0,
+      "predicted_distribution": {
+        "usaq": 1,
+        "yeniyetme": 43,
+        "umumi": 6
+      }
+    },
+    "yeniyetme": {
+      "count": 50,
+      "hit_rate": 86.0,
+      "predicted_distribution": {
+        "usaq": 1,
+        "yeniyetme": 43,
+        "umumi": 6
+      }
+    },
+    "umumi": {
+      "count": 50,
+      "hit_rate": 12.0,
+      "predicted_distribution": {
+        "usaq": 1,
+        "yeniyetme": 43,
+        "umumi": 6
+      }
+    }
+  }
+}

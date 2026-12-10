@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "date": "2026-12-10T18:05:37",
+    "classifier_model": "runs/level_classifier.joblib",
+    "pred_file": "runs/benchmark_gemini-neon-high/outputs.jsonl",
+    "count": 150
+  },
+  "overall_target_hit_rate": 68.0,
+  "by_target_level": {
+    "usaq": {
+      "count": 50,
+      "hit_rate": 42.0,
+      "predicted_distribution": {
+        "usaq": 21,
+        "yeniyetme": 27,
+        "umumi": 2
+      }
+    },
+    "yeniyetme": {
+      "count": 50,
+      "hit_rate": 92.0,
+      "predicted_distribution": {
+        "usaq": 0,
+        "yeniyetme": 46,
+        "umumi": 4
+      }
+    },
+    "umumi": {
+      "count": 50,
+      "hit_rate": 70.0,
+      "predicted_distribution": {
+        "usaq": 1,
+        "yeniyetme": 14,
+        "umumi": 35
+      }
+    }
+  }
+}

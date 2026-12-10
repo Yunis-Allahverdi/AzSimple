@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "date": "2026-12-10T18:05:39",
+    "classifier_model": "runs/level_classifier.joblib",
+    "pred_file": "runs/benchmark_lora_qwen3b/outputs.jsonl",
+    "count": 150
+  },
+  "overall_target_hit_rate": 35.33,
+  "by_target_level": {
+    "usaq": {
+      "count": 50,
+      "hit_rate": 14.0,
+      "predicted_distribution": {
+        "usaq": 7,
+        "yeniyetme": 22,
+        "umumi": 21
+      }
+    },
+    "yeniyetme": {
+      "count": 50,
+      "hit_rate": 54.0,
+      "predicted_distribution": {
+        "usaq": 2,
+        "yeniyetme": 27,
+        "umumi": 21
+      }
+    },
+    "umumi": {
+      "count": 50,
+      "hit_rate": 38.0,
+      "predicted_distribution": {
+        "usaq": 4,
+        "yeniyetme": 27,
+        "umumi": 19
+      }
+    }
+  }
+}

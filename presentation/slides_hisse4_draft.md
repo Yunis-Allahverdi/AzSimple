@@ -61,7 +61,12 @@
 - **Səviyyə klassifikatoru (`src/eval/level_classifier.py`):**
   - Baseline 1 (yalnız oxunaqlılıq + LogReg): 54.2% Acc / 51.1% Macro-F1
   - Baseline 2 (oxunaqlılıq + char 3–5 TF-IDF + LogReg): **64.6% Acc / 62.6% Macro-F1** *(ilkin split; `[TBD]` Leylanın `corpus_v1.jsonl` nəticəsi ilə yenilənəcək)*
-- **Hədəf səviyyəyə düşmə faizi:** İlkin `parallel_v1` çıxışlarında ümumi **77.1%** (`uşaq`: 100%, `ümumi`: 87.5%, `yeniyetmə`: 43.8% — orta səviyyə ən çətin sərhəddir). `[TBD: benchmark + lokal model rəqəmləri]`
+- **Benchmark-50 üzrə “istənilən səviyyəyə düşdümü?” faizi** (150 çıxış / model, `combined` klassifikator):
+  - `Gemini Neon (High)`: **68.0%** (`uşaq`: 42% · `yeniyetmə`: 92% · `ümumi`: 70%)
+  - `GPT-6.2 Sol (High)`: **66.7%** (`uşaq`: 66% · `yeniyetmə`: 52% · `ümumi`: 82%)
+  - `DeepSeek-Chat`: **40.7%** (`uşaq`: 40% · `yeniyetmə`: 44% · `ümumi`: 38%)
+  - `Qwen2.5-3B QLoRA` *(387-cütlük pilot, ep2)*: **35.3%** (`uşaq`: 14% · `yeniyetmə`: 54% · `ümumi`: 38%) — `identity` bazasından (`uşaq`: 2% → 14%, `ümumi`: 12% → 38%) aydın irəliləyiş; 2–3k datasetlə daha da yüksələcək.
+  - `identity` (dəyişmədən): **33.3%** *(təsadüfi baza)*
 
 ---
 
