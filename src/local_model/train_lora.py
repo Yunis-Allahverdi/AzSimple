@@ -37,6 +37,7 @@ p.add_argument("--alpha", type=int, default=32)
 p.add_argument("--dropout", type=float, default=0.05)
 p.add_argument("--save_every", type=int, default=200, help="neçə optimizer addımından bir checkpoint")
 p.add_argument("--grad_ckpt", action="store_true", help="gradient checkpointing (yaddaşa qənaət)")
+p.add_argument("--load_in_4bit", action="store_true", help="4-bit NF4 QLoRA (8-10GB GPU-lar üçün)")
 p.add_argument("--resume", action="store_true")
 p.add_argument("--seed", type=int, default=42)
 a = p.parse_args()
@@ -53,10 +54,25 @@ os.makedirs(a.run, exist_ok=True)
 
 # ---------- model ----------
 tok = AutoTokenizer.from_pretrained(a.model)
-model = AutoModelForCausalLM.from_pretrained(a.model, dtype=DTYPE, attn_implementation="sdpa").to(DEVICE)
-if a.grad_ckpt:
-    model.gradient_checkpointing_enable()
-    model.enable_input_require_grads()
+if a.load_in_4bit:
+    from peft import prepare_model_for_kbit_training
+    from transformers import BitsAndBytesConfig
+
+    bnb_cfg = BitsAndBytesConfig(
+        load_in_4bit=True,
+        bnb_4bit_quant_type="nf4",
+        bnb_4bit_use_double_quant=True,
+        bnb_4bit_compute_dtype=DTYPE,
+    )
+    model = AutoModelForCausalLM.from_pretrained(
+        a.model, quantization_config=bnb_cfg, device_map={"": 0}, attn_implementation="sdpa"
+    )
+    model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=a.grad_ckpt)
+else:
+    model = AutoModelForCausalLM.from_pretrained(a.model, dtype=DTYPE, attn_implementation="sdpa").to(DEVICE)
+    if a.grad_ckpt:
+        model.gradient_checkpointing_enable()
+        model.enable_input_require_grads()
 model = get_peft_model(model, LoraConfig(r=a.r, lora_alpha=a.alpha, lora_dropout=a.dropout,
                                          target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
                                          task_type="CAUSAL_LM"))
