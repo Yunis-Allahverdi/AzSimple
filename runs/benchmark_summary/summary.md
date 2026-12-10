@@ -1,5 +1,5 @@
 # AzSimple Benchmark 50 — Vahid Nəticələr
-*Tarix: 2026-12-09 23:42*
+*Tarix: 2026-12-10 00:06*
 
 ## 1. Ümumi Nəticələr (Overall)
 | Model | N | Cümlə (söz) | Heca/söz | Uzun% | Sıxılma | Təmiz% | Rəqəm!% | Söz!% | Format!% | Kopya% |

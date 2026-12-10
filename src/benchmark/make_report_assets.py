@@ -202,6 +202,33 @@ def main():
     # 4. LaTeX table
     (out_dir / "ieee_tables.tex").write_text(make_latex_tables(results), encoding="utf-8")
 
+    # 5. Error taxonomy chart (if error_taxonomy_summary.json exists)
+    tax_path = ROOT / "runs" / "benchmark_summary" / "error_taxonomy_summary.json"
+    if tax_path.exists():
+        tax = json.loads(tax_path.read_text(encoding="utf-8"))
+        b50 = tax.get("suites", {}).get("benchmark50", {}).get("overall", {})
+        p19 = tax.get("suites", {}).get("pilot19", {}).get("overall", {})
+        combined = []
+        for m, st in b50.items():
+            combined.append((m, st))
+        for m, st in p19.items():
+            short = "ZS:" + m.split("/")[-1].replace("-Instruct", "")
+            combined.append((short, st))
+        if combined:
+            groups = [name for name, _ in combined]
+            s_serious = ("Ciddi Red-Line Səhv%", [st["serious_error_rate"] for _, st in combined])
+            s_level = ("Səviyyə Uyğunsuzluğu%", [st["rates"]["seviyyeye_uygun_deyil"] for _, st in combined])
+            s_format = ("Format Səs-küyü%", [st["format_noise_rate"] for _, st in combined])
+            svg4 = svg_grouped_bar(
+                "6-Kateqoriyalı Səhv Taksonomiyası: Kommersiya vs Açıq Zero-Shot Modellər",
+                "Benchmark-50 (N=150/model) və Pilot-19 (N=57/model) üzrə ciddi red-line, səviyyə və format səhv faizləri",
+                groups,
+                [s_serious, s_level, s_format],
+                y_max=100.0,
+                y_label="Səhv faizi (%)",
+            )
+            (out_dir / "fig4_error_taxonomy.svg").write_text(svg4, encoding="utf-8")
+
     print("Qrafiklər və LaTeX cədvəli yaradıldı ->", out_dir)
     for fn in sorted(out_dir.iterdir()):
         print(" -", fn.name)

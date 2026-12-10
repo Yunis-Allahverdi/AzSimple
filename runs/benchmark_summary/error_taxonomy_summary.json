@@ -1,0 +1,1033 @@
+{
+  "generated_at": "2026-12-10T00:06:17",
+  "suites": {
+    "benchmark50": {
+      "overall": {
+        "GPT-6.2 Sol (High)": {
+          "count": 150,
+          "rates": {
+            "mena_itkisi": 0.0,
+            "sert_istisna_atilib": 0.0,
+            "reqem_tarix_sehvi": 0.0,
+            "halusinasiya": 0.0,
+            "seviyyeye_uygun_deyil": 8.7,
+            "dil_sehvi_kalka": 0.0
+          },
+          "counts": {
+            "mena_itkisi": 0,
+            "sert_istisna_atilib": 0,
+            "reqem_tarix_sehvi": 0,
+            "halusinasiya": 0,
+            "seviyyeye_uygun_deyil": 13,
+            "dil_sehvi_kalka": 0
+          },
+          "format_noise_rate": 0.0,
+          "any_error_rate": 8.7,
+          "serious_error_rate": 0.0
+        },
+        "Gemini Neon (High)": {
+          "count": 150,
+          "rates": {
+            "mena_itkisi": 0.0,
+            "sert_istisna_atilib": 0.0,
+            "reqem_tarix_sehvi": 0.0,
+            "halusinasiya": 0.7,
+            "seviyyeye_uygun_deyil": 8.0,
+            "dil_sehvi_kalka": 0.0
+          },
+          "counts": {
+            "mena_itkisi": 0,
+            "sert_istisna_atilib": 0,
+            "reqem_tarix_sehvi": 0,
+            "halusinasiya": 1,
+            "seviyyeye_uygun_deyil": 12,
+            "dil_sehvi_kalka": 0
+          },
+          "format_noise_rate": 0.0,
+          "any_error_rate": 8.0,
+          "serious_error_rate": 0.7
+        },
+        "deepseek-chat": {
+          "count": 150,
+          "rates": {
+            "mena_itkisi": 2.7,
+            "sert_istisna_atilib": 4.0,
+            "reqem_tarix_sehvi": 0.7,
+            "halusinasiya": 8.0,
+            "seviyyeye_uygun_deyil": 66.7,
+            "dil_sehvi_kalka": 2.0
+          },
+          "counts": {
+            "mena_itkisi": 4,
+            "sert_istisna_atilib": 6,
+            "reqem_tarix_sehvi": 1,
+            "halusinasiya": 12,
+            "seviyyeye_uygun_deyil": 100,
+            "dil_sehvi_kalka": 3
+          },
+          "format_noise_rate": 0.0,
+          "any_error_rate": 70.0,
+          "serious_error_rate": 11.3
+        }
+      },
+      "by_domain": {
+        "bank": {
+          "GPT-6.2 Sol (High)": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 8.9,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 4,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 8.9,
+            "serious_error_rate": 0.0
+          },
+          "Gemini Neon (High)": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 2.2,
+              "seviyyeye_uygun_deyil": 15.6,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 1,
+              "seviyyeye_uygun_deyil": 7,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 15.6,
+            "serious_error_rate": 2.2
+          },
+          "deepseek-chat": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 2.2,
+              "sert_istisna_atilib": 4.4,
+              "reqem_tarix_sehvi": 2.2,
+              "halusinasiya": 11.1,
+              "seviyyeye_uygun_deyil": 75.6,
+              "dil_sehvi_kalka": 6.7
+            },
+            "counts": {
+              "mena_itkisi": 1,
+              "sert_istisna_atilib": 2,
+              "reqem_tarix_sehvi": 1,
+              "halusinasiya": 5,
+              "seviyyeye_uygun_deyil": 34,
+              "dil_sehvi_kalka": 3
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 80.0,
+            "serious_error_rate": 17.8
+          }
+        },
+        "qanun": {
+          "GPT-6.2 Sol (High)": {
+            "count": 60,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 8.3,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 5,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 8.3,
+            "serious_error_rate": 0.0
+          },
+          "Gemini Neon (High)": {
+            "count": 60,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 3.3,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 2,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 3.3,
+            "serious_error_rate": 0.0
+          },
+          "deepseek-chat": {
+            "count": 60,
+            "rates": {
+              "mena_itkisi": 1.7,
+              "sert_istisna_atilib": 6.7,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 10.0,
+              "seviyyeye_uygun_deyil": 63.3,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 1,
+              "sert_istisna_atilib": 4,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 6,
+              "seviyyeye_uygun_deyil": 38,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 68.3,
+            "serious_error_rate": 11.7
+          }
+        },
+        "xeber": {
+          "GPT-6.2 Sol (High)": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 8.9,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 4,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 8.9,
+            "serious_error_rate": 0.0
+          },
+          "Gemini Neon (High)": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 6.7,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 3,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 6.7,
+            "serious_error_rate": 0.0
+          },
+          "deepseek-chat": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 4.4,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 2.2,
+              "seviyyeye_uygun_deyil": 62.2,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 2,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 1,
+              "seviyyeye_uygun_deyil": 28,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 62.2,
+            "serious_error_rate": 4.4
+          }
+        }
+      },
+      "by_level": {
+        "usaq": {
+          "GPT-6.2 Sol (High)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 18.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 9,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 18.0,
+            "serious_error_rate": 0.0
+          },
+          "Gemini Neon (High)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 2.0,
+              "seviyyeye_uygun_deyil": 14.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 1,
+              "seviyyeye_uygun_deyil": 7,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 14.0,
+            "serious_error_rate": 2.0
+          },
+          "deepseek-chat": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 8.0,
+              "sert_istisna_atilib": 6.0,
+              "reqem_tarix_sehvi": 2.0,
+              "halusinasiya": 12.0,
+              "seviyyeye_uygun_deyil": 82.0,
+              "dil_sehvi_kalka": 6.0
+            },
+            "counts": {
+              "mena_itkisi": 4,
+              "sert_istisna_atilib": 3,
+              "reqem_tarix_sehvi": 1,
+              "halusinasiya": 6,
+              "seviyyeye_uygun_deyil": 41,
+              "dil_sehvi_kalka": 3
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 86.0,
+            "serious_error_rate": 22.0
+          }
+        },
+        "yeniyetme": {
+          "GPT-6.2 Sol (High)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 8.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 4,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 8.0,
+            "serious_error_rate": 0.0
+          },
+          "Gemini Neon (High)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 6.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 3,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 6.0,
+            "serious_error_rate": 0.0
+          },
+          "deepseek-chat": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 2.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 6.0,
+              "seviyyeye_uygun_deyil": 68.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 1,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 3,
+              "seviyyeye_uygun_deyil": 34,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 72.0,
+            "serious_error_rate": 6.0
+          }
+        },
+        "umumi": {
+          "GPT-6.2 Sol (High)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 0.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 0,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 0.0,
+            "serious_error_rate": 0.0
+          },
+          "Gemini Neon (High)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 4.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 2,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 4.0,
+            "serious_error_rate": 0.0
+          },
+          "deepseek-chat": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 4.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 6.0,
+              "seviyyeye_uygun_deyil": 50.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 2,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 3,
+              "seviyyeye_uygun_deyil": 25,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 52.0,
+            "serious_error_rate": 6.0
+          }
+        }
+      }
+    },
+    "pilot19": {
+      "overall": {
+        "Qwen/Qwen2.5-1.5B-Instruct": {
+          "count": 57,
+          "rates": {
+            "mena_itkisi": 1.8,
+            "sert_istisna_atilib": 0.0,
+            "reqem_tarix_sehvi": 0.0,
+            "halusinasiya": 87.7,
+            "seviyyeye_uygun_deyil": 98.2,
+            "dil_sehvi_kalka": 10.5
+          },
+          "counts": {
+            "mena_itkisi": 1,
+            "sert_istisna_atilib": 0,
+            "reqem_tarix_sehvi": 0,
+            "halusinasiya": 50,
+            "seviyyeye_uygun_deyil": 56,
+            "dil_sehvi_kalka": 6
+          },
+          "format_noise_rate": 63.2,
+          "any_error_rate": 98.2,
+          "serious_error_rate": 87.7
+        },
+        "Qwen/Qwen2.5-3B-Instruct": {
+          "count": 57,
+          "rates": {
+            "mena_itkisi": 1.8,
+            "sert_istisna_atilib": 7.0,
+            "reqem_tarix_sehvi": 0.0,
+            "halusinasiya": 43.9,
+            "seviyyeye_uygun_deyil": 84.2,
+            "dil_sehvi_kalka": 7.0
+          },
+          "counts": {
+            "mena_itkisi": 1,
+            "sert_istisna_atilib": 4,
+            "reqem_tarix_sehvi": 0,
+            "halusinasiya": 25,
+            "seviyyeye_uygun_deyil": 48,
+            "dil_sehvi_kalka": 4
+          },
+          "format_noise_rate": 89.5,
+          "any_error_rate": 84.2,
+          "serious_error_rate": 50.9
+        },
+        "google/gemma-2-2b-it": {
+          "count": 57,
+          "rates": {
+            "mena_itkisi": 17.5,
+            "sert_istisna_atilib": 14.0,
+            "reqem_tarix_sehvi": 0.0,
+            "halusinasiya": 0.0,
+            "seviyyeye_uygun_deyil": 75.4,
+            "dil_sehvi_kalka": 3.5
+          },
+          "counts": {
+            "mena_itkisi": 10,
+            "sert_istisna_atilib": 8,
+            "reqem_tarix_sehvi": 0,
+            "halusinasiya": 0,
+            "seviyyeye_uygun_deyil": 43,
+            "dil_sehvi_kalka": 2
+          },
+          "format_noise_rate": 33.3,
+          "any_error_rate": 86.0,
+          "serious_error_rate": 24.6
+        },
+        "meta-llama/Llama-3.2-3B-Instruct": {
+          "count": 57,
+          "rates": {
+            "mena_itkisi": 1.8,
+            "sert_istisna_atilib": 1.8,
+            "reqem_tarix_sehvi": 0.0,
+            "halusinasiya": 1.8,
+            "seviyyeye_uygun_deyil": 96.5,
+            "dil_sehvi_kalka": 1.8
+          },
+          "counts": {
+            "mena_itkisi": 1,
+            "sert_istisna_atilib": 1,
+            "reqem_tarix_sehvi": 0,
+            "halusinasiya": 1,
+            "seviyyeye_uygun_deyil": 55,
+            "dil_sehvi_kalka": 1
+          },
+          "format_noise_rate": 0.0,
+          "any_error_rate": 96.5,
+          "serious_error_rate": 3.5
+        }
+      },
+      "by_domain": {
+        "bank": {
+          "Qwen/Qwen2.5-1.5B-Instruct": {
+            "count": 12,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 58.3,
+              "seviyyeye_uygun_deyil": 100.0,
+              "dil_sehvi_kalka": 8.3
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 7,
+              "seviyyeye_uygun_deyil": 12,
+              "dil_sehvi_kalka": 1
+            },
+            "format_noise_rate": 16.7,
+            "any_error_rate": 100.0,
+            "serious_error_rate": 58.3
+          },
+          "Qwen/Qwen2.5-3B-Instruct": {
+            "count": 12,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 16.7,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 58.3,
+              "seviyyeye_uygun_deyil": 100.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 2,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 7,
+              "seviyyeye_uygun_deyil": 12,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 75.0,
+            "any_error_rate": 100.0,
+            "serious_error_rate": 66.7
+          },
+          "google/gemma-2-2b-it": {
+            "count": 12,
+            "rates": {
+              "mena_itkisi": 16.7,
+              "sert_istisna_atilib": 33.3,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 75.0,
+              "dil_sehvi_kalka": 8.3
+            },
+            "counts": {
+              "mena_itkisi": 2,
+              "sert_istisna_atilib": 4,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 9,
+              "dil_sehvi_kalka": 1
+            },
+            "format_noise_rate": 16.7,
+            "any_error_rate": 100.0,
+            "serious_error_rate": 50.0
+          },
+          "meta-llama/Llama-3.2-3B-Instruct": {
+            "count": 12,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 100.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 12,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 100.0,
+            "serious_error_rate": 0.0
+          }
+        },
+        "qanun": {
+          "Qwen/Qwen2.5-1.5B-Instruct": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 2.2,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 95.6,
+              "seviyyeye_uygun_deyil": 97.8,
+              "dil_sehvi_kalka": 11.1
+            },
+            "counts": {
+              "mena_itkisi": 1,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 43,
+              "seviyyeye_uygun_deyil": 44,
+              "dil_sehvi_kalka": 5
+            },
+            "format_noise_rate": 75.6,
+            "any_error_rate": 97.8,
+            "serious_error_rate": 95.6
+          },
+          "Qwen/Qwen2.5-3B-Instruct": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 2.2,
+              "sert_istisna_atilib": 4.4,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 40.0,
+              "seviyyeye_uygun_deyil": 80.0,
+              "dil_sehvi_kalka": 8.9
+            },
+            "counts": {
+              "mena_itkisi": 1,
+              "sert_istisna_atilib": 2,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 18,
+              "seviyyeye_uygun_deyil": 36,
+              "dil_sehvi_kalka": 4
+            },
+            "format_noise_rate": 93.3,
+            "any_error_rate": 80.0,
+            "serious_error_rate": 46.7
+          },
+          "google/gemma-2-2b-it": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 17.8,
+              "sert_istisna_atilib": 8.9,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 75.6,
+              "dil_sehvi_kalka": 2.2
+            },
+            "counts": {
+              "mena_itkisi": 8,
+              "sert_istisna_atilib": 4,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 34,
+              "dil_sehvi_kalka": 1
+            },
+            "format_noise_rate": 37.8,
+            "any_error_rate": 82.2,
+            "serious_error_rate": 17.8
+          },
+          "meta-llama/Llama-3.2-3B-Instruct": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 2.2,
+              "sert_istisna_atilib": 2.2,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 2.2,
+              "seviyyeye_uygun_deyil": 95.6,
+              "dil_sehvi_kalka": 2.2
+            },
+            "counts": {
+              "mena_itkisi": 1,
+              "sert_istisna_atilib": 1,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 1,
+              "seviyyeye_uygun_deyil": 43,
+              "dil_sehvi_kalka": 1
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 95.6,
+            "serious_error_rate": 4.4
+          }
+        }
+      },
+      "by_level": {
+        "usaq": {
+          "Qwen/Qwen2.5-1.5B-Instruct": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 89.5,
+              "seviyyeye_uygun_deyil": 100.0,
+              "dil_sehvi_kalka": 10.5
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 17,
+              "seviyyeye_uygun_deyil": 19,
+              "dil_sehvi_kalka": 2
+            },
+            "format_noise_rate": 68.4,
+            "any_error_rate": 100.0,
+            "serious_error_rate": 89.5
+          },
+          "Qwen/Qwen2.5-3B-Instruct": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 5.3,
+              "sert_istisna_atilib": 5.3,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 68.4,
+              "seviyyeye_uygun_deyil": 94.7,
+              "dil_sehvi_kalka": 5.3
+            },
+            "counts": {
+              "mena_itkisi": 1,
+              "sert_istisna_atilib": 1,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 13,
+              "seviyyeye_uygun_deyil": 18,
+              "dil_sehvi_kalka": 1
+            },
+            "format_noise_rate": 84.2,
+            "any_error_rate": 94.7,
+            "serious_error_rate": 73.7
+          },
+          "google/gemma-2-2b-it": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 31.6,
+              "sert_istisna_atilib": 15.8,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 89.5,
+              "dil_sehvi_kalka": 10.5
+            },
+            "counts": {
+              "mena_itkisi": 6,
+              "sert_istisna_atilib": 3,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 17,
+              "dil_sehvi_kalka": 2
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 94.7,
+            "serious_error_rate": 36.8
+          },
+          "meta-llama/Llama-3.2-3B-Instruct": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 5.3,
+              "sert_istisna_atilib": 5.3,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 100.0,
+              "dil_sehvi_kalka": 5.3
+            },
+            "counts": {
+              "mena_itkisi": 1,
+              "sert_istisna_atilib": 1,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 19,
+              "dil_sehvi_kalka": 1
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 100.0,
+            "serious_error_rate": 5.3
+          }
+        },
+        "yeniyetme": {
+          "Qwen/Qwen2.5-1.5B-Instruct": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 89.5,
+              "seviyyeye_uygun_deyil": 100.0,
+              "dil_sehvi_kalka": 5.3
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 17,
+              "seviyyeye_uygun_deyil": 19,
+              "dil_sehvi_kalka": 1
+            },
+            "format_noise_rate": 73.7,
+            "any_error_rate": 100.0,
+            "serious_error_rate": 89.5
+          },
+          "Qwen/Qwen2.5-3B-Instruct": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 10.5,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 36.8,
+              "seviyyeye_uygun_deyil": 100.0,
+              "dil_sehvi_kalka": 15.8
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 2,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 7,
+              "seviyyeye_uygun_deyil": 19,
+              "dil_sehvi_kalka": 3
+            },
+            "format_noise_rate": 89.5,
+            "any_error_rate": 100.0,
+            "serious_error_rate": 52.6
+          },
+          "google/gemma-2-2b-it": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 5.3,
+              "sert_istisna_atilib": 10.5,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 78.9,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 1,
+              "sert_istisna_atilib": 2,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 15,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 68.4,
+            "any_error_rate": 84.2,
+            "serious_error_rate": 10.5
+          },
+          "meta-llama/Llama-3.2-3B-Instruct": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 94.7,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 18,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 94.7,
+            "serious_error_rate": 0.0
+          }
+        },
+        "umumi": {
+          "Qwen/Qwen2.5-1.5B-Instruct": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 5.3,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 84.2,
+              "seviyyeye_uygun_deyil": 94.7,
+              "dil_sehvi_kalka": 15.8
+            },
+            "counts": {
+              "mena_itkisi": 1,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 16,
+              "seviyyeye_uygun_deyil": 18,
+              "dil_sehvi_kalka": 3
+            },
+            "format_noise_rate": 47.4,
+            "any_error_rate": 94.7,
+            "serious_error_rate": 84.2
+          },
+          "Qwen/Qwen2.5-3B-Instruct": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 5.3,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 26.3,
+              "seviyyeye_uygun_deyil": 57.9,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 1,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 5,
+              "seviyyeye_uygun_deyil": 11,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 94.7,
+            "any_error_rate": 57.9,
+            "serious_error_rate": 26.3
+          },
+          "google/gemma-2-2b-it": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 15.8,
+              "sert_istisna_atilib": 15.8,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 57.9,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 3,
+              "sert_istisna_atilib": 3,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 11,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 31.6,
+            "any_error_rate": 78.9,
+            "serious_error_rate": 26.3
+          },
+          "meta-llama/Llama-3.2-3B-Instruct": {
+            "count": 19,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 0.0,
+              "halusinasiya": 5.3,
+              "seviyyeye_uygun_deyil": 94.7,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 0,
+              "halusinasiya": 1,
+              "seviyyeye_uygun_deyil": 18,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 94.7,
+            "serious_error_rate": 5.3
+          }
+        }
+      }
+    }
+  }
+}

@@ -4,15 +4,12 @@ Rəsmi 6 səhv növü (Plan PDF bölmə 6 & Farizin `report/paper_draft.md` III-
   1. mena_itkisi            — Məna itkisi (o cümlədən sitatın aidiyyətinin itməsi, səbəb-nəticə gücləndirməsi)
   2. sert_istisna_atilib    — Şərt/istisna atılıb, sahəsi daralıb/genişlənib və ya şərt icazəyə çevrilib
   3. reqem_tarix_sehvi      — Rəqəm, faiz, məbləğ, müddət və ya tarix itib / dəyişib
-  4. halusinasiya           — Mətndə olmayan məlumat və ya icazəsiz "yalnız/mütləq" əlavəsi
-  5. seviyyeye_uygun_deyil  — Səviyyəyə uyğun deyil (çox mürəkkəb, cümlə limiti pozulub və ya orijinalın kopyası)
+  4. halusinasiya           — Mətndə olmayan məlumat, səhv termin izahı və ya icazəsiz "yalnız/mütləq" əlavəsi
+  5. seviyyeye_uygun_deyil  — Səviyyəyə uyğun deyil (cümlə limiti pozulub, izahsız termin, və ya orijinalın kopyası)
   6. dil_sehvi_kalka        — Qrammatik səhv və ya türk/rus kalkası
 
 İstifadə:
-  # 1) Annotasiya şablonu (CSV) yarat — avtomatik `checks.py` bayraqları ilə əvvəlcədən doldurulur:
   python3 src/benchmark/annotate.py prepare --pred runs/benchmark_deepseek-chat/outputs.jsonl
-
-  # 2) CSV-də doldurulmuş annotasiyaları JSONL-ə çevir və model/domen/səviyyə üzrə səhv cədvəlini çıxar:
   python3 src/benchmark/annotate.py summarize --dir data/benchmark/annotations
 """
 
@@ -21,7 +18,8 @@ import csv
 import json
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -54,12 +52,13 @@ def cmd_prepare(args):
     out_csv = out_dir / f"{run_name}_annotations.csv"
 
     fieldnames = [
-        "id", "domain", "level", "model",
+        "id", "domain", "level", "model", "suite",
         "original_text", "critical_elements", "model_output",
         "auto_flags", "format_noise",
         *ERROR_COLS,
         "severity_1_to_3", "top10_candidate", "notes",
     ]
+    suite = "pilot19" if run_name.startswith("pilot19_") else "benchmark50"
 
     with open(out_csv, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames)
@@ -85,12 +84,12 @@ def cmd_prepare(args):
                     "domain": r["domain"],
                     "level": lv,
                     "model": r.get("model", run_name),
+                    "suite": suite,
                     "original_text": r["text"],
                     "critical_elements": crit_str,
                     "model_output": out_txt,
                     "auto_flags": " ".join(probs) if probs else "OK",
                     "format_noise": fmt,
-                    # Pre-fill obvious automated hits as hints (human annotator verifies/edits!)
                     "mena_itkisi": 1 if not c["attribution_ok"] else 0,
                     "sert_istisna_atilib": 1 if c["missing_words"] else 0,
                     "reqem_tarix_sehvi": 1 if c["missing_numbers"] else 0,
@@ -102,7 +101,43 @@ def cmd_prepare(args):
                     "notes": "",
                 })
     print(f"[OK] Annotasiya cədvəli yaradıldı: {out_csv} ({len(rows) * 3} sətir)")
-    print("Qeyd: Avtomatik bayraqlar ilkin kömək kimi doldurulub — hər sətir İlahə tərəfindən yoxlanmalıdır.")
+
+
+def _agg_rows(rows: list[dict]) -> dict:
+    n = len(rows)
+    if n == 0:
+        return {"count": 0}
+    rates = {c: round(100.0 * sum(int(r.get(c) or 0) for r in rows) / n, 1) for c in ERROR_COLS}
+    counts = {c: sum(int(r.get(c) or 0) for r in rows) for c in ERROR_COLS}
+    fmt = round(100.0 * sum(int(r.get("format_noise") or 0) for r in rows) / n, 1)
+    any_err = round(100.0 * sum(1 for r in rows if any(int(r.get(c) or 0) for c in ERROR_COLS)) / n, 1)
+    serious_cols = ["mena_itkisi", "sert_istisna_atilib", "reqem_tarix_sehvi", "halusinasiya", "dil_sehvi_kalka"]
+    serious_err = round(100.0 * sum(1 for r in rows if any(int(r.get(c) or 0) for c in serious_cols)) / n, 1)
+    return {
+        "count": n,
+        "rates": rates,
+        "counts": counts,
+        "format_noise_rate": fmt,
+        "any_error_rate": any_err,
+        "serious_error_rate": serious_err,
+    }
+
+
+def _render_table(by_model: dict[str, dict]) -> list[str]:
+    header = "| Model | N | Məna itkisi | Şərt/İstisna | Rəqəm/Tarix | Halüsinasiya | Səviyyə | Dil/Kalka | Format! | Ciddi Səhv% | Ümumi Səhv% |"
+    sep = "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
+    lines = [header, sep]
+    for model, st in by_model.items():
+        if st["count"] == 0:
+            continue
+        r = st["rates"]
+        lines.append(
+            f"| `{model}` | {st['count']} | {r['mena_itkisi']:.1f}% | {r['sert_istisna_atilib']:.1f}% | "
+            f"{r['reqem_tarix_sehvi']:.1f}% | {r['halusinasiya']:.1f}% | {r['seviyyeye_uygun_deyil']:.1f}% | "
+            f"{r['dil_sehvi_kalka']:.1f}% | {st['format_noise_rate']:.1f}% | "
+            f"**{st['serious_error_rate']:.1f}%** | {st['any_error_rate']:.1f}% |"
+        )
+    return lines
 
 
 def cmd_summarize(args):
@@ -114,6 +149,8 @@ def cmd_summarize(args):
     for cf in csv_files:
         with open(cf, encoding="utf-8-sig") as f:
             for r in csv.DictReader(f):
+                if not r.get("suite"):
+                    r["suite"] = "pilot19" if cf.name.startswith("pilot19_") else "benchmark50"
                 all_rows.append(r)
 
     jsonl_out = ROOT / "data" / "benchmark" / "error_annotations.jsonl"
@@ -121,43 +158,65 @@ def cmd_summarize(args):
         for r in all_rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-    by_model = defaultdict(list)
-    for r in all_rows:
-        by_model[r["model"]].append(r)
+    summary_json = {"generated_at": datetime.now().isoformat(timespec="seconds"), "suites": {}}
+    lines = [
+        "# AzSimple Hissə 3 — 6-Kateqoriyalı Səhv Taksonomiyası Nəticələri",
+        f"*Tarix: {datetime.now().strftime('%Y-%m-%d %H:%M')} · Cəmi audit edilən çıxış: {len(all_rows)}*",
+        "",
+        "> **Qeyd:** `Ciddi Səhv%` = səviyyə uyğunsuzluğu istisna olmaqla, məna itkisi, şərt/istisna, rəqəm/tarix, halüsinasiya və ya dil/kalka səhvi olan çıxışların payı. `Ümumi Səhv%` = 6 kateqoriyadan hər hansı biri.",
+        "",
+    ]
 
-    lines = ["# AzSimple Hissə 3 — Səhv Taksonomiyası Nəticələri", ""]
-    header = "| Model | N | " + " | ".join(ERROR_COLS) + " | Format! | Any Error% |"
-    sep = "|" + "|".join(["---"] * (len(ERROR_COLS) + 4)) + "|"
-    lines.extend([header, sep])
+    for suite_key, suite_title in [
+        ("benchmark50", "Benchmark-50: Kommersiya Modelləri (50 mətn × 3 səviyyə = 150 çıxış/model)"),
+        ("pilot19", "Pilot-19: Açıq Zero-Shot Modellər (19 mətn × 3 səviyyə = 57 çıxış/model)"),
+    ]:
+        srows = [r for r in all_rows if r["suite"] == suite_key]
+        if not srows:
+            continue
+        models = sorted({r["model"] for r in srows})
+        domains = sorted({r["domain"] for r in srows})
 
-    for model, mrows in sorted(by_model.items()):
-        n = len(mrows)
-        counts = {c: sum(int(r.get(c) or 0) for r in mrows) for c in ERROR_COLS}
-        fmt = sum(int(r.get("format_noise") or 0) for r in mrows)
-        any_err = sum(1 for r in mrows if any(int(r.get(c) or 0) for c in ERROR_COLS))
-        cols = [f"`{model}`", str(n)]
-        cols += [f"{100.0 * counts[c] / n:.1f}%" for c in ERROR_COLS]
-        cols += [f"{100.0 * fmt / n:.1f}%", f"{100.0 * any_err / n:.1f}%"]
-        lines.append("| " + " | ".join(cols) + " |")
+        overall = {m: _agg_rows([r for r in srows if r["model"] == m]) for m in models}
+        by_domain = {
+            d: {m: _agg_rows([r for r in srows if r["model"] == m and r["domain"] == d]) for m in models}
+            for d in domains
+        }
+        by_level = {
+            lv: {m: _agg_rows([r for r in srows if r["model"] == m and r["level"] == lv]) for m in models}
+            for lv in LEVELS
+        }
+        summary_json["suites"][suite_key] = {
+            "overall": overall,
+            "by_domain": by_domain,
+            "by_level": by_level,
+        }
 
-    top10 = [r for r in all_rows if str(r.get("top10_candidate", "")).strip().lower() in ("1", "yes", "true", "x")]
-    if top10:
-        lines.extend(["", f"## Seçilmiş Səhv Misalları ({len(top10)} namizəd)", ""])
-        for i, r in enumerate(top10[:10], 1):
-            errs = [c for c in ERROR_COLS if int(r.get(c) or 0)]
-            lines.append(f"### Misal {i}: `{r['id']}` ({r['domain']} / {r['level']}) — `{r['model']}`")
-            lines.append(f"- **Səhv növləri:** {', '.join(errs)}")
-            lines.append(f"- **Orijinal:** {r['original_text']}")
-            lines.append(f"- **Model çıxışı:** {r['model_output']}")
-            if r.get("notes"):
-                lines.append(f"- **İzah:** {r['notes']}")
-            lines.append("")
+        lines.append(f"## {suite_title}")
+        lines.append("")
+        lines.append("### Ümumi (Overall)")
+        lines.extend(_render_table(overall))
+        lines.append("")
 
-    md_out = ROOT / "runs" / "benchmark_summary" / "error_taxonomy_summary.md"
-    md_out.parent.mkdir(parents=True, exist_ok=True)
+        lines.append("### Domen üzrə (Track 2)")
+        for d in domains:
+            lines.append(f"\n#### Domen: `{d}`")
+            lines.extend(_render_table(by_domain[d]))
+        lines.append("")
+
+        lines.append("### Səviyyə üzrə (Track 2)")
+        for lv in LEVELS:
+            lines.append(f"\n#### Səviyyə: `{lv}`")
+            lines.extend(_render_table(by_level[lv]))
+        lines.append("")
+
+    out_dir = ROOT / "runs" / "benchmark_summary"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    md_out = out_dir / "error_taxonomy_summary.md"
+    js_out = out_dir / "error_taxonomy_summary.json"
     md_out.write_text("\n".join(lines), encoding="utf-8")
-    print("\n".join(lines))
-    print(f"\nSaxlanıldı: {jsonl_out} və {md_out}")
+    js_out.write_text(json.dumps(summary_json, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[OK] Yazıldı: {jsonl_out}, {md_out}, {js_out}")
 
 
 def main():
