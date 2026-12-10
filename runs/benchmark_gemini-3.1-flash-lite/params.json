@@ -1,0 +1,8 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "v4",
+  "temperature": 0.3,
+  "texts_done": 13,
+  "texts_target": 50,
+  "note": "Initial 13/50 reused from data/generated/parallel_v0.jsonl; remaining 37 to be collected"
+}

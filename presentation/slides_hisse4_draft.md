@@ -28,9 +28,19 @@
 
 ---
 
-## Slayd 4 — Benchmark Nəticələri + Real Səhv Misalları (Hissə 3 · İlahə) ⏳ Gözlənilir
-- 50 mürəkkəb mətn üzrə GPT / Gemini / Claude / DeepSeek / lokal model müqayisə cədvəli (SARI, BERTScore, səhv növləri)
-- Ən təsirli 2–3 real səhv misalı (rəqəm itkisi, hüquqi şərtin atılması, halüsinasiya)
+## Slayd 4 — Benchmark Nəticələri + Real Səhv Misalları (Hissə 3 · İlahə) ✅ Qaralama hazırdır *(LoRA + Gold SARI əlavə olunacaq)*
+
+**Başlıq:** Hazır modellər Azərbaycanca hüquqi və bank mətnlərində harada səhv edir?
+- **Benchmark-50** (20 `qanun` + 15 real 2026 `bank` [ABB, Rabitabank, PAŞA Bank] + 15 `xəbər`; **0% train/val sızması**; eyni `v4` prompt × 3 səviyyə = **150 çıxış/model**) + **Pilot-19** (4 açıq zero-shot model = 228 çıxış; **cəmi 678 audit edilmiş çıxış**):
+  - **Tier 1 (High-Reasoning Kommersiya):** `Gemini Neon (High)` **93.3% təmiz** (`0.7%` ciddi səhv) · `GPT-6.2 Sol (High)` **91.3% təmiz** (`0.0%` ciddi səhv, ən qısa uşaq cümlələri: `8.6` söz).
+  - **Tier 2 (Standart Kommersiya API):** `deepseek-chat` **38.0% təmiz** · **`11.3%` ciddi red-line səhvi** (`bank`-da **`17.8%`**, `uşaq`-da **`22.0%`**; 30% izahsız termin).
+  - **Tier 3 (Açıq 1.5B–3B Zero-Shot):** **84.2%–98.2% səhv**; hamısı SARI-də (`37.4–41.8`) mətni dəyişməməkdən (`47.1`) **aşağıdır** → *LoRA fine-tune zəruridir!*
+  - **Əsas Track 2 tapıntısı:** Bütün modellər üçün ən çətin domen **`bank`** (`Gemini`: `82.2%`, `GPT`: `86.7%`, `DeepSeek`: `24.4%` təmiz) və ən riskli səviyyə **`uşaq`**dır.
+- **Təqdimat üçün 3 ən təsirli real səhv misalı** (`data/benchmark/top10_errors.md` + `report/figures/fig4_error_taxonomy.svg`):
+  1. **İstisnanın tərsinə çevrilməsi (`Llama-3.2-3B`, Əmək Məc. m.16):** *"müvafiq işi olmadığı"* → ***"yox deyil"*** (ikiqat inkarla hüquqi şərt 180° çevrilib); `gemma-2-2b` isə **"yolverilməzdir"** hökmünü tam silib.
+  2. **Yanlış maliyyə tərifi və bənd itkisi (`deepseek-chat`, ABB bənd 27.16 & 27.18):** *güzəşt müddəti* (faizsiz dövr) → ***"kreditin qaytarılması üçün əlavə vaxt"***; `27.15/27.16` bənd nömrələri silinib, *"həmin bənddə"* istinadı boşda qalıb.
+  3. **Hüquqi müddət və şərt itkisi (`deepseek-chat`, PAŞA Bank bənd 4.3 & Rabitabank 4.45):** məcburi *"7 iş günündən gec olmayaraq"* bildiriş → qeyri-müəyyən *"gecikmədən"* + *"7 iş günü içində"* türk kalkası; 30 günlük imtina istisnasına icazəsiz *"yalnız"* əlavəsi.
+- `[TBD: Fine-tune olunmuş lokal Qwen2.5-3B / Llama-3.2-3B sətri və Gold SARI rəqəmi əlavə olunacaq]`
 
 ---
 

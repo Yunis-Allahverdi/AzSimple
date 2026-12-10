@@ -1,0 +1,366 @@
+﻿id,domain,level,model,suite,original_text,critical_elements,model_output,auto_flags,format_noise,mena_itkisi,sert_istisna_atilib,reqem_tarix_sehvi,halusinasiya,seviyyeye_uygun_deyil,dil_sehvi_kalka,severity_1_to_3,top10_candidate,notes
+qanun_c5beec04b6,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,1. Bu Məcəllənin və əmək qanunvericiliyinə dair digər normativ hüquqi aktların tələblərinə əməl olunmasına dövlət nəzarətini müvafiq icra hakimiyyəti orqanı həyata keçirir.,,"Bu mətn 1-4-cü sinif oxu səviyyəsi üçün sadələşdirildi:
+
+""""""1. Bu Məcəllənin və əmək qanunvericiliyinə dair digər normativ hüquqi aktların tələblərinə əməl olunmasına dövlət nəzarətini müvafiq icra hakimiyyəti orqanı həyata keçirir.""""""
+
+Sadələşdirilmələr:
+- Cümlə ən çox 10-12 söz.
+- Gündəlik sözlər.
+- Uzun siyahılar ayrı-ayrı qısa sətirlərə bölünur.
+- Terminlər qalır, amma üslub aydın olur.",uzun=1,1,0,0,0,1,1,0,2,,
+qanun_c5beec04b6,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,1. Bu Məcəllənin və əmək qanunvericiliyinə dair digər normativ hüquqi aktların tələblərinə əməl olunmasına dövlət nəzarətini müvafiq icra hakimiyyəti orqanı həyata keçirir.,,"Bu mətn yeniyetmə oxu səviyyəsidir. Bu xüsusiyyət, cümlənin ən çox 15-18 sözlu qalmasının qorumaqlaşdırılması ilə başlayır. Cümlyorunuzun özünüza uyğun bir öyrənmə qabiliyyatı ilə qalmasından ibarətdir. Bu xüsusiyyət, cümlənin ən çox 15-18 sözlu qalmasının qorumaqlaşdırılması ilə başlayır. Cümlyorunuzun özünüza uyğun bir öyrənmə qabiliyyatı ilə qalmasından ibarətdir.",OK,0,0,0,0,1,1,1,2,,
+qanun_c5beec04b6,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,1. Bu Məcəllənin və əmək qanunvericiliyinə dair digər normativ hüquqi aktların tələblərinə əməl olunmasına dövlət nəzarətini müvafiq icra hakimiyyəti orqanı həyata keçirir.,,"Bu mətn ümumi oxu səviyyəsidir. Cümle 20-25 söz edir, əsas terminlərdən qalır və terminlərə qalır. Umarım bu sadələşdirmə mütəxəssisi ilə qalan mətnlərə baxış imkanı verirsiniz.",OK,0,0,0,0,1,1,1,2,,
+qanun_ca0cdb277c,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"2. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqan fəaliyyət istiqamətlərinə uyğun olaraq işəgötürənlərdən zəruri olan məlumatların tam, düzgün və vaxtında təqdim edilməsini, habelə əmək qanunvericiliyinin pozulmasında təqsirkar şəxslərdən yol verdikləri hüquq pozuntularının aradan qaldırılmasını tələb etmək, onları Azərbaycan Respublikasının İnzibati Xətalar Məcəlləsi ilə müəyyən olunmuş hallarda və qaydada inzibati məsuliyyətə cəlb etmək və digər məsuliyyətə cəlb olunması üçün müvafiq orqanlar qarşısında məsələ qaldırmaq hüququna malikdir.",,"Bu mətn üçün sadələşdirildi:
+
+2. Emək qanunvericiliyinə eməl olunmasına dövlət nəzarəti həyata keçirən orqan fəaliyyət istiqamətlərinə uyğun olaraq işəgötürənlərdən zəruri olan məlumatların tam, düzgün və vaxtında təqdim edilməsini, habelə emək qanunvericiliyinin pozulmasında təqsirkar şəxslərdən yol verdikləri hüquq pozuntularının aradan qaldırılmasını tələb etmək, onları Azərbaycan Respublikasının İnzibati Xətalar Məcəlləsi ilə müəyyən olunmuş hallarda və qaydada inzibati məsuliyyətə cəlb etmək və digər məsuliyyətə cəlb olunması üçün müvafiq orqanlar qarşısında məsələ qaldırmaq hüququna malikdir.[57]
+
+Bu mətnin oxu səviyyəsi 1-4-cü sinif idi, cümlə ən çox 10-12 söz idi. Bu xüsusiyyətli mətnin oxu səviyyəsi üçün sadələşdirildi.",uzun=2 format,1,0,0,0,1,1,0,2,,
+qanun_ca0cdb277c,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"2. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqan fəaliyyət istiqamətlərinə uyğun olaraq işəgötürənlərdən zəruri olan məlumatların tam, düzgün və vaxtında təqdim edilməsini, habelə əmək qanunvericiliyinin pozulmasında təqsirkar şəxslərdən yol verdikləri hüquq pozuntularının aradan qaldırılmasını tələb etmək, onları Azərbaycan Respublikasının İnzibati Xətalar Məcəlləsi ilə müəyyən olunmuş hallarda və qaydada inzibati məsuliyyətə cəlb etmək və digər məsuliyyətə cəlb olunması üçün müvafiq orqanlar qarşısında məsələ qaldırmaq hüququna malikdir.",,"Bu mətnin yeniyetmə oxu səviyyəsi üçün sadələşdirildiyi və qeyri edildiyi göstərir:
+
+```markdown
+2. Emək qanunvericiliyinə eməl olunmasına dövlət nəzarəti həyata keçirən orqan fəaliyyət istiqamətlərinə uyğun olaraq işəgötürənlərdən zəruri olan məlumatların tam, düzgün və vaxtında təqdim edilməsini, habelə emək qanunvericiliyinin pozulmasında təqsirkar şəxslərdən yol verdikləri hüquq pozuntularının aradan qaldırılmasını tələb etmək, onları Azərbaycan Respublikasının İnzibati Xətalar Məcəlləsi ilə müəyyən olunmuş hallarda və qaydada inzibati məsuliyyətə cəlb etmək və digər məsuliyyətə cəlb olunması üçün müvafiq orqanlar qarşısında məsələ qaldırmaq hüququna malikdir.[57]
+```
+
+Bu sadələşdirilməsi, mətnin özünü koruydu və oxu səviyyəsini qorumağa kömək etdirdi.",uzun=1 format,1,0,0,0,1,1,0,2,,
+qanun_ca0cdb277c,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"2. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqan fəaliyyət istiqamətlərinə uyğun olaraq işəgötürənlərdən zəruri olan məlumatların tam, düzgün və vaxtında təqdim edilməsini, habelə əmək qanunvericiliyinin pozulmasında təqsirkar şəxslərdən yol verdikləri hüquq pozuntularının aradan qaldırılmasını tələb etmək, onları Azərbaycan Respublikasının İnzibati Xətalar Məcəlləsi ilə müəyyən olunmuş hallarda və qaydada inzibati məsuliyyətə cəlb etmək və digər məsuliyyətə cəlb olunması üçün müvafiq orqanlar qarşısında məsələ qaldırmaq hüququna malikdir.",,"Bu mətn ümumi oxu səviyyəsində sadələşdirildi:
+
+Cümlə 15-18 söz, terminlər qalır, amma üslub aydın olur. Cümlə ən çox 20-25 söz, terminlər qalır, amma üslub aydın olur. Umarım bu sadələşdirilməsi məcburdirsən.",OK,0,1,0,0,1,1,1,3,,
+qanun_55c3a15bc4,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"3. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqanın hüquqları, vəzifələri və fəaliyyət qaydaları müvafiq icra hakimiyyəti orqanı tərəfindən təsdiq edilmiş Əsasnamə ilə tənzim edilir.",,"Bu mətn üçün sadələşdirilməsi:
+
+""""""3. Orqanın hüquqları, vəzifələri və fəaliyyət qaydaları müvafiq icra hakmiyyəti orqanı tərəfindən tənzim edilir, və əmək qanunvericiliyinə əməl olunmasına dövlət nəzarəti həyata keçirilir.""""""
+
+Bu mətn 10-12 söz qalır, əsas terminlər qalır və qızıl qısa sətirlərə bölülür. Bu mətn əksər oxu səviyyəsi üçün sadələşdirildi.",uzun=2,1,0,0,0,1,1,0,2,,
+qanun_55c3a15bc4,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"3. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqanın hüquqları, vəzifələri və fəaliyyət qaydaları müvafiq icra hakimiyyəti orqanı tərəfindən təsdiq edilmiş Əsasnamə ilə tənzim edilir.",,"Bu mətn üçün yeniyetmə oxu səviyyəsi üçün sadələşdirilməsi:
+
+3. Emək qanunvericiyyinə eməl olunmasına dövlət nəzarətini həyata keçirən orqanın hüquqları, vəzifələri və fəaliyyət qaydaları müvafiq icra hakimiyyəti orqanı tərəfindən təsdiq edilmiş Asasnama ilə tənzim edilir.",uzun=1,0,0,0,0,1,1,0,2,,
+qanun_55c3a15bc4,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"3. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqanın hüquqları, vəzifələri və fəaliyyət qaydaları müvafiq icra hakimiyyəti orqanı tərəfindən təsdiq edilmiş Əsasnamə ilə tənzim edilir.",,"Bu mətn üçün sadələşdirilməsi:
+
+""""""3. Orqanın hüquqları, vəzifələri və fəaliyyət qaydaları müvafiq icra hakmiyyəti orqanı tərəfindən tənzim edilir, və əmək qanunvericiliyinə əməl olunmasına dövlət nəzarəti həyata keçirilir.""""""
+
+Bu sadələşdirilməsi:
+- Cümlə ən çox 15-18 söz;
+- əsas terminlər qalır, ilk dəfə işlənəndə izah olunur;
+- passiv və ağır isimləşmələr fəal feillə əvəz olunur;
+- uzun siyahılar ayrı-ayrı qısa sətirlərə bölünür.",OK,1,0,0,0,1,1,0,2,,
+qanun_fdedf05007,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,4. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqan bu Məcəllə ilə və digər normativ hüquqi aktlarla məhkəmənin səlahiyyətinə aid olan məsələlərin həlli üzrə fəaliyyət göstərə bilməz.,,"Bu mətn 4-cü sinif oxu səviyyəsi üçün sadələşdirildi:
+
+""""""4. Emək qanunvericiliyinə eməl olunmasına dövlət nəzarəti həyata keçirən orqan bu Məcəllə ilə və digər normativ hüquqi aktlarla məhkəmənin səlahiyyətinə aid olan məsələlərin həlli üzrə fəaliyyət göstərə bilməz.""""""",uzun=1,1,0,0,0,1,1,0,2,,
+qanun_fdedf05007,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,4. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqan bu Məcəllə ilə və digər normativ hüquqi aktlarla məhkəmənin səlahiyyətinə aid olan məsələlərin həlli üzrə fəaliyyət göstərə bilməz.,,"Bu mətn yeniyetmə oxu səviyyəsidir. Bu xüsusiyyəti sadələrsizdir, ama özünüza uyğun bir sadələşdiriciyə bərabər olacaq:
+
+""""""4. Emək qanunvericiliyinə eməl olunmasına dövlət nəzarətini həyata keçirən orqan bu Məcəllə ilə və digər normativ hüquqi aktlarla məhkəmənin səlahiyyətinə aid olan məsələlərin həlli üzrə fəaliyyət göstərə bilməz.""""""
+
+Sadələşdirildikdən sonra, bu mətn yeniyetmə oxu səviyyəsidir.",uzun=1,1,0,0,0,1,1,0,2,,
+qanun_fdedf05007,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,4. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqan bu Məcəllə ilə və digər normativ hüquqi aktlarla məhkəmənin səlahiyyətinə aid olan məsələlərin həlli üzrə fəaliyyət göstərə bilməz.,,"Bu mətn ümumi oxu səviyyəsində sadələşdirildi:
+
+""""""4. Orqan bu Məcəllə ilə və digər normativ hüquqi aktlarla məhkəmənin səlahiyyətinə aid olan məsələlərin həlli üzrə fəaliyyət göstərə bilməz.""""""
+
+Bu mətnin özünüza qərar verən oxu səviyyəsi ümumi (böyük oxucu) idi. Bu oxu səviyyəsi üçün sadələşdirilməsini qeyri edən mətnlər, əvvələnən oxu səviyyəsi üçün sadələşdirilməsini qeyri edən mətnlər, və əvvələnən oxu səviyyəsi üçün sadələşdirilməsini qeyri edən mətnlər arasında bir çox təcrübə edir.",uzun=1,1,0,0,0,1,1,0,2,,
+qanun_1252b6ff2a,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqanın vəzifəli şəxslərinin bu Məcəllənin və əmək qanunvericiliyinə dair digər normativ hüquqi aktların tələblərinə əməl olunmasına dair qəbul etdiyi qərarların, göstərişlərin işəgötürənlər və işçilər, habelə əmək münasibətlərinin digər iştirakçıları tərəfindən icrası məcburidir.",,"Bu mətn üçün sadələşdirilməsi:
+
+5. Emək qanunvericiliyinə eməl olunmasına dövlət nəzarəti həyata keçirən orqanın vəzifəli şəxslərinin bu Məcəllənin və emək qanunvericiliyinə dair digər normativ hüquqi aktların tələblərinə eməl olunmasına dair qəbul etdiyi qərarların, göstərişlərin işəgötürənlər və işçilər, habelə emək münasibətlərinin digər iştirakçıları tərəfindən icrası məcburidir.[58]
+
+Bu sadələşdirilməsi, cümlənin ən çox 10-12 sözlu qalır, terminlər qalır və hər termin, o cümlədən tibbi və hüquqi terminlər, mötərizədə sadə sözlərlə izah olunur. Bu sadələşdirilmə, cümlənin ən çox 15-18 sözlu qalır və əsas terminlər qalır, ilk dəfə işlənəndə izah olunur.",uzun=3 format,1,0,0,0,1,1,0,2,,
+qanun_1252b6ff2a,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqanın vəzifəli şəxslərinin bu Məcəllənin və əmək qanunvericiliyinə dair digər normativ hüquqi aktların tələblərinə əməl olunmasına dair qəbul etdiyi qərarların, göstərişlərin işəgötürənlər və işçilər, habelə əmək münasibətlərinin digər iştirakçıları tərəfindən icrası məcburidir.",,"Bu mətnin yeniyetmə oxu səviyyəsi üçün sadələşdirildiyi və qeyri edilməsi:
+
+5. Emək qanunvericiliyinə eməl olunmasına dövlət nəzarəti həyata keçirən orqanın vəzifəli şəxslərinin bu Məcəllənin və emək qanunvericiliyinə dair digər normativ hüquqi aktların tələblərinə eməl olunmasına dair qəbul etdiyi qərarların, göstərişlərin işəgötürənlər və işçilər, habelə emək münasibətlərinin digər iştirakçıları tərəfindən icrası məcburidir.[58]
+
+Bu sadələşdirilməsi, cümlənin ən çox 15-18 sözlu qalındığı və terminlərin qalındığı ilə qəbul edilir. Bu sadələşdirilmə, cümlənin özünüza qəbul etmək və terminlərinin özünüza qəbul etmək üçün qəbul edilir.",uzun=1 format,1,0,0,0,1,1,0,2,,
+qanun_1252b6ff2a,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqanın vəzifəli şəxslərinin bu Məcəllənin və əmək qanunvericiliyinə dair digər normativ hüquqi aktların tələblərinə əməl olunmasına dair qəbul etdiyi qərarların, göstərişlərin işəgötürənlər və işçilər, habelə əmək münasibətlərinin digər iştirakçıları tərəfindən icrası məcburidir.",,"Bu mətn ümumi oxu səviyyəsidir. Bu xüsusiyyat, cümlənin ən çox 20-25 sözlu qalınca sadələşdirilməlidir. Bu xüsusiyyat, cümlənin ən çox 15-18 sözlu qalınca passiv və ağır isimləşmələr fəal feillə əvəz oluna bilər. 
+
+Bu mətnin ən çox 20-25 sözlu qalınca sadələşdirilməsi:
+
+5. Emək qanunvericiliyinə eməl olunmasına dövlət nəzarəti həyata keçirən orqanın vəzifəli şəxslərinin bu Məcəllənin və emək qanunvericiliyinə dair digər normativ hüquqi aktların tələblərinə eməl olunmasına dair qəbul etdiyi qərarların, göstərişlərin işəgötürənlər və işçilər, habelə emək münasibətlərinin digər iştirakçıları tərəfindən icrası məcburidir.[58]
+
+Bu sadələşdirilməsi, cümlənin ən çox 15-18 sözlu qalınca passiv və ağır isimləşmələr fəal feillə əvəz oluna bilər.",uzun=1 format,1,0,0,0,1,1,0,2,,
+qanun_401c9bd4a5,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,6. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqanın vəzifəli şəxslərinin qərarlarından və göstərişlərindən inzibati qaydada və (və ya) məhkəməyə şikayət verilə bilər.,,"Bu mətn üçün sadələşdirilməsi:
+
+6. Emək qanunvericiyyinə eməl olunmasına dövlət nəzarəti həyata keçirən orqanın vəzifəli şəxslərinin qərarlarından və göstərişlərindən inzibatı qaydada və (və ya) məhkəməyə şikayət verilə bilər. [59]
+
+Bu sadələşdirilməsi:
+- Cümlə ən çox 10-12 söz;
+- Gündəlik sözlər;
+- Uzun siyahılar ayrı-ayrı qısa sətirlərə bölünür;
+- Terminlər qalır, amma üslub aydın olur;
+- İstisnaları sadalayanda hər birinin hansı hökmə aid olduğunu ayrıca yaz;
+- ""Yalnız"" sözləri əlavə etmə və silmə;
+- Mətndə olmayan məlumat əlavə etmə;
+- Belə məlumat olan hər cümlədə ""dedi"", ""bildirdi"", ""onun sözlərinə görə"" kimi ifadə olmalıdır;
+- Yalnız ədəbi Azərbaycan dilində yaz;
+- Türk və rus kalkalarından qaç;
+- Sadələşdirilmiş mətni düz mətn kimi qaytar.",əlavə=yalnız uzun=2 format,1,0,0,0,1,1,0,2,,
+qanun_401c9bd4a5,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,6. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqanın vəzifəli şəxslərinin qərarlarından və göstərişlərindən inzibati qaydada və (və ya) məhkəməyə şikayət verilə bilər.,,"Bu mətnin yeniyetmə oxu səviyyəsi üçün sadələşdirildiyi:
+
+6. Emək qanunvericiliyinə eməl olunmasına dövlət nəzarəti həyata keçirən orqanın vəzifəli şəxslərinin qərarlarından və göstərişlərindən inzibatı qaydada və (və ya) məhkəməyə şikayət verilə bilər. [59]
+
+Bu sadələşdirilməsi:
+- Cümlə ən çox 15-18 söz;
+- İşlənən terminlər qalır, ilk dəfə işlənəndə izah olunur;
+- Passiv və ağır isimləşmələr fəal feillə əvəz olunur (""eməklərinin qərarlarından və göstərişlərdən inzibatı qaydada və (və ya) məhkəməyə şikayət verilə bilər"" → ""eməklərinin qərarlarından və göstərişlərdən inzibatı qaydada və (və ya) məhkəməyə şikayət verilə bilər"").",uzun=2 format,1,0,0,0,1,1,0,2,,
+qanun_401c9bd4a5,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,6. Əmək qanunvericiliyinə əməl olunmasına dövlət nəzarətini həyata keçirən orqanın vəzifəli şəxslərinin qərarlarından və göstərişlərindən inzibati qaydada və (və ya) məhkəməyə şikayət verilə bilər.,,"Bu mətn ümumi oxu səviyyəsində sadələşdirilməmişdir:
+
+6. Emək qanunvericiliyinə eməl olunmasına dövlət nəzarəti həyata keçirən orqanın vəzifəli şəxslərinin qərarlarından və göstərişlərindən inzibat edildikdən məhkəməyə şikayət verilə bilər. [59]
+
+Bu sadələşdirilməsi:
+- Cümlə ən çox 20-25 söz;
+- Uzun cümlələr mütləq bölünür;
+- Terminlər qalır, amma üslub aydın olur;
+- Hər bir terminin qısa, ümumi qəbul olunmuş izahını mötərizədə vermək olar;
+- İstisnaları sadalayanda hər birinin hansı hökmə aid olduğunu ayrıca yaz;
+- Mətndə olmayan məlumat əlavə etmə;
+- Yalnız ədəbi Azərbaycan dilində yaz;
+- Sadələşdirilmiş mətni düz mətn kimi qaytar;
+
+Bu sadələşdirilməsi, mətnin özünü koruyacaq və daha basitleşəcək idi.","əlavə=yalnız,mütləq format",1,0,0,0,1,1,0,2,,
+qanun_e10e2b3b61,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,7. Müvafiq icra hakimiyyəti orqanı elektron informasiya sisteminə müvafiq icra hakimiyyəti orqanının real vaxt rejimində inteqrasiya olunmasını təmin etməlidir.,,"Bu mətn üçün sadələşdirilməsi:
+
+7. Müvafiq icra hakimiyyəti orqanı elektron informasiya sisteminə müvafiq icra hakimiyyəti orqanının real vaxt rejimində inteqrasiya olunmasını təmin etməlidir.
+
+(1-4-cü sinif oxu səviyyəsi)
+
+Bu mətn ən çox 10-12 söz edir, əksər cümlələrdə terminlər qalır və qızıl qısa sətirlərə bölünür. Başqa cümlələrə qalınmış terminlər, hər termin, o cümlədən tibbi və hüquqi terminlər, mötərizədə sadə sözlərlə izah olunur.",uzun=3,0,0,0,0,1,1,0,2,,
+qanun_e10e2b3b61,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,7. Müvafiq icra hakimiyyəti orqanı elektron informasiya sisteminə müvafiq icra hakimiyyəti orqanının real vaxt rejimində inteqrasiya olunmasını təmin etməlidir.,,"Bu mətn yeniyetmə oxu səviyyəsidir. Bu xüsusiyyat, cümlənin ən çox 15-18 sözlu ilə sadələşdirilməlidir. Bu xüsusiyyat üçün aşağıdakı sadələşdiriciyə uyğun:
+
+```markdown
+7. Müvafiq icra hakimiyyəti orqanı elektron informasiya sisteminə müvafiq icra hakimiyyəti orqanının real vaxt rejimində inteqrasiya olunmasını təmin etməlidir.[60]
+```
+
+Bu sadələşdiriciyə uyğun olan xüsusiyyatlar:
+- Cümlə ən çox 15-18 sözlu ilə sadələşdirildi.
+- İncələnmiş terminlər qalır, ilk dəfə işlənəndə izah olunur.
+- Passiv və ağır isimləşmələr fəal feillə əvəz olunur.
+
+Bu sadələşdiriciyə uyğun olan xüsusiyyatlar:
+- Cümlə ən çox 15-18 sözlu ilə sadələşdirildi.
+- İncələnmiş terminlər qalır, ilk dəfə işlənəndə izah olunur.
+- Passiv və ağır isimləşmələr fəal feillə əvəz olunur.",uzun=1 format,1,0,0,0,1,1,0,2,,
+qanun_e10e2b3b61,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,7. Müvafiq icra hakimiyyəti orqanı elektron informasiya sisteminə müvafiq icra hakimiyyəti orqanının real vaxt rejimində inteqrasiya olunmasını təmin etməlidir.,,"Bu mətn üçün sadələşdirilməsi:
+
+""""""7. Müvafiq icra hakimiyyəti orqanı elektron informasiya sisteminə müvafiq icra hakimiyyəti orqanının real vaxt rejimində integritasını təmin etməlidir.[60]""""""
+
+Bu mətnin oxu səviyyəsi ümumi idi. Bu mətn cümlədə 20-25 söz qaldığında, əsas terminlərdən qalır, amma terminlər qalır. Cümlə ən çox 20-25 söz edir, bu nöqtədə oxu səviyyəsi üçün sadələşdirildi.",format,1,0,0,0,1,1,0,2,,
+qanun_5ca9c70eba,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"Qeyd: Bu Məcəllədə “əmək münasibətlərinin iştirakçıları” dedikdə, işəgötürənlər, işçilər, mülkiyyətçi, işəgötürənin tabeçiliyində olan vəzifəli şəxslər, əməyin mühafizəsi xidmətlərinin nümayəndələri, işçinin öz hüquqlarını müdafiə etmək üçün müvəkkil etdiyi nümayəndəsi, həmkarlar ittifaqlarının nümayəndələri və işəgötürənlərin nümayəndəli orqanlarının səlahiyyətli vəzifəli şəxsləri başa düşülməlidir.",,"Bu mətn üçün sadələşdirilməsi:
+
+""""""Qeyd: Bu Məcəllədə “əmək münasibətlərinin iştirakçıları” dedikdə, işəgötürənlər, işçilər, mülkiyyətçi, işəgötürənin tabeçiliyində olan vəzifəli şəxslər, əməyin mühafizəsi xidmətlərinin nümayəndələri, işçinin öz hüquqlarını müdafiə etmək üçün müvəkkil etdiyi nümayəndəsi, həmkarlar ittifaqlarının nümayəndələri və işəgötürənlərin nümayəndəli orqanlarının səlahiyyətli vəzifəli şəxsləri başa düşülməlidir.""""""
+
+Sadələşdirilməsi:
+
+Bu mətn, azərbaycan dili üzrə ən çox 10-12 söz cümləsi ilə sadələşdirildi. Cümldən tibbi və hüquqi terminlər, öyrənmələr, müxtəlif mətnlər və istisna qalır. Cümle ən çox 15-18 söz edir və passiv və ağır isimləşmələr fəal feillə əvəz olur. Cümle ən çox 20-25 söz edir və terminlər qalır, amma üslub aydın olur. Cümle ən çox 15-18 söz edir və əsas terminlər qalır, ilk dəfə işlənəndə izah olunur. Cümle ən çox 10-12 söz edir və gəlir, əksər cümlələrd",uzun=4,1,0,0,0,1,1,1,2,,
+qanun_5ca9c70eba,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"Qeyd: Bu Məcəllədə “əmək münasibətlərinin iştirakçıları” dedikdə, işəgötürənlər, işçilər, mülkiyyətçi, işəgötürənin tabeçiliyində olan vəzifəli şəxslər, əməyin mühafizəsi xidmətlərinin nümayəndələri, işçinin öz hüquqlarını müdafiə etmək üçün müvəkkil etdiyi nümayəndəsi, həmkarlar ittifaqlarının nümayəndələri və işəgötürənlərin nümayəndəli orqanlarının səlahiyyətli vəzifəli şəxsləri başa düşülməlidir.",,"Bu mətnin yeniyetmə oxu səviyyəsi üçün sadələşdirildiyi:
+
+""""""Qeyd: Bu Məcəllədə “əmək münasibətlərinin iştirakçıları” dedikdə, işçilər, mülkiyyətçilər, işçinin tabeçiliyində olan vəzifəli şəxslər, əməyin mühafızəsi xidmətlərinin nümayəndələri, işçinin öz hüquqlarını müdafiə etmək üçün müvəkkil etdiyi nümayəndəsi, həmkarlar ittifaqlarının nümayəndələri və işçinin nümayəndəli orqanlarının səlahiyyətli vəzifəli şəxsləri başa düşülməlidir.""""""
+
+Sadələşdirilməsi:
+Bu mətnin yeniyetmə oxu səviyyəsi üçün sadələşdirildiyi:
+- Cümlə ən çox 15-18 söz;
+- əsas terminlər qalır, ilk dəfə işlənəndə izah olunur;
+- passiv və ağır isimləşmələr fəal feillə əvəz olunur (""xitam vermək"" → ""müqaviləni bitirmək"").
+
+Sadələşdirilmiş mətn:
+""""""Qeyd: Bu Məcəllədə “əmək münasibətlərinin iştirakçıları” dedikdə, işçilər, mülkiyyətçilər, işçinin tabeçiliyində olan vəzifəli şəxslər, əməyin mühafızəsi xidmətlərinin nümayəndələri, işçinin öz hüquqlarını müdafiə et",uzun=2,1,0,0,0,1,1,0,2,,
+qanun_5ca9c70eba,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"Qeyd: Bu Məcəllədə “əmək münasibətlərinin iştirakçıları” dedikdə, işəgötürənlər, işçilər, mülkiyyətçi, işəgötürənin tabeçiliyində olan vəzifəli şəxslər, əməyin mühafizəsi xidmətlərinin nümayəndələri, işçinin öz hüquqlarını müdafiə etmək üçün müvəkkil etdiyi nümayəndəsi, həmkarlar ittifaqlarının nümayəndələri və işəgötürənlərin nümayəndəli orqanlarının səlahiyyətli vəzifəli şəxsləri başa düşülməlidir.",,"Bu mətn ümumi oxu səviyyəsidir. Cümle ən çox 20-25 söz edir, əsas terminlər qalır və terminlər qalır. Umarım bu sadələşdirmə mütəxəssisi ilə qalır.",OK,0,0,0,0,1,1,1,2,,
+qanun_5a41269274,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"1. Əmək münasibətlərində vətəndaşlığına, cinsinə, irqinə, dininə, etnik mənsubiyyətinə, dilinə, yaşayış yerinə, əmlak vəziyyətinə, ictimai-sosial mənşəyinə, yaşına, ailə vəziyyətinə və ailə vəzifələrinə, əqidəsinə, siyasi baxışlarına, həmkarlar ittifaqlarına və ya başqa ictimai birliklərə mənsubiyyətinə, qulluq mövqeyinə, həmçinin işçinin işgüzar keyfiyyətləri, peşəkarlıq səriştəsi, əməyinin nəticələri ilə bağlı olmayan digər amillərə görə işçilər arasında hər hansı birbaşa və ya dolayı ayrı-seçkiliyə yol verilməsi, həmin amillər zəminində bilavasitə və ya dolayısı ilə imtiyazların və güzəştlərin müəyyən edilməsi, habelə hüquqlarının məhdudlaşdırılması qəti qadağandır.",,"Bu mətn üçün sadələşdirilməsi:
+
+1. Cümlə ən çox 10-12 söz;
+2. Gündəlik sözlər;
+3. Uzun siyahılar ayrı-ayrı qısa sətirlərə bölünür;
+
+Sadələşdirilmiş mətn:
+
+**Əmək münasibətlərində vətəndaşlığına, cinsinə, irqinə, dininə, etnik mənsubiyyətinə, dilinə, yaşayış yerinə, əmlak vəziyyətinə, ictimai-sosial mənşəyinə, yaşına, ailə vəziyyətinə və ailə vəzifələrinə, əqidəsinə, siyasi baxışlarına, həmkarlar ittifaqlarına və ya başqa ictimai birliklərə mənsubiyyətinə, qulluq mövqeyinə, həmçinin işçinin işgüzar keyfiyyətləri, peşəkarlıq səriştəsi, əməyinin nəticələri ilə bağlı olmayan digər amillərə görə işçilər arasında hər hansı birbaşa və ya dolayı ayrı-seçkiliyə yol verilməsi, həmin amillər zəminində bilavasitə və ya dolayısı ilə imtiyazların və güzəştlərin müəyyən edilməsi, habelə hüquqlarının məhdudlaşdırılması qəti qadağandır. [61]**",uzun=1 format,1,0,0,0,1,1,0,2,,
+qanun_5a41269274,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"1. Əmək münasibətlərində vətəndaşlığına, cinsinə, irqinə, dininə, etnik mənsubiyyətinə, dilinə, yaşayış yerinə, əmlak vəziyyətinə, ictimai-sosial mənşəyinə, yaşına, ailə vəziyyətinə və ailə vəzifələrinə, əqidəsinə, siyasi baxışlarına, həmkarlar ittifaqlarına və ya başqa ictimai birliklərə mənsubiyyətinə, qulluq mövqeyinə, həmçinin işçinin işgüzar keyfiyyətləri, peşəkarlıq səriştəsi, əməyinin nəticələri ilə bağlı olmayan digər amillərə görə işçilər arasında hər hansı birbaşa və ya dolayı ayrı-seçkiliyə yol verilməsi, həmin amillər zəminində bilavasitə və ya dolayısı ilə imtiyazların və güzəştlərin müəyyən edilməsi, habelə hüquqlarının məhdudlaşdırılması qəti qadağandır.",,"Bu mətn yeniyetmə oxu səviyyəsidir. Bu xüsusiyyət, cümlə ən çox 15-18 sözlu idi. Bu xüsusiyyətdə, cümlədən tibbi və hüquqi terminlər, öyrənmələr, müxtəlif terminlər və qızıl qısalara qazancıq terminlər qalır. Cümldən qalınan terminlər arasında ""işçilər"", ""həmkarlar"", ""itimai-baxışlar"", ""həmkarlar ittifaqları"", ""işçilər arasında hər hansı birbaşa və ya dolayı ayrı-seçkiliyə yol verilməsi"" və ""müqtəriklər"" idi.",uzun=1,0,0,0,0,1,1,0,2,,
+qanun_5a41269274,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"1. Əmək münasibətlərində vətəndaşlığına, cinsinə, irqinə, dininə, etnik mənsubiyyətinə, dilinə, yaşayış yerinə, əmlak vəziyyətinə, ictimai-sosial mənşəyinə, yaşına, ailə vəziyyətinə və ailə vəzifələrinə, əqidəsinə, siyasi baxışlarına, həmkarlar ittifaqlarına və ya başqa ictimai birliklərə mənsubiyyətinə, qulluq mövqeyinə, həmçinin işçinin işgüzar keyfiyyətləri, peşəkarlıq səriştəsi, əməyinin nəticələri ilə bağlı olmayan digər amillərə görə işçilər arasında hər hansı birbaşa və ya dolayı ayrı-seçkiliyə yol verilməsi, həmin amillər zəminində bilavasitə və ya dolayısı ilə imtiyazların və güzəştlərin müəyyən edilməsi, habelə hüquqlarının məhdudlaşdırılması qəti qadağandır.",,"Bu mətn ümumi oxu səviyyəsində sadələşdirildi:
+
+1. Cümlə ən çox 20-25 söz;
+2. Terminlər qalır, amma üslub aydın olur;
+3. Hər bir terminin qısa, ümumi qəbul olunmuş izahını mötərizədə vermək olar;
+4. İstisnaları sadalayanda hər birinin hansı hökmə aid olduğunu ayrıca yaz;
+5. Mətndə olmayan məlumat əlavə etmə;
+6. Yalnız ədəbi Azərbaycan dilində yaz;
+7. Türk və rus kalkalarından qaç;
+8. Sadələşdirilmiş mətni düz mətn kimi qaytar.
+
+Bu sadələşdirici mətn, ümumi oxu səviyyəsində sadələşdirilib.",əlavə=yalnız,0,0,0,0,1,1,0,2,,
+qanun_f489096ccc,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"İnsanın immunçatışmazlığı virusu ilə yaşayan şəxslərin işləməsinə yol verilməyən peşə növləri və vəzifələr istisna olmaqla, onları insanın immunçatışmazlığı virusuna yoluxması səbəbinə görə işə qəbul etməkdən, işdə irəli çəkməkdən imtina etmək və ya işdən azad etmək qadağandır. İşəgötürən işçinin insanın immunçatışmazlığı virusuna yoluxması barədə məlumata malik olduqda bu məlumatı açıqlamamalıdır.",,"Bu mətn üçün sadələşdirilməsi:
+
+İnsanın immunçatışmazlığı virusu ilə yaşayan şəxslərin işləməsinə yol verilməyən peşə növləri və vəzifələr istisna olmaqla, onları insanın immunçatışmazlığı virusuna yoluxması səbəbinə görə işə qəbul etməkdən, işdə irəli çəkməkdən imtina etmək və ya işdən azad etmək qadağandır. İşəgötürən işçinin insanın immunçatışmazlığı virusuna yoluxması barədə məlumata malik olduqda bu məlumatı açıqlamamalıdır.[62]
+
+Bu sadələşdirilməsi, cümlənin ən çox 10-12 sözlu qalınmış formatında hazırlanmış ve oxu səviyyəsi 1-4-cü sinifda qalınmışdır. Bu formatda, terminlər qalır, amma öyrənmələr qalınmışdır. Örnək, ""istisna olmaqla"" və ""işə qəbul etməkdən"" terminlərini qalır, ama ""yol verilməyən peşə növləri"" və ""uzun cümlələr mütləq bölünür"" terminlərini qalınmışdır.",əlavə=mütləq uzun=4 format,1,0,0,0,1,1,0,2,,
+qanun_f489096ccc,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"İnsanın immunçatışmazlığı virusu ilə yaşayan şəxslərin işləməsinə yol verilməyən peşə növləri və vəzifələr istisna olmaqla, onları insanın immunçatışmazlığı virusuna yoluxması səbəbinə görə işə qəbul etməkdən, işdə irəli çəkməkdən imtina etmək və ya işdən azad etmək qadağandır. İşəgötürən işçinin insanın immunçatışmazlığı virusuna yoluxması barədə məlumata malik olduqda bu məlumatı açıqlamamalıdır.",,"Bu mətnin yeniyetmə oxu səviyyəsi üçün sadələşdirildiyi və qeyri edildiyi göstərir:
+
+```markdown
+İnsanın immunçatışmazlığı virusu ilə yaşayan şəxslərin işləməsinə yol verilməyən peşə növləri və vəzifələr istisna olmaqla, onları insanın immunçatışmazlığı virusuna yoluxması səbəbinə görə işə qəbul etməkdən, işdə irəli çəkməkdən imtina etmək və ya işdən azad etmək qadağandır. İşəgötürən işçinin insanın immunçatışmazlığı virusuna yoluxması barədə məlumata malik olduqda bu məlumatı açıqlamamalıdır.[62]
+```
+
+Bu sadələşdirilməsi, cümlənin ən çox 15-18 sözlu qalındığı və terminlərin qalındığı öyrənmələr ilə qalınmışdır. Bu sadələşdirilməsi, cümlənin özünü qalınmış ve terminlərin özünü qalınmışdır.",uzun=1 format,1,0,0,0,1,1,0,2,,
+qanun_f489096ccc,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"İnsanın immunçatışmazlığı virusu ilə yaşayan şəxslərin işləməsinə yol verilməyən peşə növləri və vəzifələr istisna olmaqla, onları insanın immunçatışmazlığı virusuna yoluxması səbəbinə görə işə qəbul etməkdən, işdə irəli çəkməkdən imtina etmək və ya işdən azad etmək qadağandır. İşəgötürən işçinin insanın immunçatışmazlığı virusuna yoluxması barədə məlumata malik olduqda bu məlumatı açıqlamamalıdır.",,"Bu mətn ümumi oxu səviyyəsində sadələşdirildi:
+
+İnsanın immunçatışmazlığı virusu ilə yaşayan şəxslərin işləməsinə yol verilməyən peşə növləri və vəzifələr istisna olmaqla, onları insanın immunçatışmazlığı virusuna yoluxması səbəbinə görə işə qəbul etməkdən, işdə irəli çəkməkdən imtina etmək və ya işdən azad etmək qadağandır. İşəgötürən işçinin insanın immunçatışmazlığı virusuna yoluxması barədə məlumata malik olduqda bu məlumatı açıqlamamalıdır.[62]
+
+Bu sadələşdirilməsi:
+- Cümlə 15-18 söz;
+- Amma terminlər qalır, amma üslub aydın olur;
+- Uzun cümlələr mütləq bölünür;
+- Hər bir terminin qısa, ümumi qəbul olunmuş izahını mötərizədə vermək olar;
+- İstisnaları sadalayanda hər birinin hansı hökmə aid olduğunu ayrıca yaz;
+- İstisnaları sadalayanda hər birinin hansı öncədən başlaymış olduğunu yaz;
+- İstisnaları sadalayanda hər birinin hansı öncədən başlaymış olduğunu yaz;
+- İstisnaları sadalayanda hər birinin hansı öncədən başlaymış olduğunu yaz;
+- İstisnaları sadalayanda hər birinin hansı öncədən başlaymış olduğunu yaz;
+- İstisnaları sadalayanda hər birinin hansı öncədən başlaymış olduğunu yaz;
+- İstisnaları sadalayanda hər birinin hansı",əlavə=mütləq uzun=1 format,1,0,0,0,1,1,0,2,,
+qanun_64d958d44d,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"Şəxsin dağınıq skleroz xəstə olması səbəbinə görə əmək müqaviləsinin bağlanmasından imtina etmək və ya əmək müqaviləsinə xitam vermək (işəgötürənin müvafiq işi (vəzifəsi) olmadığı, habelə belə şəxslərin əməyindən istifadə olunmasına yol verilməyən iş yerlərinə işə götürməkdən imtina olunan hallar istisna olmaqla) yolverilməzdir.",,"Bu mətn üçün sadələşdirilməsi:
+
+Şəxsin dağınıq skleroz xəstə olması səbəbinə görə əmək müqaviləsinin bağlanmasından imtina etmək və ya əmək müqaviləsinə xitam vermək (işəgötürənin müvafiq işi (vəzifəsi) olmadığı, habelə belə şəxslərin əməyindən istifadə olunmasına yol verilməyən iş yerlərinə işə götürməkdən imtina olunan hallar istisna olmaqla) yolverilməzdir.[63]
+
+Sadələşdirilməsi:
+""Skleroz xəstə səbəbinə görə əmək müqaviləsinin bağlanmasından imtina etmək və ya əmək müqaviləsinə xitam vermək (işəgötürənin müvafiq işi (vəzifəsi) olmadığı, habelə belə şəxslərin əməyindən istifadə olunmasına yol verilməyən iş yerlərinə işə götürməkdən imtina olunan hallar istisna olmaqla) yolverilməzdir.""",uzun=2 format,1,0,0,0,1,1,0,2,,
+qanun_64d958d44d,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"Şəxsin dağınıq skleroz xəstə olması səbəbinə görə əmək müqaviləsinin bağlanmasından imtina etmək və ya əmək müqaviləsinə xitam vermək (işəgötürənin müvafiq işi (vəzifəsi) olmadığı, habelə belə şəxslərin əməyindən istifadə olunmasına yol verilməyən iş yerlərinə işə götürməkdən imtina olunan hallar istisna olmaqla) yolverilməzdir.",,"Bu mətnin yeniyetmə oxu səviyyəsi üçün sadələşdirildiyi:
+
+Şəxsin dağınıq skleroz xəstə olması səbəbinə görə əmək müqaviləsinin bağlanmasından imtina etmək və ya əmək müqaviləsinə xitam vermək (işəgötürənin müvafiq işi (vəzifəsi) olmadığı, habelə belə şəxslərin əməyindən istifadə olunmasına yol verilməyən iş yerlərinə işə götürməkdən imtina olunan hallar istisna olmaqla) yolverilməzdir.[63]
+
+Sadələşdirilməsi:
+Şəxsin dağınıq skleroz xəstə olması səbəbinə görə əmək müqaviləsinin bağlanmasından imtina etmək və ya əmək müqaviləsinə xitam vermək (işəgötürənin müvafiq işi (vəzifəsi) olmadığı, habelə belə şəxslərin əməyindən istifadə olunmasına yol verilməyən iş yerlərinə işə götürməkdən imtina olunan hallar istisna olmaqla) yolverilməzdir.",uzun=2 format,1,0,0,0,1,1,0,2,,
+qanun_64d958d44d,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"Şəxsin dağınıq skleroz xəstə olması səbəbinə görə əmək müqaviləsinin bağlanmasından imtina etmək və ya əmək müqaviləsinə xitam vermək (işəgötürənin müvafiq işi (vəzifəsi) olmadığı, habelə belə şəxslərin əməyindən istifadə olunmasına yol verilməyən iş yerlərinə işə götürməkdən imtina olunan hallar istisna olmaqla) yolverilməzdir.",,"Bu mətni ümumi oxu səviyyəsində sadələşdirə bilərsiniz:
+
+Şəxsin dağınıq skleroz xəstə olması səbəbinə görə əmək müqaviləsinin bağlanmasından imtina etmək və ya əmək müqaviləsinə xitam vermək (işəgötürənin müvafiq işi (vəzifəsi) olmadığı, habelə belə şəxslərin əməyindən istifadə olunmasına yol verilməyən iş yerlərinə işə götürməkdən imtina olunan hallar istisna olmaqla) yolverilməzdir.
+
+Bu mətnin özünüza uyğun olan oxu səviyyəsi üçün sadələşdirildi.",uzun=1,0,0,0,0,1,1,0,2,,
+qanun_f444d90971,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"Əlilliyi olan şəxsin səhhətinin peşə vəzifələrini yerinə yetirməsinə mane olduğu, yaxud başqa şəxslərin səhhəti və əmək təhlükəsizliyi üçün təhlükə törətdiyi hallar istisna olmaqla, onunla əlillik səbəbindən əmək müqaviləsini bağlamaqdan, işdə irəli çəkməkdən imtina edilməsinə, əmək müqaviləsinə xitam verilməsinə və öz razılığı olmadan başqa işə (peşəyə, vəzifəyə) keçirilməsinə yol verilmir.",,"Bu mətn üçün sadələşdirilməsi:
+
+""""""Əlilliyi olan şəxsin səhhətinin peşə vəzifələrini yerinə yetirməsinə mane olduğu, yaxud başqa şəxslərin səhhəti və əmək təhlükəsizliyi üçün təhlükə törətdiyi hallar istisna olmaqla, onunla əlillik səbəbindən əmək müqaviləsini bağlamaqdan, işdə irəli çəkməkdən imtina edilməsinə, əmək müqaviləsinə xitam verilməsinə və öz razılığı olmadan başqa işə (peşəyə, vəzifəyə) keçirilməsinə yol verilmir.[64]""""""
+
+Bu mətnin oxu səviyyəsi 1-ci sinif idi, cümlə ən çox 10-12 söz. Bu nöqtələrdən ibarət sadələşdirildi:
+
+- Cümlə ən çox 10-12 söz.
+- Uzun siyahılar ayrı-ayrı qısa sətirlərə bölünür.
+- Terminlər qalır, amma üslub aydın olur.
+- Hər şərt və istisna orijinalda hansı hökmə aid idisə, ona aid qalır. İstisnaları sadalayanda hər birinin hansı hökmə aid olduğunu ayrıca yaz. Şərt cümləsi (""...-sa/-sə, ..."") şərt kimi qalır; onu adi fakt və ya icazə cümləsinə çevirmə.
+- ""Yalnız"", ""mütləq"", ""heç vaxt"", ""təxminən"" kimi sözləri əlavə etmə və silmə.
+- Mətndə olmayan m","əlavə=yalnız,mütləq,heç vaxt,təxminən uzun=2 format",1,0,0,0,1,1,0,2,,
+qanun_f444d90971,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"Əlilliyi olan şəxsin səhhətinin peşə vəzifələrini yerinə yetirməsinə mane olduğu, yaxud başqa şəxslərin səhhəti və əmək təhlükəsizliyi üçün təhlükə törətdiyi hallar istisna olmaqla, onunla əlillik səbəbindən əmək müqaviləsini bağlamaqdan, işdə irəli çəkməkdən imtina edilməsinə, əmək müqaviləsinə xitam verilməsinə və öz razılığı olmadan başqa işə (peşəyə, vəzifəyə) keçirilməsinə yol verilmir.",,"Bu mətnin yeniyetmə səviyyəsi üçün sadələşdirildiyi və ilə bağlı qeyri:
+
+**Cümlə 10-12 söz:**  
+**Uzun siyahılar ayrı-ayrı qısa sətirlərə bölünur.**
+
+**Öxu səviyyəsi:**  
+**uşaq (1-4-cü sinif)**
+
+**Mətn:**  
+Əlilliyi olan şəxsin səhhətinin peşə vəzifələrini yerinə yetirməsinə mane olduğu, yaxud başqa şəxslərin səhhəti və əmək təhlükəsizliyi üçün təhlükə törətdiyi hallar istisna olmaqla, onunla əlillik səbəbindən əmək müqaviləsini bağlamaqdan, işdə irəli çəkməkdən imtina edilməsinə, əmək müqaviləsinə xitam verilməsinə və öz razılığı olmadan başqa işə (peşəyə, vəzifəyə) keçirilməsinə yol verilmir.[64]
+
+**Sadələşdirilmə:**  
+Əlilliyi olan şəxsin səhhətinin peşə vəzifələrini yerinə yetirməsinə mane olduğu, yaxud başqa şəxslərin səhhəti və əmək təhlükəsizliyi üçün təhlükə törətdiyi hallar istisna olmaqla, onunla əlillik səbəbindən əmək müqaviləsini bağlamaqdan, işdə irəli çəkməkdən imtina edilməsinə, əmək müqaviləsinə xitam verilməsinə və öz razılığı olmadan başqa işə (pe",uzun=2 format,1,0,0,0,0,1,0,1,,
+qanun_f444d90971,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"Əlilliyi olan şəxsin səhhətinin peşə vəzifələrini yerinə yetirməsinə mane olduğu, yaxud başqa şəxslərin səhhəti və əmək təhlükəsizliyi üçün təhlükə törətdiyi hallar istisna olmaqla, onunla əlillik səbəbindən əmək müqaviləsini bağlamaqdan, işdə irəli çəkməkdən imtina edilməsinə, əmək müqaviləsinə xitam verilməsinə və öz razılığı olmadan başqa işə (peşəyə, vəzifəyə) keçirilməsinə yol verilmir.",,"Bu mətn ümumi oxu səviyyəsidir. Bu mətnin özünüza qərar verəcək, ama bu oxu səviyyəsi üçün sadələşdirə bilərsiniz:
+
+- **Uşaq (1-4-cü sinif oxu səviyyəsi)**
+
+Bu oxu səviyyəsi üçün mətnin özünüza qərar verəcək. Bu oxu səviyyəsi üçün sadələşdirə bilərsiniz:
+
+```markdown
+Əlilliyi olan şəxsin səhhətinin peşə vəzifələrini yerinə yetirməsinə mane olduğu, yaxud başqa şəxslərin səhhəti və əmək təhlükəsizliyi üçün təhlükə törətdiyi hallar istisna olmaqla, onunla əlillik səbəbindən əmək müqaviləsini bağlamaqdan, işdə irəli çəkməkdən imtina edilməsinə, əmək müqaviləsinə xitam verilməsinə və öz razılığı olmadan başqa işə (peşəyə, vəzifəyə) keçirilməsinə yol verilmir.[64]
+```
+
+Bu mətnin özünüza qərar verəcək, ama bu oxu səviyyəsi üçün sadələşdirə bilərsiniz.",uzun=1 format,1,0,0,0,1,1,0,2,,
+qanun_27662deaca,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"2. Qadınlara, əlilliyi olan şəxslərə, ailə vəzifələri olan işçilərə, yaşı 18-dən az olan və sosial müdafiəyə ehtiyacı olan digər şəxslərə, habelə Azərbaycan Respublikasının işğaldan azad edilmiş ərazilərində işləyən mütəxəssislərə əmək münasibətlərində güzəştlərin, imtiyazların və əlavə təminatların müəyyən edilməsi ayrı-seçkilik hesab edilmir.",,"Bu mətn üçün sadələşdirilməsi:
+
+2. Qadınlara, əlilliyi olan şəxslərə, ailə vəzifələri olan işçilərə, yaşı 18-dən az olan və sosial müdafiəyə ehtiyacı olan digər şəxslərə, habelə Azərbaycan Respublikasının işğaldan azad edilmiş ərazilərində işləyən mütəxəssislərə əmək münasibətlərində güzəştlərin, imtiyazların və əlavə təminatların müəyyən edilməsi ayrı-seçkilik hesab edilmir.[65]
+
+Sadələşdirilməsi:
+- Cümlə ən çox 10-12 söz;
+- Gündəlik sözlər;
+- Uzun siyahılar ayrı-ayrı qısa sətirlərə bölünür;
+- Terminlər qalır, amma üslub aydın olur.
+
+Buna görə, bu mətn 1-4-cü sinif oxu səviyyəsi ilə sadələşdirilməmişdir.",uzun=1 format,1,0,0,0,1,1,0,2,,
+qanun_27662deaca,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"2. Qadınlara, əlilliyi olan şəxslərə, ailə vəzifələri olan işçilərə, yaşı 18-dən az olan və sosial müdafiəyə ehtiyacı olan digər şəxslərə, habelə Azərbaycan Respublikasının işğaldan azad edilmiş ərazilərində işləyən mütəxəssislərə əmək münasibətlərində güzəştlərin, imtiyazların və əlavə təminatların müəyyən edilməsi ayrı-seçkilik hesab edilmir.",,"Bu mətnin yeniyetmə oxu səviyyəsi üçün sadələşdirildiyi və qeyri:
+
+""""""2. Qadınlara, əlilliyi olan şəxslərə, ailə vəzifələri olan işçilərə, yaşı 18-dən az olan və sosial müdafiəyə ehtiyacı olan digər şəxslərə, habelə Azərbaycan Respublikasının işğaldan azad edilmiş ərazilərində işləyən mütəxəssislərə əmək münasibətlərində güzəştlərin, imtiyazların və əlavə təminatların müəyyən edilməsi ayrı-seçkilik hesab edilmir.[65]""""""
+
+Bu sadələşdirilməsi:
+- Cümlə 15-18 söz;
+- İşlənən terminlər qalır;
+- İlk dəfə işlənəndə izah olunur;
+- Passiv və ağır isimləşmələr fəal feillə əvəz olunur;
+- Uzun siyahılar ayrı-ayrı qısa sətirlərə bölünür.",uzun=1 format,1,0,0,0,1,1,0,2,,
+qanun_27662deaca,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"2. Qadınlara, əlilliyi olan şəxslərə, ailə vəzifələri olan işçilərə, yaşı 18-dən az olan və sosial müdafiəyə ehtiyacı olan digər şəxslərə, habelə Azərbaycan Respublikasının işğaldan azad edilmiş ərazilərində işləyən mütəxəssislərə əmək münasibətlərində güzəştlərin, imtiyazların və əlavə təminatların müəyyən edilməsi ayrı-seçkilik hesab edilmir.",,"Bu mətn ümumi oxu səviyyəsidir. Bu xüsusiyyət, cümlənin ən çox 20-25 sözlu qalmasında, terminlərin qalmasında, müxtəlif terminlərdə izah olunmasına dair öyrənmələr var. Bu xüsusiyyətdən ibarət cümlə:
+
+""""""2. Qadınlara, əlilliyi olan şəxslərə, ailə vəzifələri olan işçilərə, yaşı 18-dən az olan və sosial müdafiəyə ehtiyacı olan digər şəxslərə, habelə Azərbaycan Respublikasının işğaldan azad edilmiş ərazilərində işləyən mütəxəssislərə əmək münasibətlərində güzəştlərin, imtiyazların və əlavə təminatların müəyyən edilməsi ayrı-seçkilik hesab edilmir.[65]""""""
+
+Bu cümlə, ən çox 20-25 sözlu qalmasında, terminlərin qalmasında, müxtəlif terminlərdə izah olunmasına dair öyrənmələr var. Bu xüsusiyyətdən ibarət cümlə, ən çox 20-25 sözlu qalmasında, terminlərin qalmasında, müxtəlif terminlərdə izah olunmasına dair öyrənmələr var.",uzun=1 format,1,0,0,0,1,1,0,2,,
+qanun_9e1f922529,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,3. Əmək münasibətləri prosesində işçilər arasında bu maddənin birinci hissəsində göstərilən ayrı-seçkiliyə yol verən işəgötürən və ya digər fiziki şəxs qanunvericilikdə nəzərdə tutulmuş qaydada müvafiq məsuliyyət daşıyır.,,"Bu mətn üçün sadələşdirilməsi:
+
+3. Emək münasibətləri proqsesində işçilər arasında bu madde niçin birinci hissəsində göstərilən ayrı-seçkiliyə yol verən işəgötürən və ya digər fiziki şəxs qanunvericilikdə nəzərdə tutulmuş qaydada müvafiq məsuliyyət daşıyır.",uzun=1,0,0,0,0,1,1,0,2,,
+qanun_9e1f922529,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,3. Əmək münasibətləri prosesində işçilər arasında bu maddənin birinci hissəsində göstərilən ayrı-seçkiliyə yol verən işəgötürən və ya digər fiziki şəxs qanunvericilikdə nəzərdə tutulmuş qaydada müvafiq məsuliyyət daşıyır.,,"Bu mətn yeniyetmə oxu səviyyəsidir. Bu xüsusiyyətdə cümlə ən çox 15-18 söz edir, terminlər qalır və ilə əks olan qısa sözlərlə izah olunur. Cümldə öz qızıllıq və terminlər qalır, ama üslub aydın olur. Bu xüsusiyyətə uyğun olan mətn:
+
+""""""3. Əmək münasibətləri prosesində işçilər arasında bu maddənin birinci hissəsində göstərilən ayrı-seçkiliyə yol verən işəgötürən və ya digər fiziki şəxs qanunvericilikdə nəzərdə tutulmuş qaydada müvafiq məsuliyyət daşıyır.""""""",uzun=1,1,0,0,0,1,1,0,2,,
+qanun_9e1f922529,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,3. Əmək münasibətləri prosesində işçilər arasında bu maddənin birinci hissəsində göstərilən ayrı-seçkiliyə yol verən işəgötürən və ya digər fiziki şəxs qanunvericilikdə nəzərdə tutulmuş qaydada müvafiq məsuliyyət daşıyır.,,"Bu mətn üçün ümumi oxu səviyyəsi üçün sadələşdirilməsi:
+
+3. Emək münasibətləri prosesində işçilər arasında bu maddənin birinci hissəsində göstərilən ayrı-seçkiliyə yol verən işəgötürən və ya digər fiziki şəxs qanunvericilikdə nəzərdə tutulmuş qaydada müvafiq məsuliyyət daşıyır.
+
+Sadələşdirilməsi:
+3. Emək münasibətləri prosesində işçilər arasında bu maddənin birinci hissəsində göstərilən ayrı-seçkiliyə yol verən işəgötürən və ya digər fiziki şəxs qanunvericilikdə nəzərdə tutulmuş qaydada müvafiq məsuliyyət daşıyır.",uzun=2,0,0,0,0,1,1,0,2,,
+qanun_dd977d73fb,qanun,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,4. Ayrı-seçkiliyə məruz qalan işçi pozulmuş hüququnun bərpa edilməsi tələbi ilə məhkəməyə müraciət edə bilər.,,"Bu mətn 4-cü sinif oxu səviyyəsi üçün sadələşdirildi:
+
+""""""Ayrı-seçkiliyə məruz qalan işçi pozulmuş hüququnun bərpa edilməsi tələbi ilə məhkəməyə müraciət edə bilər.""""""",uzun=1,1,0,0,0,1,1,0,2,,
+qanun_dd977d73fb,qanun,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,4. Ayrı-seçkiliyə məruz qalan işçi pozulmuş hüququnun bərpa edilməsi tələbi ilə məhkəməyə müraciət edə bilər.,,"Bu mətnin yeniyetmə oxu səviyyəsi üçün sadələşdirildiyi:
+
+""""""4. Ayrı-seçkiliyə məruz qalan işçi pozulmuş hüququnun bərpa edilməsi tələbi ilə məhkəməyə müraciət edə bilər.""""""
+
+Sadələşdirilmiş mətn:
+""""""4. Ayrı seçkiliyə məruz qalan işçi pozulmuş hüququnun bərpa edilməsi tələbi ilə məhkəməyə müraciət edə bilər.""""""",OK,1,0,0,0,1,1,0,2,,
+qanun_dd977d73fb,qanun,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,4. Ayrı-seçkiliyə məruz qalan işçi pozulmuş hüququnun bərpa edilməsi tələbi ilə məhkəməyə müraciət edə bilər.,,"""""""Bir işçi pozulmuş hüququnun bərpa edilməsi tələbi ilə məhkəməyə müraciət edə bilər.""""""""
+
+SƏVIYYƏ: ümumi",OK,1,0,0,0,0,0,0,0,,
+bank_07d44d1d8f,bank,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5.1. Bu Standart Şərtlər, habelə onun çərçivəsində imzalanan müqavilələr üzrə üzərinə götürdüyü öhdəliyi icra etməyən və ya lazımi qaydada icra etməyən tərəf digər tərəfə vurulan zərərə görə Azərbaycan Respublikasının qüvvədə olan qanunvericiliyi ilə müəyyən olunan qaydada məsuliyyət daşıyır və qarşı tərəfə vurduğu zərəri tam həcmdə ödəməlidir.",,"Bu standart şərtlər, habelə onun çərçivəsində imzalanan müqavilələr üzrə üzərinə götürdüyü öhdəliyi icra etməyən və ya lazımi qaydada icra etməyən tərəf digər tərəfə vurulan zərərə görə Azərbaycan Respublikasının qüvvədə olan qanunvericiliyi ilə müəyyən olunan qaydada məsuliyyət daşıyır və qarşı tərəfə vurduğu zərəri tam həcmdə ödəməlidir.",uzun=1,0,0,0,0,0,1,0,1,,
+bank_07d44d1d8f,bank,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5.1. Bu Standart Şərtlər, habelə onun çərçivəsində imzalanan müqavilələr üzrə üzərinə götürdüyü öhdəliyi icra etməyən və ya lazımi qaydada icra etməyən tərəf digər tərəfə vurulan zərərə görə Azərbaycan Respublikasının qüvvədə olan qanunvericiliyi ilə müəyyən olunan qaydada məsuliyyət daşıyır və qarşı tərəfə vurduğu zərəri tam həcmdə ödəməlidir.",,"Bu standart şərtlər, habelə onun çərçivəsində imzalanan müqavilələr üzrə üzərinə götürdüyü öhdəliyi icra etməyən və ya lazımi qaydada icra etməyən tərəf digər tərəfə vurulan zərərə görə Azərbaycan Respublikasının qüvvədə olan qanunvericiliyi ilə müəyyən olunan qaydada məsuliyyət daşıyır və qarşı tərəfə vurduğu zərəri tam həcmdə ödəməlidir.
+
+**Sadələşdirilməsi:** yeniyetmə
+
+Bu standart şərtlər, habelə onun çərçivəsində imzalanan müqavilələr üzrə üzərinə götürdüyü öhdəliyi icra etməyən və ya lazımi qaydada icra etməyən tərəf digər tərəfə vurulan zərərə görə Azərbaycan Respublikasının qüvvədə olan qanunvericiliyi ilə müəyyən olunan qaydada məsuliyyət daşıyır və qarşı tərəfə vurduğu zərəri tam həcmdə ödəməlidir.",uzun=2 format,1,0,0,0,1,1,0,2,,
+bank_07d44d1d8f,bank,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5.1. Bu Standart Şərtlər, habelə onun çərçivəsində imzalanan müqavilələr üzrə üzərinə götürdüyü öhdəliyi icra etməyən və ya lazımi qaydada icra etməyən tərəf digər tərəfə vurulan zərərə görə Azərbaycan Respublikasının qüvvədə olan qanunvericiliyi ilə müəyyən olunan qaydada məsuliyyət daşıyır və qarşı tərəfə vurduğu zərəri tam həcmdə ödəməlidir.",,"Bu standart şərtlər, habelə onun çərçivəsində imzalanan müqavilələr üzrə üzərinə götürdüyü öhdəliyi icra etməyən və ya lazımi qaydada icra etməyən tərəf digər tərəfə vurulan zərərə görə Azərbaycan Respublikasının qüvvədə olan qanunvericiliyi ilə müəyyən olunan qaydada məsuliyyət daşıyır və qarşı tərəfə vurduğu zərəri tam həcmdə ödəməlidir.
+
+Səviyyələr (öxu çətinliyi, auditoriya yox):
+
+- Ümumi (böyük oxucu): Cümlə ən çox 20-25 söz; terminlər qalır, amma üslub aydın olur. Orijinala yaxın qalmaq sadələşdirmə sayılmır.",uzun=1,0,0,0,0,0,1,0,1,,
+bank_da0bb31cfd,bank,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5.2. Bank, Müştəri ilə üçüncü şəxslər arasında olan əlaqələrə görə, həmçinin Müştəri ilə üçüncü şəxslərin bir-birinə qarşı hər hansı iddialarına görə heç bir məsuliyyət daşımır.",,"Bu mətn 5.2. sinif oxu səviyyəsidir. Bu oxu səviyyəsi üçün sadələşdirilməsi:
+
+5.2. Bank, Müştəri ilə üçüncü şəxslər arasında olan əlaqələrə görə, həmçinin Müştəri ilə üçüncü şəxslərin bir-birinə qarşı hər hansı iddialarına görə heç bir məsuliyyət daşımır.
+
+Bu sadələşdirilməsi, cümlə ən çox 10-12 söz, gəldiqlik sözlər, terminlər qalır, amma üslub aydın olur. Cümlyor ən çox 15-18 söz, əsas terminlər qalır, ilk dəfə işlənəndə izah olunur.",uzun=3,0,0,0,0,1,1,1,3,1,"Prompt təkrarı və halüsinasiya: bank bəndinin nömrəsini sinif kimi oxuyub ('Bu mətn 5.2. sinif oxu səviyyəsidir'), orijinalı kopyalayıb."
+bank_da0bb31cfd,bank,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5.2. Bank, Müştəri ilə üçüncü şəxslər arasında olan əlaqələrə görə, həmçinin Müştəri ilə üçüncü şəxslərin bir-birinə qarşı hər hansı iddialarına görə heç bir məsuliyyət daşımır.",,"Bu mətn yeniyetmə oxu səviyyəsidir. Bu xüsusiyyətdə cümlə ən çox 15-18 söz edir, terminlər qalır və hər termin, o cümlədən tibbi və hüquqi terminlər, mötərizədə sadə sözlərlə izah olunur. Bu xüsusiyyətə uyğun olan cümlədən istifadə edə bilərsiniz:
+
+""""""Bank, Müştəri ilə üçüncü şəxslər arasında olan əlaqələrə görə, həmçinin Müştəri ilə üçüncü şəxslərin bir-birinə qarşı hər hansı iddialarına görə heç bir məsuliyyət daşımır.""""""",uzun=2,1,0,0,0,1,1,0,2,,
+bank_da0bb31cfd,bank,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5.2. Bank, Müştəri ilə üçüncü şəxslər arasında olan əlaqələrə görə, həmçinin Müştəri ilə üçüncü şəxslərin bir-birinə qarşı hər hansı iddialarına görə heç bir məsuliyyət daşımır.",,"Bu mətn ümumi oxu səviyyəsində sadələşdirildi:
+
+5.2. Bank, Müştəri ilə üçüncü şəxslər arasında olan əlaqələrə görə, həmçinin Müştəri ilə üçüncü şəxslərin bir-birinə qarşı hər hansı iddialarına görə heç bir məsuliyyət daşımır.
+
+Bu sadələşdirilməsi:
+- Cümlə ən çox 20-25 söz;
+- Uzun cümlələr mütləq bölünür;
+- Terminlər qalır, amma üslub aydın olur;
+- Hər bir terminin qısa, ümumi qəbul olunmuş izahını mötərizədə vermək olar;
+- İstisnalarda hər birinin hansı hökmə aid olduğunu ayrıca yaz;
+- Mətnin özünü qaytar;
+- Sadələşdirilmiş mətni düz mətn kimi qaytar;
+
+Bu sadələşdirilməsi, mətnin özünü qaytarmaq, özünü qaytarılışını qaytarmaq və özünü qaytarılışını qaytarılışını qaytarmaq üçün qəbul edilir.",əlavə=mütləq,0,0,0,0,1,1,0,2,,
+bank_216709a0a4,bank,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5.3. Müştəri təsdiq edir ki, bu Standart Şərtlərin onun tərəfindən qəbul edilməsi ilə bağlı ərizəsində Banka təqdim etdiyi əlaqə məlumatları (mobil telefon nömrəsi, e-mail adresi və s.) onun özünə məxsusdur və həmin məlumatlardan üçüncü şəxslərin qanunsuz istifadəsi nəticəsində yaranan risklərə görə tam məsuliyyət daşıyır. Müştəri, həmin məlumatlardan üçüncü şəxslərin qanunsuz istifadəsinə istinad edərək bu müqavilə əsasında verilmiş kredit(lər) üzrə öhdəliklərin yerinə yetirilməsindən imtina edə, həmçinin onun əlaqə məlumatlarına göndərilmiş standart məlumatlandırma formasının və digər sənədlərin özü tərəfindən təsdiqini mübahisələndirə bilməz.",,"Bu mətn 5.3 sinif oxu səviyyəsi üçün sadələşdirildi:
+
+5.3. Müştəri təsdiq edir ki, bu Standart Şərtlərin onun tərəfindən qəbul edilməsi ilə bağlı ərizəsində Banka təqdim etdiyi əlaqə məlumatları (mobil telefon nömrəsi, e-mail adresi və s.) onun özünə məxsusdur və həmin məlumatlardan üçüncü şəxslərin qanunsuz istifadəsi nəticəsində yaranan risklərə görə tam məsuliyyət daşıyır. Müştəri, həmin məlumatlardan üçüncü şəxslərin qanunsuz istifadəsinə istinad edərək bu müqavilə əsasında verilmiş kredit(lər) üzrə öhdəliklərin yerinə yetirilməsindən imtina edə, həmçinin onun əlaqə məlumatlarına göndərilmiş standart məlumatlandırma formasının və digər sənədlərin özü tərəfindən təsdiqini mübahisələndirə bilməz.
+
+Bu sadələşdirilmədən, cümlə ən çox 10-12 söz, terminlər qalır və amma üslub aydın olur. Bu oxu səviyyəsi üçün sadələşdirilib.",uzun=3,0,0,0,0,1,1,0,2,,
+bank_216709a0a4,bank,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5.3. Müştəri təsdiq edir ki, bu Standart Şərtlərin onun tərəfindən qəbul edilməsi ilə bağlı ərizəsində Banka təqdim etdiyi əlaqə məlumatları (mobil telefon nömrəsi, e-mail adresi və s.) onun özünə məxsusdur və həmin məlumatlardan üçüncü şəxslərin qanunsuz istifadəsi nəticəsində yaranan risklərə görə tam məsuliyyət daşıyır. Müştəri, həmin məlumatlardan üçüncü şəxslərin qanunsuz istifadəsinə istinad edərək bu müqavilə əsasında verilmiş kredit(lər) üzrə öhdəliklərin yerinə yetirilməsindən imtina edə, həmçinin onun əlaqə məlumatlarına göndərilmiş standart məlumatlandırma formasının və digər sənədlərin özü tərəfindən təsdiqini mübahisələndirə bilməz.",,"Bu mətn yeniyetmə oxu səviyyəsidir. Bu xüsusiyyət, cümlənin ən çox 15-18 sözlu qalınması, terminlərin qalınması və hər bir terminin qısa, ümumi qəbul olunmuş izahını mötərizədə vermək üçün sadələşdirilməlidir.
+
+Sadələşdirilmiş mətn:
+
+5.3. Müştəri təsdiq edir ki, bu Standart Şərtlərin onun tərəfindən qəbul edilməsi ilə bağlı ərizəsində Banka təqdim etdiyi əlaqə məlumatları (mobil telefon nömrəsi, e-mail adresi və s.) onun özünə məxsusdur və həmin məlumatlardan üçüncü şəxslərin qanunsuz istifadəsi nəticəsində yaranan risklərə görə tam məsuliyyət daşıyır. Müştəri, həmin məlumatlardan üçüncü şəxslərin qanunsuz istifadəsinə istinad edərək bu müqavilə əsasında verilmiş kredit(lər) üzrə öhdəliklərin yerinə yetirilməsindən imtina edə, həmçinin onun əlaqə məlumatlarına göndərilmiş standart məlumatlandırma formasının və digər sənədlərin özü tərəfindən təsdiqini mübahisələndirə bilməz.",uzun=3,0,0,0,0,1,1,0,2,,
+bank_216709a0a4,bank,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,"5.3. Müştəri təsdiq edir ki, bu Standart Şərtlərin onun tərəfindən qəbul edilməsi ilə bağlı ərizəsində Banka təqdim etdiyi əlaqə məlumatları (mobil telefon nömrəsi, e-mail adresi və s.) onun özünə məxsusdur və həmin məlumatlardan üçüncü şəxslərin qanunsuz istifadəsi nəticəsində yaranan risklərə görə tam məsuliyyət daşıyır. Müştəri, həmin məlumatlardan üçüncü şəxslərin qanunsuz istifadəsinə istinad edərək bu müqavilə əsasında verilmiş kredit(lər) üzrə öhdəliklərin yerinə yetirilməsindən imtina edə, həmçinin onun əlaqə məlumatlarına göndərilmiş standart məlumatlandırma formasının və digər sənədlərin özü tərəfindən təsdiqini mübahisələndirə bilməz.",,"Bu mətn ümumi oxu səviyyəsidir. Bu xüsusiyyətli bir cümlə idi, cümlədə 20-25 söz qaldığınızda sadələşdirilməlidir. Bu cümlədə:
+
+- 5.3. müxtəlif bir standart şərtlərə uyğun bir məlumat təsdiqlərdən ibarətdir.
+- Banka təqdim etdiyi məlumatların özünüza məxsusdur.
+- Müştəri üçüncü şəxslərin qanunsuz istifadəsinə istinad edərək bu müqavilə əsasında verilmiş kredit(lər) üzrə öhdəliklərin yerinə yetirilməsindən imtina edə, həmçinin onun əlaqə məlumatlarına göndərilmiş standart məlumatlandırma formasının və digər sənədlərin özü tərəfindən təsdiqini mübahisələndirə bilməz.
+
+Bu cümlədə 20-25 söz qaldığınızda sadələşdirilməsini təsvir edə bilərsiniz.",uzun=1,0,0,0,0,1,1,0,2,,
+bank_9805d27187,bank,usaq,Qwen/Qwen2.5-1.5B-Instruct,pilot19,5.4. Bu Standart Şərtlər çərçivəsində verilmiş kreditin valyutasının mübadilə məzənnəsinin Müştəri üçün əlverişsiz dəyişməsi nəticəsində yarana biləcək maliyyə itkisi riski Müştərinin üzərinə düşür. Bu cür riskin baş verməsi Müştərinin kredit öhdəliyinin icrasından imtina etməsinə və ya bu öhdəliyin icrasını gecikdirməsinə haqq qazandırmır və heç bir halda Müştərinin kredit öhdəliklərinin yenidən hesablanmasına səbəb ola bilməz.,,Bu standart şərtlər çərçivəsində verilmiş kreditin valyutasının mübadilə məzənnəsinin Müştəri üçün əlverişsiz dəyişməsi nəticəsində yarana biləcək maliyyə itkisi riski Müştərinin üzərinə düşür. Bu cür riskin baş verməsi Müştərinin kredit öhdəliyinin icrasından imtina etməsinə və ya bu öhdəliyin icrasını gecikdirməsinə haqq qazandırmır və heç bir halda Müştərinin kredit öhdəliklərinin yenidən hesablanmasına səbəb ola bilməz.,uzun=2,0,0,0,0,0,1,0,1,,
+bank_9805d27187,bank,yeniyetme,Qwen/Qwen2.5-1.5B-Instruct,pilot19,5.4. Bu Standart Şərtlər çərçivəsində verilmiş kreditin valyutasının mübadilə məzənnəsinin Müştəri üçün əlverişsiz dəyişməsi nəticəsində yarana biləcək maliyyə itkisi riski Müştərinin üzərinə düşür. Bu cür riskin baş verməsi Müştərinin kredit öhdəliyinin icrasından imtina etməsinə və ya bu öhdəliyin icrasını gecikdirməsinə haqq qazandırmır və heç bir halda Müştərinin kredit öhdəliklərinin yenidən hesablanmasına səbəb ola bilməz.,,Bu standart şərtlər çərçivəsində verilmiş kreditin valyutasının mübadilə məzənnəsinin Müştəri üçün əlverişsiz dəyişməsi nəticəsində yarana biləcək maliyyə itkisi riski Müştərinin üzərinə düşür. Bu cür riskin baş verməsi Müştərinin kredit öhdəliyinin icrasından imtina etməsinə və ya bu öhdəliyin icrasını gecikdirməsinə haqq qazandırmır və heç bir halda Müştərinin kredit öhdəliklərinin yenidən hesablanmasına səbəb ola bilməz.,uzun=2,0,0,0,0,0,1,0,1,,
+bank_9805d27187,bank,umumi,Qwen/Qwen2.5-1.5B-Instruct,pilot19,5.4. Bu Standart Şərtlər çərçivəsində verilmiş kreditin valyutasının mübadilə məzənnəsinin Müştəri üçün əlverişsiz dəyişməsi nəticəsində yarana biləcək maliyyə itkisi riski Müştərinin üzərinə düşür. Bu cür riskin baş verməsi Müştərinin kredit öhdəliyinin icrasından imtina etməsinə və ya bu öhdəliyin icrasını gecikdirməsinə haqq qazandırmır və heç bir halda Müştərinin kredit öhdəliklərinin yenidən hesablanmasına səbəb ola bilməz.,,Bu standart şərtlərində verilmiş kreditin valyutasının mübadilə məzənnəsinin Müştəri üçün əlverişsiz dəyişməsi nəticəsində yarana biləcək maliyyə itkisi riski Müştərinin üzərinə düşür. Bu cür riskin baş verməsi Müştərinin kredit öhdəliyinin icrasından imtina etməsinə və ya bu öhdəliyin icrasını gecikdirməsinə haqq qazandırmır və heç bir halda Müştərinin kredit öhdəliklərinin yenidən hesablanmasına səbəb ola bilməz.,uzun=1,0,0,0,0,0,1,0,1,,

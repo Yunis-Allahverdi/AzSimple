@@ -1,0 +1,11 @@
+{
+  "provider": "deepseek",
+  "model": "deepseek-chat",
+  "prompt_version": "v4",
+  "temperature": 0.3,
+  "max_tokens": 700,
+  "raw_unmodified": true,
+  "texts_done": 50,
+  "texts_target": 50,
+  "updated_at": "2026-12-09T03:17:07-05:00"
+}

@@ -1,0 +1,18 @@
+{
+  "model": "google/gemma-2-2b-it",
+  "prompt_version": "v4",
+  "do_sample": false,
+  "max_new_tokens": 512,
+  "dtype": "float32",
+  "attn": "eager",
+  "gpu": "Colab T4",
+  "texts": 19,
+  "levels": [
+    "usaq",
+    "yeniyetme",
+    "umumi"
+  ],
+  "date": "2026-12-06 16:31",
+  "normalized_from": "zeroshot_gemma-2-2b-it",
+  "source_brackets_cleaned": true
+}
