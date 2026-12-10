@@ -1,0 +1,10 @@
+{
+  "model": "GPT-6.2 Sol (High)",
+  "run_tag": "gpt-6.2-sol-high",
+  "interface": "ChatGPT Web (Subscription, Temporary/Fresh Chats)",
+  "prompt_version": "v4",
+  "raw_unmodified": true,
+  "texts_done": 50,
+  "texts_target": 50,
+  "updated_at": "2026-12-09T23:42:46-05:00"
+}

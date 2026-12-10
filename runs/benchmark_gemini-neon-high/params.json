@@ -1,0 +1,10 @@
+{
+  "model": "Gemini Neon (High)",
+  "run_tag": "gemini-neon-high",
+  "interface": "Gemini Web (Subscription, Fresh Chats)",
+  "prompt_version": "v4",
+  "raw_unmodified": true,
+  "texts_done": 50,
+  "texts_target": 50,
+  "updated_at": "2026-12-09T23:42:47-05:00"
+}

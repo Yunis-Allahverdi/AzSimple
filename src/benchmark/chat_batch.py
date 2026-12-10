@@ -27,9 +27,19 @@ LEVELS = ["usaq", "yeniyetme", "umumi"]
 LEVEL_NAMES = {"usaq": "uşaq", "yeniyetme": "yeniyetmə", "umumi": "ümumi"}
 
 BLOCK_RE = re.compile(
-    r"<<<START\s+id=([a-z0-9_]+)\s+level=(usaq|yeniyetme|umumi)>>>\s*(.*?)\s*<<<END>>>",
+    r"<<\\?<START\s+id=([a-z0-9_]+)\s+level=(usaq|yeniyetme|umumi)>>>\\?\s*(.*?)\s*<<\\?<END>>>",
     re.DOTALL,
 )
+PROMPT_TASK_RE = re.compile(r"^###\s+TAPŞIRIQ:\s+id=([a-z0-9_]+)\s+\|\s+level=(usaq|yeniyetme|umumi)\b", re.MULTILINE)
+GEMINI_PAIR_RE = re.compile(r"<<>>\s*\n(.*?)\n\s*<<>>", re.DOTALL)
+
+
+def unescape_clipboard_md(text: str) -> str:
+    """Yalnız ChatGPT Copy düyməsinin əlavə etdiyi CommonMark escape-lərini (\\n, 11\\.) təmizləyir."""
+    text = re.sub(r"\\\s*\n", "\n", text)
+    text = re.sub(r"\\+$", "", text)
+    text = re.sub(r"(?m)^(\d+)\\\.", r"\1.", text)
+    return text.strip()
 
 
 def cmd_export(args):
@@ -93,11 +103,13 @@ def cmd_import(args):
     batch_dir = ROOT / "data" / "benchmark" / "chat_batches" / args.model
     assert batch_dir.exists(), f"Paket qovluğu tapılmadı: {batch_dir}"
 
+    run_tag = args.run_tag or args.model
+    model_label = args.model_name or args.model
     collected = {}  # id -> {level: raw_text}
     # Preserve any previously imported outputs
-    run_dir = ROOT / "runs" / f"benchmark_{args.model}"
+    run_dir = ROOT / "runs" / f"benchmark_{run_tag}"
     out_path = run_dir / "outputs.jsonl"
-    if out_path.exists():
+    if out_path.exists() and not args.overwrite:
         for l in open(out_path, encoding="utf-8"):
             if l.strip():
                 r = json.loads(l)
@@ -109,13 +121,27 @@ def cmd_import(args):
         txt = rf.read_text(encoding="utf-8")
         if not txt.strip():
             continue
-        for m in BLOCK_RE.finditer(txt):
-            item_id, lv, body = m.group(1), m.group(2), m.group(3).strip()
-            if item_id not in src_by_id:
-                print(f"  [WARN] Naməlum id={item_id} ({rf.name}) — keçildi")
-                continue
-            collected.setdefault(item_id, {})[lv] = body
-            parsed_blocks += 1
+        matches = list(BLOCK_RE.finditer(txt))
+        if matches:
+            for m in matches:
+                item_id, lv, body = m.group(1), m.group(2), unescape_clipboard_md(m.group(3))
+                if item_id not in src_by_id:
+                    print(f"  [WARN] Naməlum id={item_id} ({rf.name}) — keçildi")
+                    continue
+                collected.setdefault(item_id, {})[lv] = body
+                parsed_blocks += 1
+        else:
+            # Fallback for web UIs (e.g. Gemini) that strip <START ...> / <END> as HTML leaving <<>>
+            pair_matches = list(GEMINI_PAIR_RE.finditer(txt))
+            pf = rf.with_name(rf.name.replace("_response.txt", "_prompt.txt"))
+            assert pf.exists(), f"Prompt faylı tapılmadı: {pf}"
+            expected = PROMPT_TASK_RE.findall(pf.read_text(encoding="utf-8"))
+            assert len(pair_matches) == len(expected), (
+                f"{rf.name}: blok sayı uyğun gəlmir ({len(pair_matches)} != {len(expected)})"
+            )
+            for (item_id, lv), m in zip(expected, pair_matches):
+                collected.setdefault(item_id, {})[lv] = m.group(1).strip()
+                parsed_blocks += 1
 
     complete = []
     incomplete = []
@@ -131,7 +157,7 @@ def cmd_import(args):
                 "src_level": "boyuk",
                 "text": s["text"],
                 "simple": {lv: lv_dict[lv] for lv in LEVELS},
-                "model": args.model,
+                "model": model_label,
                 "interface": args.interface,
                 "prompt_version": "v4",
                 "raw_unmodified": True,
@@ -148,7 +174,8 @@ def cmd_import(args):
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     params = {
-        "model": args.model,
+        "model": model_label,
+        "run_tag": run_tag,
         "interface": args.interface,
         "prompt_version": "v4",
         "raw_unmodified": True,
@@ -170,15 +197,18 @@ def main():
     sub = p.add_subparsers(dest="cmd", required=True)
 
     pe = sub.add_parser("export")
-    pe.add_argument("--model", required=True, help="məs: chatgpt-5, gemini-2.5-pro, claude-opus")
+    pe.add_argument("--model", required=True, help="məs: chatgpt, gemini, claude")
     pe.add_argument("--sources", default=str(ROOT / "data/benchmark/benchmark_50_sources.jsonl"))
     pe.add_argument("--prompt", default=str(ROOT / "src/prompts/v4.txt"))
     pe.add_argument("--batch-size", type=int, default=5, help="bir chat mesajında neçə mətn (standart: 5)")
     pe.add_argument("--all", action="store_true", help="artıq toplanmış ID-ləri də yenidən yarat")
 
     pi = sub.add_parser("import")
-    pi.add_argument("--model", required=True)
+    pi.add_argument("--model", required=True, help="chat_batches/<model> qovluq adı")
+    pi.add_argument("--run-tag", default=None, help="runs/benchmark_<run_tag> qovluq adı")
+    pi.add_argument("--model-name", default=None, help="JSONL və params.json-da dəqiq model adı")
     pi.add_argument("--interface", default="web-chat-incognito")
+    pi.add_argument("--overwrite", action="store_true")
     pi.add_argument("--sources", default=str(ROOT / "data/benchmark/benchmark_50_sources.jsonl"))
 
     args = p.parse_args()
