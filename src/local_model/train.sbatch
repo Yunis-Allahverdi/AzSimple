@@ -2,11 +2,11 @@
 # LoRA tam öyrətmə — Slurm job. Göndərməzdən əvvəl qrupa yaz (eyni anda 1 slice)!
 # İşlətmək (repo kökündən):  sbatch src/local_model/train.sbatch
 # Kəsilsə (8 saat limiti):    RESUME=--resume sbatch src/local_model/train.sbatch
-# Partition / GPU adı Team Manual-a görə yoxlanmalıdır.
+# GPU slice: Team Manual (səh. 7) — "gpu:1" rədd olunur; tam iş 2g.20gb, qısa test üçün debug slice: --gres=gpu:1g.20gb:1
 # İkinci model: MODEL=meta-llama/Llama-3.2-3B-Instruct RUN=runs/lora_llama3b sbatch src/local_model/train.sbatch
 # Data ~3.000 cüt (Hissə 2) -> 3 epoch.
 #SBATCH --job-name=azsimple-lora
-#SBATCH --gres=gpu:1
+#SBATCH --gres=gpu:2g.20gb:1
 #SBATCH --time=08:00:00
 #SBATCH --output=runs/slurm-%j.out
 

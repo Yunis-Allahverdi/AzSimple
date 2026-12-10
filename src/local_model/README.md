@@ -70,7 +70,14 @@ GPU serverində torch CUDA 12.8 build ilə: `pip install torch --index-url https
 dev loss (hər epoch), hər `--save_every` addımda checkpoint (adapter + optimizer + scheduler + RNG),
 `--resume` ilə kəsildiyi yerdən davam (CPU-da yoxlanılıb: kəsilib-davam edən run fasiləsiz run ilə eyni nəticəni verir).
 Hissə 2-nin train formatını (`{id, domain, level, text, simple}`) oxuyur; nested format train üçün işlədilmir (filtr yoxdur).
-Slurm: `sbatch src/local_model/train.sbatch` (kəsilsə: `RESUME=--resume sbatch ...`).
+Slurm: `sbatch src/local_model/train.sbatch` (kəsilsə: `RESUME=--resume sbatch ...`). GPU: `--gres=gpu:2g.20gb:1` (Team Manual səh. 7; qısa test: `gpu:1g.20gb:1`).
+
+## Benchmark-50 generasiyası (Hissə 3 cədvəli üçün)
+`generate_lora.py`: adapterli (fine-tune) və ya adaptersiz (zero-shot) model ilə `data/benchmark/benchmark_50_sources.jsonl`
+üzərində 3 səviyyəli çıxış → `runs/benchmark_<ad>/outputs.jsonl`, format `{id, domain, text, simple: {usaq, yeniyetme, umumi}}`.
+- Fine-tune: `--model Qwen/Qwen2.5-3B-Instruct --adapter runs/lora_qwen3b --run runs/benchmark_lora_qwen3b` (qısa təlimatla, öyrətmədəki kimi)
+- Zero-shot baseline eyni 50 mətndə: `--prompt_file src/prompts/v4.txt --run runs/benchmark_zeroshot_qwen3b` (adaptersiz)
+- Yoxlamalar `data/train/val.jsonl` üzərində; test yalnız son nəticə üçün.
 
 ## Demo
 Gradio: mətn → səviyyə seç → sadə mətn + oxunaqlılıq (əvvəl → sonra). Hazırda smoke-test adapteri ilə işləyir.
