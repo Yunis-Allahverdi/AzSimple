@@ -1,5 +1,5 @@
 # AzSimple Hissə 3 — 6-Kateqoriyalı Səhv Taksonomiyası Nəticələri
-*Tarix: 2026-12-10 00:06 · Cəmi audit edilən çıxış: 678*
+*Tarix: 2026-12-10 00:18 · Cəmi audit edilən çıxış: 678*
 
 > **Qeyd:** `Ciddi Səhv%` = səviyyə uyğunsuzluğu istisna olmaqla, məna itkisi, şərt/istisna, rəqəm/tarix, halüsinasiya və ya dil/kalka səhvi olan çıxışların payı. `Ümumi Səhv%` = 6 kateqoriyadan hər hansı biri.
 

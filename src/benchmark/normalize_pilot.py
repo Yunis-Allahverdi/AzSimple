@@ -74,6 +74,9 @@ def main():
                 rec["legacy_id"] = rec["id"]
                 rec["id"] = sha_id
                 rec["text"] = cleaned_text
+                # Yalnız identity baseline üçün `simple` təmizlənmiş mənbəyə bərabər olmalıdır (LLM çıxışları DƏYİŞDİRİLMİR)
+                if run_name == "baseline_identity":
+                    rec["simple"] = {lv: cleaned_text for lv in ("usaq", "yeniyetme", "umumi")}
                 rows.append(rec)
 
         with open(out_dir / "outputs.jsonl", "w", encoding="utf-8") as out:

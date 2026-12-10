@@ -144,7 +144,10 @@ def main():
     p.add_argument("--out-dir", default=str(ROOT / "report/figures"))
     args = p.parse_args()
 
-    results = json.loads(Path(args.summary).read_text(encoding="utf-8"))
+    raw_results = json.loads(Path(args.summary).read_text(encoding="utf-8"))
+    # Yalnız tam 50/50 (N>=150) benchmark run-larını qrafiklərə və IEEE cədvəlinə daxil et (natamam 13/50 barları çıxar)
+    full_results = [r for r in raw_results if r.get("texts", 0) >= 50]
+    results = full_results if full_results else raw_results
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
