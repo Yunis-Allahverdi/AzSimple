@@ -142,3 +142,12 @@ Tələlər: 0,1% yalnız gecikmiş məbləğə; 10% limit; 5 gündən **artıq**
 Tələlər: səbəb Məmmədovun iddiasıdır; "yalnız tələbə bileti təqdim edildikdə"; "təxminən"; qiymət artımı təsdiqə bağlıdır.
 
 > Göyçay Regional Nəqliyyat Agentliyinin sədri Rauf Məmmədov 14 noyabr 2026-cı il tarixində keçirilən mətbuat konfransında bildirib ki, 2027-ci ilin yanvarından şəhərlərarası avtobus biletlərinin qiyməti 3 manatdan 3,60 manata qaldırılacaq. Onun sözlərinə görə, 65 yaşdan yuxarı vətəndaşlar və birinci qrup əlilliyi olan şəxslər üçün mövcud 50% güzəşt saxlanılacaq, tələbələr üçün isə güzəşt yalnız tələbə bileti təqdim edildikdə tətbiq olunacaq. Məmmədov əlavə edib ki, qiymət artımı yanacaq xərclərinin son bir ildə təxminən 18% bahalaşması ilə bağlıdır. Agentlik yeni tariflərin Nazirlər Kabinetinin təsdiqindən sonra qüvvəyə minəcəyini də qeyd edib.
+
+## Benchmark-50 Mənbə Qeydi (Hissə 3 — 09.12.2026)
+
+Benchmark-50-dəki 15 real bank bəndi 2026-cı ilin ictimai PDF sənədlərindən (`robots.txt` yoxlanılıb: 09.12.2026) götürülüb:
+- **ABB** (17.09.2026, bənd 27.16, 21.1.10, 21.1.5, 21.1.6, 27.18): `https://cdn.abb-bank.az/fiziki_s_xsl_r_standart_s_rtl_r_17_09_2026_8a24a43d80.pdf`
+- **Rabitabank** (oktyabr 2026, bənd 11.8.4, 8.6.22, 12.13, 4.45, 9.23): `https://www.rabitabank.com/storage/pages/79/fiziki-sexslere-bank-xidmetlerinin-gosterilmesine-dair-us-okt-2026-0-1.pdf`
+- **PAŞA Bank** (01.10.2026, bənd 12.7, 6.9, 4.3, 12.8, 2.8): `https://www.pashabank.az/storage/uploaded_files/Wusk/gsa-for-personal-banking-bilingual-ver-1-1-8-01-10-2026-02.pdf`
+
+Tam data kartı və lisenziya məlumatı: `data/benchmark/DATA_PROVENANCE.md`.
