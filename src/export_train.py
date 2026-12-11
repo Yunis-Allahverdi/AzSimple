@@ -43,6 +43,13 @@ EXCLUDE_SOURCES = {"xeber.txt"}
 args = parser.parse_args()
 
 allowed_domains = set(args.domains.split(","))
+
+# Benchmark-50 mətnləri (Hissə 3) HƏMİŞƏ test-ə düşür: train/val-a sızmasın
+BENCH_IDS = set()
+bench_path = ROOT / "data" / "benchmark" / "benchmark_50_ids.txt"
+if bench_path.exists():
+    BENCH_IDS = {x.strip() for x in bench_path.read_text(encoding="utf-8").split() if x.strip()}
+print("Benchmark id-ləri (məcburi test):", len(BENCH_IDS))
 out_dir = Path(args.out)
 out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -64,7 +71,7 @@ for line in open(args.inp, encoding="utf-8"):
 
     # mənbəyə görə split
     bucket = int(hashlib.sha1((args.seed + rec["id"]).encode("utf-8")).hexdigest(), 16) % 100
-    if bucket < args.test:
+    if rec["id"] in BENCH_IDS or bucket < args.test:
         split = "test"
     elif bucket < args.test + args.val:
         split = "val"
