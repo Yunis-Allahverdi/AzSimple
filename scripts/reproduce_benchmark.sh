@@ -26,9 +26,10 @@ python3 src/benchmark/eval_all.py \
   --out-dir runs/pilot19_summary \
   --title "AzSimple Pilot 19 — Açıq Zero-Shot Modellər (Normallaşdırılmış)"
 
-echo "=== 4) 6-kateqoriyalı səhv taksonomiyası auditi ==="
+echo "=== 4) 6-kateqoriyalı səhv taksonomiyası auditi və vahid benchmark_50.jsonl ==="
 python3 src/benchmark/populate_audit.py
 python3 src/benchmark/annotate.py summarize --dir data/benchmark/annotations
+python3 src/benchmark/export_benchmark_50.py
 
 echo "=== 5) Məqalə və Slayd qrafikləri + LaTeX cədvəli ==="
 python3 src/benchmark/make_report_assets.py \

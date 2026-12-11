@@ -250,11 +250,21 @@ def audit_run(run_dir: Path, sources_map: dict, out_dir: Path):
                         dil = 1
                         break
 
+                model_label = r.get("model", run_name)
+                if run_name == "benchmark_lora_qwen3b":
+                    model_label = "Qwen2.5-3B-QLoRA (pilot)"
+                elif run_name == "benchmark_lora_llama3b":
+                    model_label = "Llama-3.2-3B-QLoRA"
+                elif run_name == "benchmark_zeroshot_qwen3b":
+                    model_label = "Qwen2.5-3B-Instruct (ZS-50)"
+                elif run_name == "benchmark_zeroshot_llama3b":
+                    model_label = "Llama-3.2-3B-Instruct (ZS-50)"
+
                 rec = {
                     "id": sid,
                     "domain": r["domain"],
                     "level": lv,
-                    "model": r.get("model", run_name),
+                    "model": model_label,
                     "suite": suite,
                     "original_text": src,
                     "critical_elements": crit_str,
@@ -306,6 +316,10 @@ def main():
         "benchmark_gpt-6.2-sol-high",
         "benchmark_gemini-neon-high",
         "benchmark_deepseek-chat",
+        "benchmark_lora_qwen3b",
+        "benchmark_lora_llama3b",
+        "benchmark_zeroshot_qwen3b",
+        "benchmark_zeroshot_llama3b",
         "pilot19_zeroshot_Qwen2.5-3B-Instruct",
         "pilot19_zeroshot_Llama-3.2-3B-Instruct",
         "pilot19_zeroshot_Qwen2.5-1.5B-Instruct",

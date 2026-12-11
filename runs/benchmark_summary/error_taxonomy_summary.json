@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T00:18:18",
+  "generated_at": "2026-12-11T01:38:41",
   "suites": {
     "benchmark50": {
       "overall": {
@@ -46,6 +46,28 @@
           "format_noise_rate": 0.0,
           "any_error_rate": 8.0,
           "serious_error_rate": 0.7
+        },
+        "Qwen2.5-3B-QLoRA (pilot)": {
+          "count": 150,
+          "rates": {
+            "mena_itkisi": 0.7,
+            "sert_istisna_atilib": 4.0,
+            "reqem_tarix_sehvi": 5.3,
+            "halusinasiya": 0.0,
+            "seviyyeye_uygun_deyil": 75.3,
+            "dil_sehvi_kalka": 0.0
+          },
+          "counts": {
+            "mena_itkisi": 1,
+            "sert_istisna_atilib": 6,
+            "reqem_tarix_sehvi": 8,
+            "halusinasiya": 0,
+            "seviyyeye_uygun_deyil": 113,
+            "dil_sehvi_kalka": 0
+          },
+          "format_noise_rate": 0.0,
+          "any_error_rate": 82.0,
+          "serious_error_rate": 10.0
         },
         "deepseek-chat": {
           "count": 150,
@@ -116,6 +138,28 @@
             "any_error_rate": 15.6,
             "serious_error_rate": 2.2
           },
+          "Qwen2.5-3B-QLoRA (pilot)": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 6.7,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 80.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 3,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 36,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 84.4,
+            "serious_error_rate": 6.7
+          },
           "deepseek-chat": {
             "count": 45,
             "rates": {
@@ -184,6 +228,28 @@
             "any_error_rate": 3.3,
             "serious_error_rate": 0.0
           },
+          "Qwen2.5-3B-QLoRA (pilot)": {
+            "count": 60,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 10.0,
+              "reqem_tarix_sehvi": 5.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 71.7,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 6,
+              "reqem_tarix_sehvi": 3,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 43,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 80.0,
+            "serious_error_rate": 15.0
+          },
           "deepseek-chat": {
             "count": 60,
             "rates": {
@@ -251,6 +317,28 @@
             "format_noise_rate": 0.0,
             "any_error_rate": 6.7,
             "serious_error_rate": 0.0
+          },
+          "Qwen2.5-3B-QLoRA (pilot)": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 2.2,
+              "sert_istisna_atilib": 0.0,
+              "reqem_tarix_sehvi": 4.4,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 75.6,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 1,
+              "sert_istisna_atilib": 0,
+              "reqem_tarix_sehvi": 2,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 34,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 82.2,
+            "serious_error_rate": 6.7
           },
           "deepseek-chat": {
             "count": 45,
@@ -322,6 +410,28 @@
             "any_error_rate": 14.0,
             "serious_error_rate": 2.0
           },
+          "Qwen2.5-3B-QLoRA (pilot)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 2.0,
+              "sert_istisna_atilib": 6.0,
+              "reqem_tarix_sehvi": 4.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 92.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 1,
+              "sert_istisna_atilib": 3,
+              "reqem_tarix_sehvi": 2,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 46,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 98.0,
+            "serious_error_rate": 12.0
+          },
           "deepseek-chat": {
             "count": 50,
             "rates": {
@@ -390,6 +500,28 @@
             "any_error_rate": 6.0,
             "serious_error_rate": 0.0
           },
+          "Qwen2.5-3B-QLoRA (pilot)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 2.0,
+              "reqem_tarix_sehvi": 8.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 78.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 1,
+              "reqem_tarix_sehvi": 4,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 39,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 84.0,
+            "serious_error_rate": 10.0
+          },
           "deepseek-chat": {
             "count": 50,
             "rates": {
@@ -457,6 +589,28 @@
             "format_noise_rate": 0.0,
             "any_error_rate": 4.0,
             "serious_error_rate": 0.0
+          },
+          "Qwen2.5-3B-QLoRA (pilot)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 4.0,
+              "reqem_tarix_sehvi": 4.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 56.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 2,
+              "reqem_tarix_sehvi": 2,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 28,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 64.0,
+            "serious_error_rate": 8.0
           },
           "deepseek-chat": {
             "count": 50,

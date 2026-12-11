@@ -102,7 +102,7 @@ def eval_one_file(pred_path: Path, ref_recs, use_bertscore: bool, bertscore_mode
         g["extra"] = extended_rule_stats(group_rows)
         return g
 
-    return {
+    out = {
         "run": pred_path.parent.name,
         "model": sorted({r["model"] for r in rows if r["model"]})[0] if any(r["model"] for r in rows) else pred_path.parent.name,
         "matched_pairs": len(rows),
@@ -113,10 +113,34 @@ def eval_one_file(pred_path: Path, ref_recs, use_bertscore: bool, bertscore_mode
         "by_domain": {dom: _pack(by_domain[dom]) for dom in sorted(by_domain)},
     }
 
+    # Mövcud `level_eval.json` (Hissə 4 klassifikatoru) və `eval.json` (GPU BERTScore) varsa avtomatik daxil et
+    level_eval_path = pred_path.parent / "level_eval.json"
+    if level_eval_path.exists():
+        le = json.loads(level_eval_path.read_text(encoding="utf-8"))
+        out["overall"]["level_hit_rate"] = le.get("overall_target_hit_rate")
+        for lv, info in le.get("by_target_level", {}).items():
+            if lv in out["by_level"]:
+                out["by_level"][lv]["level_hit_rate"] = info.get("hit_rate")
+
+    pre_eval_path = pred_path.parent / "eval.json"
+    if not use_bertscore and pre_eval_path.exists():
+        pe = json.loads(pre_eval_path.read_text(encoding="utf-8"))
+        if "bertscore_vs_source" in pe.get("overall", {}):
+            out["overall"]["bertscore_vs_source"] = pe["overall"]["bertscore_vs_source"]
+        for lv in LEVELS:
+            if lv in out["by_level"] and "bertscore_vs_source" in pe.get("by_level", {}).get(lv, {}):
+                out["by_level"][lv]["bertscore_vs_source"] = pe["by_level"][lv]["bertscore_vs_source"]
+        for dom in out["by_domain"]:
+            if "bertscore_vs_source" in pe.get("by_domain", {}).get(dom, {}):
+                out["by_domain"][dom]["bertscore_vs_source"] = pe["by_domain"][dom]["bertscore_vs_source"]
+
+    return out
+
 
 def make_markdown(results: list[dict], title: str) -> str:
     has_ref = any(r.get("has_ref") for r in results)
     has_bs = any("bertscore_vs_source" in r.get("overall", {}) for r in results)
+    has_lvl_hit = any("level_hit_rate" in r.get("overall", {}) for r in results)
 
     def _table(section_key: str, subkey: str | None = None) -> list[str]:
         headers = ["Model", "N"]
@@ -127,6 +151,8 @@ def make_markdown(results: list[dict], title: str) -> str:
         if has_bs:
             headers.append("BS(src)")
         headers += ["Cümlə (söz)", "Heca/söz", "Uzun%", "Sıxılma", "Təmiz%", "Rəqəm!%", "Söz!%", "Format!%", "Kopya%"]
+        if has_lvl_hit and section_key != "by_domain":
+            headers.append("Səviyyə%")
         out = ["| " + " | ".join(headers) + " |", "|" + "|".join(["---"] * len(headers)) + "|"]
         for r in results:
             g = r["overall"] if subkey is None else r.get(section_key, {}).get(subkey)
@@ -151,6 +177,9 @@ def make_markdown(results: list[dict], title: str) -> str:
                 f"{ex['raw_format_noise_rate']:.1f}%",
                 f"{ex['exact_copy_rate']:.1f}%",
             ]
+            if has_lvl_hit and section_key != "by_domain":
+                lv_hit = g.get("level_hit_rate")
+                row.append(f"{lv_hit:.1f}%" if lv_hit is not None else "—")
             out.append("| " + " | ".join(row) + " |")
         return out
 
