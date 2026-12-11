@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "date": "2026-12-10T18:05:38",
+    "classifier_model": "runs/level_classifier.joblib",
+    "pred_file": "runs/benchmark_deepseek-chat/outputs.jsonl",
+    "count": 150
+  },
+  "overall_target_hit_rate": 40.67,
+  "by_target_level": {
+    "usaq": {
+      "count": 50,
+      "hit_rate": 40.0,
+      "predicted_distribution": {
+        "usaq": 20,
+        "yeniyetme": 17,
+        "umumi": 13
+      }
+    },
+    "yeniyetme": {
+      "count": 50,
+      "hit_rate": 44.0,
+      "predicted_distribution": {
+        "usaq": 2,
+        "yeniyetme": 22,
+        "umumi": 26
+      }
+    },
+    "umumi": {
+      "count": 50,
+      "hit_rate": 38.0,
+      "predicted_distribution": {
+        "usaq": 4,
+        "yeniyetme": 27,
+        "umumi": 19
+      }
+    }
+  }
+}

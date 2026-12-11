@@ -1,0 +1,38 @@
+{
+  "meta": {
+    "date": "2026-12-10T18:05:37",
+    "classifier_model": "runs/level_classifier.joblib",
+    "pred_file": "runs/benchmark_gpt-6.2-sol-high/outputs.jsonl",
+    "count": 150
+  },
+  "overall_target_hit_rate": 66.67,
+  "by_target_level": {
+    "usaq": {
+      "count": 50,
+      "hit_rate": 66.0,
+      "predicted_distribution": {
+        "usaq": 33,
+        "yeniyetme": 12,
+        "umumi": 5
+      }
+    },
+    "yeniyetme": {
+      "count": 50,
+      "hit_rate": 52.0,
+      "predicted_distribution": {
+        "usaq": 5,
+        "yeniyetme": 26,
+        "umumi": 19
+      }
+    },
+    "umumi": {
+      "count": 50,
+      "hit_rate": 82.0,
+      "predicted_distribution": {
+        "usaq": 3,
+        "yeniyetme": 6,
+        "umumi": 41
+      }
+    }
+  }
+}
