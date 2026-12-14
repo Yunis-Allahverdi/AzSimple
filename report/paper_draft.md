@@ -34,13 +34,42 @@ Given an input text $x$ in Azerbaijani (typically a complex legal, banking/finan
 **Red-Line Preservation Rule:** Across all levels, simplification must never alter or drop numbers, dates, attributions, or legal/logical qualifiers (e.g., *"yalnız"* [only], *"istisna olmaqla"* [except], *"-dək"* [until], *"heç bir"* [no/none], *"əgər"* [if]).
 
 ### B. Data Construction and Quality Assurance
-Because no public Azerbaijani simplification corpus exists, we build two complementary resources in a unified JSONL schema:
-1. **Level-Calibrated Corpus (`corpus_v1.jsonl`):** Collected from Azerbaijani school textbooks (`e-derslik.edu.az` / `digital.edu.az`) mapped to the three target levels, supplemented with news and legislative texts (AzTC, LocalDoc). `[TBD: final document/sentence counts]`
-2. **Parallel Simplification Dataset (`parallel_v1.jsonl`):** Complex passages from legislation, banking/finance, and news are simplified into all three levels using versioned prompts (`v4`/`v5`) with few-shot examples and explicit red-line rules across multiple LLMs (`gemini-3.1-flash-lite` and `[TBD: second model]`) to prevent single-model style overfitting.
 
-Every generated output passes an automated **Azerbaijani rule-verification suite** (`src/checks.py`) that applies Azerbaijani-aware case folding (`İ → i`, `I → ı`) and flags: (1) missing numbers, (2) dropped protected legal terms (with morphological disambiguation for `-dək` so verbs such as *edək*/*gedək* do not trigger false positives), (3) unauthorized modal additions (*mütləq*, *heç vaxt*), (4) sentence-length violations, (5) markdown/citation artifacts, and (6) dropped attribution verbs.
+No public Azerbaijani text simplification corpus exists, so we construct a parallel dataset in which each complex source passage is paired with three simplifications, one per reading level (child, teen, general).
 
-To build a reliable **gold test set**, 300–500 generated examples are audited by five native Azerbaijani annotators (~60–100 items each, with ~30 double-annotated items to compute inter-annotator agreement) on four 1–5 Likert criteria (meaning preservation, simplicity, level appropriateness, fluency) plus a binary flag for dropped numbers or legal conditions.
+**Source passages.** We collect 964 candidate passages from two openly licensed corpora. *Legislation* passages come from LocalDoc/azerbaijan_legislation (Apache-2.0). Because the corpus is sentence-segmented, we reassemble numbered clauses within each legal act and discard amendment acts, decree boilerplate (signatures, publication references, imperative "approve/instruct" formulas) and clauses that contain no rule-bearing expression (rights, obligations, prohibitions, conditions, exceptions, deadlines, amounts). At most two clauses are taken per act to increase diversity. *News* passages come from LocalDoc/news_azerbaijan (CC BY-NC 4.0; source: axar.az), with one paragraph sampled per article and URLs, photo/video credits and advertising removed. Passages are restricted to 25–110 words and deduplicated. We add 19 manually selected pilot passages (Labour Code articles 15–16 and a bank's standard terms) and the 15 banking passages of the benchmark set (public terms-and-conditions documents of three Azerbaijani banks, see `data/benchmark/DATA_PROVENANCE.md`).
+
+**Generation.** Each passage is simplified separately for each level with `gemini-3.1-flash-lite` (temperature 0.3) and a single zero-shot prompt (v4) that defines the three levels by reading difficulty (grades 1–4, 5–9 and adult readers) and states seven red-line rules: keep every number, date, amount and deadline; keep each condition and exception attached to the rule it modifies; never add or remove restrictive modifiers (*yalnız*, *mütləq*, *heç vaxt*, *təxminən*); add no information beyond short glossing of terms; keep vague source text vague; keep reported speech attributed to its speaker; and write in standard literary Azerbaijani. The same prompt is used in the benchmark (Section III.C), so training data and evaluation share one task definition. Under the free API tier (500 requests/day, frequent 503 overload errors) we processed 518 passages (300 legislation, 199 news, 19 banking; mean length 56.2 words), i.e. 1,554 level-specific outputs.
+
+**Prompt ablation (v4 vs. v5).** To reduce API cost we tested v5, which returns all three levels in one JSON response (one request instead of three). On the 19 pilot passages v5 produced better-separated levels (child–general character similarity 0.20 vs. 0.28; mean sentence length 7.4 / 11.5 / 14.2 vs. 8.1 / 13.9 / 13.1 words), but it compressed outputs systematically (length ratio 0.85 / 0.91 / 1.00 vs. 1.13 / 1.17 / 1.22) and tripled the number of automatically detected errors (6 vs. 2), dropping legal conditions such as "in cases defined by the Code of Administrative Offences" and inserting restrictive words absent from the source. Since preserving legal conditions is the central requirement of this work, v4 was kept despite its three-fold request cost. Generating several levels in one call thus trades meaning preservation for efficiency.
+
+**Automatic verification.** Every output is checked by an Azerbaijani rule suite (`src/checks.py`) with Azerbaijani-aware case folding (İ→i, I→ı). An output is **discarded** if it (1) loses a number present in the source, (2) loses a protected legal marker (*istisna*, *-dək*, *yalnız*, *heç vaxt*, …; *-dək* is disambiguated from verbs such as *edək/gedək*), (3) adds a restrictive modifier absent from the source, (4) contains markdown or citation artifacts, or (5) drops a reporting verb attached to a quotation. Over-long sentences (above 12 / 18 / 25 words for child / teen / general) and the loss of the intensifier *heç bir* (the negation is kept in the verb) are recorded but not discarded. Of 1,554 outputs, 149 (9.6%) were discarded (59 protected-marker losses, 47 added modifiers, 43 number losses), leaving **1,405 source–simplification pairs**.
+
+**Splits.** Splitting is done at the source-passage level (`sha1(seed+id) mod 100`, 80/10/10, seed 42), so the three simplifications of a passage never cross splits. All benchmark passages are forced into the test split (47 of 50 remain after filtering; 3 lost all levels). The final splits are train 1,082 pairs (382 passages), validation 132 (45) and test 191 (68); benchmark overlap with train/validation is zero. The dataset is far below the 10k pairs typical for fine-tuning; we attribute this to the free-tier quota and to the verification filter and treat the resulting model as a low-resource baseline.
+
+**Gold references.** Reference-based metrics require human-verified targets. Five native-speaker team members review 182 items, all 150 benchmark outputs (50 passages × 3 levels) plus 32 further test pairs, about 36 items each, with the three levels of a passage assigned to the same annotator. For each item the annotator minimally edits the Gemini output into a correct reference (missing conditions, numbers or exceptions restored; added content removed; wrong glosses fixed) and rates the original output for meaning preservation (0/1), preservation of numbers and conditions (0/1), level appropriateness (0/1) and fluency (1–5). Annotation was done without AI assistance. Because references are post-edited model outputs, reference-based scores may favour systems stylistically close to Gemini; we therefore report reference-free measures (readability, rule checks, BERTScore against the source) alongside SARI.
+
+**Limitations of the data.** All passages come from two domains plus a small banking set; the general level often stays close to the source (its mean sentence length is below the teen level in the generated data); the child level is defined by reading difficulty, not by child-appropriate content; and the news subset is licensed for non-commercial use only.
+
+**Table: Dataset statistics**
+
+| | Passages | Pairs | Legislation | News | Banking |
+|---|---|---|---|---|---|
+| Train | 382 | 1,082 | 637 | 433 | 12 |
+| Validation | 45 | 132 | 78 | 54 | 0 |
+| Test | 68 | 191 | 82 | 71 | 38 |
+| **Total** | **495** | **1,405** | 797 | 558 | 50 |
+
+(518 generated passages; 23 lost all three levels to the filter, including 3 benchmark passages, so 47 benchmark passages are in the test split.)
+
+**Table: v4 vs. v5 (19 pilot passages)**
+
+| | v4 (3 calls) | v5 (1 call, JSON) |
+|---|---|---|
+| Length ratio (child / teen / general) | 1.13 / 1.17 / 1.22 | 0.85 / 0.91 / 1.00 |
+| Mean sentence length (words) | 8.1 / 13.9 / 13.1 | 7.4 / 11.5 / 14.2 |
+| Child–general similarity | 0.28 | 0.20 |
+| Automatic errors (16 passages × 3) | 2 | 6 |
 
 ### C. Systematic LLM Benchmark and Error Taxonomy
 On a stratified pilot set of 50 complex texts (~20 legal, ~15 banking/finance, ~15 news) with pre-extracted critical elements (numbers, dates, conditions, exceptions), we evaluate commercial and open LLMs (GPT, Gemini, Claude, DeepSeek, and local open-weight models) using the exact same prompt (`v4`). Outputs are annotated under a 6-category **error taxonomy**:
