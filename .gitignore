@@ -229,6 +229,8 @@ __marimo__/
 *.ckpt
 *.safetensors
 *.bin
+*.pt
+runs/**/checkpoint-*/
 checkpoints/
 outputs/
 wandb/
