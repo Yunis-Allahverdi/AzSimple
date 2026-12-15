@@ -1,0 +1,14 @@
+{
+ "model": "Qwen/Qwen2.5-3B-Instruct",
+ "adapter": null,
+ "data": "data/benchmark/benchmark_50_sources.jsonl",
+ "run": "runs/benchmark_zeroshot_qwen3b",
+ "prompt_file": "src/prompts/v4.txt",
+ "max_new_tokens": 512,
+ "seed": 42,
+ "device": "cuda",
+ "dtype": "torch.bfloat16",
+ "do_sample": false,
+ "texts": 50,
+ "date": "2026-12-12 22:11"
+}
