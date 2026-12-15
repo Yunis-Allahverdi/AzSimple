@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-PALETTE = ["#2563EB", "#059669", "#D97706", "#DC2626", "#7C3AED", "#0891B2", "#4B5563"]
+PALETTE = ["#2563EB", "#059669", "#D97706", "#DC2626", "#7C3AED", "#0891B2", "#BE185D", "#4B5563", "#65A30D"]
 LEVELS = ["umumi", "yeniyetme", "usaq"]
 LEVEL_LABELS = {"umumi": "Ümumi (≤25)", "yeniyetme": "Yeniyetmə (≤18)", "usaq": "Uşaq (≤12)"}
 DOMAINS = ["qanun", "bank", "xeber"]
@@ -230,7 +230,8 @@ def main():
             "GPT-6.2 Sol (High)": "GPT-6.2",
             "Gemini Neon (High)": "Gemini-Neon",
             "deepseek-chat": "DeepSeek",
-            "Qwen2.5-3B-QLoRA (pilot)": "Qwen3B-QLoRA",
+            "Qwen2.5-3B-LoRA (final)": "LoRA-Final",
+            "Qwen2.5-3B-QLoRA (pilot)": "QLoRA-Pilot",
             "Llama-3.2-3B-LoRA": "Llama3B-LoRA",
             "Qwen2.5-3B-Instruct (ZS-50)": "ZS50:Qwen3B",
             "Qwen2.5-3B-ZeroShot": "ZS50:Qwen3B",
@@ -253,13 +254,13 @@ def main():
             s_level = ("Səviyyə Uyğunsuzluğu%", [st["rates"]["seviyyeye_uygun_deyil"] for _, st in combined])
             s_format = ("Format Səs-küyü%", [st["format_noise_rate"] for _, st in combined])
             svg4 = svg_grouped_bar(
-                "6-Kateqoriyalı Səhv Taksonomiyası: Kommersiya, QLoRA və Açıq Zero-Shot",
+                "6-Kateqoriyalı Səhv Taksonomiyası: Kommersiya, LoRA (Pilot vs Final) və Açıq Zero-Shot",
                 "Benchmark-50 (N=150/model) və Pilot-19 (ZS19, N=57/model) üzrə ciddi red-line, səviyyə və format səhv faizləri",
                 groups,
                 [s_serious, s_level, s_format],
                 y_max=100.0,
                 y_label="Səhv faizi (%)",
-                w=1040 if len(groups) >= 9 else (960 if len(groups) >= 7 else 860),
+                w=1120 if len(groups) >= 10 else (1040 if len(groups) >= 9 else (960 if len(groups) >= 7 else 860)),
             )
             (out_dir / "fig4_error_taxonomy.svg").write_text(svg4, encoding="utf-8")
 
