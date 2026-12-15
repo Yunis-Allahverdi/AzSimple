@@ -125,14 +125,15 @@ def eval_one_file(pred_path: Path, ref_recs, use_bertscore: bool, bertscore_mode
     pre_eval_path = pred_path.parent / "eval.json"
     if not use_bertscore and pre_eval_path.exists():
         pe = json.loads(pre_eval_path.read_text(encoding="utf-8"))
-        if "bertscore_vs_source" in pe.get("overall", {}):
-            out["overall"]["bertscore_vs_source"] = pe["overall"]["bertscore_vs_source"]
-        for lv in LEVELS:
-            if lv in out["by_level"] and "bertscore_vs_source" in pe.get("by_level", {}).get(lv, {}):
-                out["by_level"][lv]["bertscore_vs_source"] = pe["by_level"][lv]["bertscore_vs_source"]
-        for dom in out["by_domain"]:
-            if "bertscore_vs_source" in pe.get("by_domain", {}).get(dom, {}):
-                out["by_domain"][dom]["bertscore_vs_source"] = pe["by_domain"][dom]["bertscore_vs_source"]
+        if pe.get("overall", {}).get("count") == out["overall"]["count"]:
+            if "bertscore_vs_source" in pe.get("overall", {}):
+                out["overall"]["bertscore_vs_source"] = pe["overall"]["bertscore_vs_source"]
+            for lv in LEVELS:
+                if lv in out["by_level"] and "bertscore_vs_source" in pe.get("by_level", {}).get(lv, {}):
+                    out["by_level"][lv]["bertscore_vs_source"] = pe["by_level"][lv]["bertscore_vs_source"]
+            for dom in out["by_domain"]:
+                if "bertscore_vs_source" in pe.get("by_domain", {}).get(dom, {}):
+                    out["by_domain"][dom]["bertscore_vs_source"] = pe["by_domain"][dom]["bertscore_vs_source"]
 
     return out
 
