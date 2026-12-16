@@ -36,4 +36,13 @@ python3 src/benchmark/make_report_assets.py \
   --summary runs/benchmark_summary/summary.json \
   --out-dir report/figures
 
+echo "=== 6) Gold-a qarşı SARI (data/gold/gold.jsonl, 182 sətir) ==="
+python3 src/gold/merge_gold.py
+python3 src/benchmark/eval_all.py \
+  --ref data/gold/gold.jsonl \
+  --no-bertscore \
+  --sari-backend builtin \
+  --out-dir runs/benchmark_gold \
+  --title "AzSimple — Gold-a qarşı (SARI ref)"
+
 echo "=== HAZIRDIR ==="
