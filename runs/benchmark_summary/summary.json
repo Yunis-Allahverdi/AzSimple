@@ -1598,6 +1598,234 @@
     }
   },
   {
+    "run": "benchmark_lora_qwen3b_final",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "matched_pairs": 150,
+    "texts": 50,
+    "has_ref": false,
+    "overall": {
+      "count": 150,
+      "readability_source": {
+        "count": 150,
+        "avg_sentence_len": 30.966,
+        "avg_syllables_per_word": 2.919,
+        "long_word_ratio": 31.734,
+        "avg_word_len": 6.775
+      },
+      "readability_pred": {
+        "count": 150,
+        "avg_sentence_len": 13.686,
+        "avg_syllables_per_word": 2.866,
+        "long_word_ratio": 29.716,
+        "avg_word_len": 6.641,
+        "compression_ratio": 1.081
+      },
+      "rule_checks": {
+        "clean_rate": 40.0,
+        "missing_numbers_rate": 8.67,
+        "missing_words_rate": 9.33,
+        "added_words_rate": 0.0,
+        "long_sentence_rate": 51.33,
+        "format_noise_rate": 0.0,
+        "attribution_fail_rate": 0.0
+      },
+      "extra": {
+        "raw_format_noise_rate": 0.0,
+        "exact_copy_rate": 0.67
+      }
+    },
+    "by_level": {
+      "usaq": {
+        "count": 50,
+        "readability_source": {
+          "count": 50,
+          "avg_sentence_len": 30.966,
+          "avg_syllables_per_word": 2.919,
+          "long_word_ratio": 31.734,
+          "avg_word_len": 6.775
+        },
+        "readability_pred": {
+          "count": 50,
+          "avg_sentence_len": 10.384,
+          "avg_syllables_per_word": 2.809,
+          "long_word_ratio": 27.284,
+          "avg_word_len": 6.517,
+          "compression_ratio": 1.135
+        },
+        "rule_checks": {
+          "clean_rate": 18.0,
+          "missing_numbers_rate": 14.0,
+          "missing_words_rate": 10.0,
+          "added_words_rate": 0.0,
+          "long_sentence_rate": 76.0,
+          "format_noise_rate": 0.0,
+          "attribution_fail_rate": 0.0
+        },
+        "extra": {
+          "raw_format_noise_rate": 0.0,
+          "exact_copy_rate": 0.0
+        }
+      },
+      "yeniyetme": {
+        "count": 50,
+        "readability_source": {
+          "count": 50,
+          "avg_sentence_len": 30.966,
+          "avg_syllables_per_word": 2.919,
+          "long_word_ratio": 31.734,
+          "avg_word_len": 6.775
+        },
+        "readability_pred": {
+          "count": 50,
+          "avg_sentence_len": 14.267,
+          "avg_syllables_per_word": 2.904,
+          "long_word_ratio": 31.229,
+          "avg_word_len": 6.72,
+          "compression_ratio": 1.032
+        },
+        "rule_checks": {
+          "clean_rate": 38.0,
+          "missing_numbers_rate": 8.0,
+          "missing_words_rate": 12.0,
+          "added_words_rate": 0.0,
+          "long_sentence_rate": 48.0,
+          "format_noise_rate": 0.0,
+          "attribution_fail_rate": 0.0
+        },
+        "extra": {
+          "raw_format_noise_rate": 0.0,
+          "exact_copy_rate": 0.0
+        }
+      },
+      "umumi": {
+        "count": 50,
+        "readability_source": {
+          "count": 50,
+          "avg_sentence_len": 30.966,
+          "avg_syllables_per_word": 2.919,
+          "long_word_ratio": 31.734,
+          "avg_word_len": 6.775
+        },
+        "readability_pred": {
+          "count": 50,
+          "avg_sentence_len": 16.408,
+          "avg_syllables_per_word": 2.884,
+          "long_word_ratio": 30.636,
+          "avg_word_len": 6.687,
+          "compression_ratio": 1.077
+        },
+        "rule_checks": {
+          "clean_rate": 64.0,
+          "missing_numbers_rate": 4.0,
+          "missing_words_rate": 6.0,
+          "added_words_rate": 0.0,
+          "long_sentence_rate": 30.0,
+          "format_noise_rate": 0.0,
+          "attribution_fail_rate": 0.0
+        },
+        "extra": {
+          "raw_format_noise_rate": 0.0,
+          "exact_copy_rate": 2.0
+        }
+      }
+    },
+    "by_domain": {
+      "bank": {
+        "count": 45,
+        "readability_source": {
+          "count": 45,
+          "avg_sentence_len": 37.809,
+          "avg_syllables_per_word": 2.863,
+          "long_word_ratio": 30.751,
+          "avg_word_len": 6.67
+        },
+        "readability_pred": {
+          "count": 45,
+          "avg_sentence_len": 13.19,
+          "avg_syllables_per_word": 2.797,
+          "long_word_ratio": 28.136,
+          "avg_word_len": 6.484,
+          "compression_ratio": 1.069
+        },
+        "rule_checks": {
+          "clean_rate": 35.56,
+          "missing_numbers_rate": 17.78,
+          "missing_words_rate": 6.67,
+          "added_words_rate": 0.0,
+          "long_sentence_rate": 51.11,
+          "format_noise_rate": 0.0,
+          "attribution_fail_rate": 0.0
+        },
+        "extra": {
+          "raw_format_noise_rate": 0.0,
+          "exact_copy_rate": 0.0
+        }
+      },
+      "qanun": {
+        "count": 60,
+        "readability_source": {
+          "count": 60,
+          "avg_sentence_len": 37.066,
+          "avg_syllables_per_word": 3.075,
+          "long_word_ratio": 34.088,
+          "avg_word_len": 7.128
+        },
+        "readability_pred": {
+          "count": 60,
+          "avg_sentence_len": 14.545,
+          "avg_syllables_per_word": 3.0,
+          "long_word_ratio": 32.061,
+          "avg_word_len": 6.965,
+          "compression_ratio": 1.108
+        },
+        "rule_checks": {
+          "clean_rate": 41.67,
+          "missing_numbers_rate": 6.67,
+          "missing_words_rate": 10.0,
+          "added_words_rate": 0.0,
+          "long_sentence_rate": 48.33,
+          "format_noise_rate": 0.0,
+          "attribution_fail_rate": 0.0
+        },
+        "extra": {
+          "raw_format_noise_rate": 0.0,
+          "exact_copy_rate": 0.0
+        }
+      },
+      "xeber": {
+        "count": 45,
+        "readability_source": {
+          "count": 45,
+          "avg_sentence_len": 15.988,
+          "avg_syllables_per_word": 2.767,
+          "long_word_ratio": 29.579,
+          "avg_word_len": 6.409
+        },
+        "readability_pred": {
+          "count": 45,
+          "avg_sentence_len": 13.036,
+          "avg_syllables_per_word": 2.756,
+          "long_word_ratio": 28.17,
+          "avg_word_len": 6.366,
+          "compression_ratio": 1.058
+        },
+        "rule_checks": {
+          "clean_rate": 42.22,
+          "missing_numbers_rate": 2.22,
+          "missing_words_rate": 11.11,
+          "added_words_rate": 0.0,
+          "long_sentence_rate": 55.56,
+          "format_noise_rate": 0.0,
+          "attribution_fail_rate": 0.0
+        },
+        "extra": {
+          "raw_format_noise_rate": 0.0,
+          "exact_copy_rate": 2.22
+        }
+      }
+    }
+  },
+  {
     "run": "benchmark_zeroshot_qwen3b",
     "model": "Qwen/Qwen2.5-3B-Instruct",
     "matched_pairs": 150,

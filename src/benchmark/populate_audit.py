@@ -251,7 +251,9 @@ def audit_run(run_dir: Path, sources_map: dict, out_dir: Path):
                         break
 
                 model_label = r.get("model", run_name)
-                if run_name == "benchmark_lora_qwen3b":
+                if run_name == "benchmark_lora_qwen3b_final":
+                    model_label = "Qwen2.5-3B-LoRA (final)"
+                elif run_name == "benchmark_lora_qwen3b":
                     model_label = "Qwen2.5-3B-QLoRA (pilot)"
                 elif run_name == "benchmark_lora_llama3b":
                     model_label = "Llama-3.2-3B-QLoRA"
@@ -316,6 +318,7 @@ def main():
         "benchmark_gpt-6.2-sol-high",
         "benchmark_gemini-neon-high",
         "benchmark_deepseek-chat",
+        "benchmark_lora_qwen3b_final",
         "benchmark_lora_qwen3b",
         "benchmark_lora_llama3b",
         "benchmark_zeroshot_qwen3b",

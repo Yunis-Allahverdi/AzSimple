@@ -28,21 +28,22 @@
 
 ---
 
-## Slayd 4 — Benchmark Nəticələri + Real Səhv Misalları (Hissə 3 · İlahə) ✅ Yenilənib *(GPU BERTScore + Zero-Shot vs QLoRA daxildir)*
+## Slayd 4 — Benchmark Nəticələri + Real Səhv Misalları (Hissə 3 · İlahə) ✅ Yenilənib *(Yekun 1,082-cütlük LoRA daxildir)*
 
 **Başlıq:** Hazır modellər Azərbaycanca hüquqi və bank mətnlərində harada səhv edir?
-- **Benchmark-50** (20 `qanun` + 15 real 2026 `bank` [ABB / Rabitabank / PAŞA Bank] + 15 `xəbər`; **0% train/val sızması**; eyni `v4` prompt × 3 səviyyə = **150 çıxış/model**) + **Pilot-19** (4 açıq zero-shot model = 228 çıxış; **cəmi 978 audit edilmiş çıxış**):
-  - **Tier 1 (High-Reasoning Kommersiya):** `Gemini Neon (High)` **93.3% təmiz** · `68.0%` səviyyə · `0.7%` ciddi səhv · `BS(src) 93.26` | `GPT-6.2 Sol (High)` **91.3% təmiz** · `66.7%` səviyyə · `0.0%` ciddi səhv · `BS(src) 91.68` (`uşaq`: `8.6` söz/cümlə).
-  - **Tier 2 (Standart Kommersiya API):** `Gemini 3.1 Flash-Lite` **68.0% təmiz** | `deepseek-chat` **38.0% təmiz** · `40.7%` səviyyə · `BS(src) 95.82` · **`11.3%` ciddi red-line səhvi** (`bank`-da **`17.8%`**, `uşaq`-da **`22.0%`**).
-  - **Eyni Benchmark-50 üzərində Zero-Shot → QLoRA sıçrayışı (`Qwen2.5-3B`):**
-    - *Zero-Shot (`v4`, A100 MIG):* **14.0% təmiz** · **86.0% format səs-küyü** · **54.7% ciddi səhv** · səviyyə sırası tərs (`uşaq 13.6 > ümumi 11.0`) · `BS(src) 95.03`.
-    - *4-bit QLoRA Pilot (cəmi 387 cüt):* **26.0% təmiz (~1.9×)** · **Format `86.0% → 0.0%`** · **Ciddi səhv `54.7% → 10.0%` (5.5× azalma)** · `BS(src) 96.18` · monoton sıra bərpa olunub (`15.9 < 19.0 < 19.5`)!
-  - **Əsas Track 2 tapıntısı:** Bütün modellər üçün ən çətin domen **`bank`** (`Gemini`: `82.2%`, `GPT`: `86.7%`, `DeepSeek`: `24.4%`, `QLoRA`: `17.8%`, `ZS-Qwen3B`: `4.4%`) və ən riskli səviyyə **`uşaq`**dır.
+- **Benchmark-50** (20 `qanun` + 15 real 2026 `bank` [ABB / Rabitabank / PAŞA Bank] + 15 `xəbər`; **0% train/val sızması**; **150 çıxış/model**) + **Pilot-19** (4 açıq zero-shot = 228 çıxış; **cəmi 1,128 audit edilmiş çıxış**):
+  - **Tier 1 (High-Reasoning Kommersiya):** `Gemini Neon (High)` **93.3% təmiz** · `68.0%` səviyyə · `0.7%` ciddi səhv · `BS(src) 93.26` | `GPT-6.2 Sol (High)` **91.3% təmiz** · `66.7%` səviyyə · `0.0%` ciddi səhv · `BS(src) 91.68`.
+  - **Tier 2 (Standart Kommersiya API):** `Gemini 3.1 Flash-Lite` **68.0% təmiz** | `deepseek-chat` **38.0% təmiz** · `40.7%` səviyyə · `BS(src) 95.82` · `70.0%` ümumi səhv (`bank`-da **`24.4%` təmiz**).
+  - **Eyni Benchmark-50 üzərində 3-mərhələli Lokal `Qwen2.5-3B` artımı (`0 → 387 → 1,082` cüt):**
+    - *Zero-Shot (`v4`):* **14.0% təmiz** · **86.0% format səs-küyü** · **96.7% ümumi səhv** · sıra tərs (`uşaq 13.6 > ümumi 11.0`).
+    - *Pilot QLoRA (387 cüt):* **26.0% təmiz** · **Format `0.0%`** · **82.0% ümumi səhv** · sıra bərpa (`15.9 < 19.0 < 19.5`).
+    - ***Yekun `bf16` LoRA (1,082 cüt, `ckpt-204`, `dev_loss=0.7129`):*** **40.0% təmiz** *(kommersiya `deepseek-chat`-i `38.0%` üstələdi! `bank`-da `35.6%` vs `24.4%`)* · **64.0% ümumi səhv** · **Format `0.0%`**, `"Açıqlama:"` `0/150` · **bütün 3 səviyyə hədəf limitdə** (`uşaq 10.4` ≤12 · `yeniyetmə 14.3` ≤18 · `ümumi 16.4` ≤25)! *(Qalan trade-off: `8.7%` rəqəm / `9.3%` qorunan söz itkisi — əsasən `bank` və `uşaq`.)*
+  - **Əsas Track 2 tapıntısı:** Bütün modellər üçün ən çətin domen **`bank`** (`GPT 86.7%`, `Gemini 82.2%`, `LoRA Final 35.6%`, `DeepSeek 24.4%`, `ZS-Qwen3B 4.4%`) və ən riskli səviyyə **`uşaq`**dır.
 - **Təqdimat üçün 3 ən təsirli real səhv misalı** (`data/benchmark/top10_errors.md` + `report/figures/fig4_error_taxonomy.svg`):
   1. **İstisnanın tərsinə çevrilməsi (`Llama-3.2-3B`, Əmək Məc. m.16):** *"müvafiq işi olmadığı"* → ***"yox deyil"*** (ikiqat inkarla hüquqi şərt 180° çevrilib); `gemma-2-2b` isə **"yolverilməzdir"** hökmünü tam silib.
   2. **Yanlış maliyyə tərifi və bənd itkisi (`deepseek-chat`, ABB bənd 27.16 & 27.18):** *güzəşt müddəti* (faizsiz dövr) → ***"kreditin qaytarılması üçün əlavə vaxt"***; `27.15/27.16` bənd nömrələri silinib, *"həmin bənddə"* istinadı boşda qalıb.
   3. **Hüquqi müddət və şərt itkisi (`deepseek-chat`, PAŞA Bank bənd 4.3 & Rabitabank 4.45):** məcburi *"7 iş günündən gec olmayaraq"* bildiriş → qeyri-müəyyən *"gecikmədən"* + *"7 iş günü içində"* türk kalkası; 30 günlük imtina istisnasına icazəsiz *"yalnız"* əlavəsi.
-- `[TBD: Yekun 1,082-cütlük LoRA + Gold SARI + 50-çıxış insan razılığı % əlavə olunacaq]`
+- `[TBD: Sabah Gold SARI(ref) + BERTScore(ref) ("GPT-nin %-i") və 50-çıxış insan razılığı % əlavə olunacaq]`
 
 ---
 

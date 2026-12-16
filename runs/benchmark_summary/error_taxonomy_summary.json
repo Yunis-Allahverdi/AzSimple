@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:01:30",
+  "generated_at": "2026-12-15T16:08:35",
   "suites": {
     "benchmark50": {
       "overall": {
@@ -68,6 +68,28 @@
           "format_noise_rate": 86.0,
           "any_error_rate": 96.7,
           "serious_error_rate": 54.7
+        },
+        "Qwen2.5-3B-LoRA (final)": {
+          "count": 150,
+          "rates": {
+            "mena_itkisi": 0.0,
+            "sert_istisna_atilib": 9.3,
+            "reqem_tarix_sehvi": 8.7,
+            "halusinasiya": 0.0,
+            "seviyyeye_uygun_deyil": 56.7,
+            "dil_sehvi_kalka": 0.0
+          },
+          "counts": {
+            "mena_itkisi": 0,
+            "sert_istisna_atilib": 14,
+            "reqem_tarix_sehvi": 13,
+            "halusinasiya": 0,
+            "seviyyeye_uygun_deyil": 85,
+            "dil_sehvi_kalka": 0
+          },
+          "format_noise_rate": 0.0,
+          "any_error_rate": 64.0,
+          "serious_error_rate": 18.0
         },
         "Qwen2.5-3B-QLoRA (pilot)": {
           "count": 150,
@@ -182,6 +204,28 @@
             "any_error_rate": 100.0,
             "serious_error_rate": 46.7
           },
+          "Qwen2.5-3B-LoRA (final)": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 6.7,
+              "reqem_tarix_sehvi": 17.8,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 55.6,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 3,
+              "reqem_tarix_sehvi": 8,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 25,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 68.9,
+            "serious_error_rate": 24.4
+          },
           "Qwen2.5-3B-QLoRA (pilot)": {
             "count": 45,
             "rates": {
@@ -294,6 +338,28 @@
             "any_error_rate": 93.3,
             "serious_error_rate": 68.3
           },
+          "Qwen2.5-3B-LoRA (final)": {
+            "count": 60,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 10.0,
+              "reqem_tarix_sehvi": 6.7,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 53.3,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 6,
+              "reqem_tarix_sehvi": 4,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 32,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 60.0,
+            "serious_error_rate": 16.7
+          },
           "Qwen2.5-3B-QLoRA (pilot)": {
             "count": 60,
             "rates": {
@@ -405,6 +471,28 @@
             "format_noise_rate": 86.7,
             "any_error_rate": 97.8,
             "serious_error_rate": 44.4
+          },
+          "Qwen2.5-3B-LoRA (final)": {
+            "count": 45,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 11.1,
+              "reqem_tarix_sehvi": 2.2,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 62.2,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 5,
+              "reqem_tarix_sehvi": 1,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 28,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 64.4,
+            "serious_error_rate": 13.3
           },
           "Qwen2.5-3B-QLoRA (pilot)": {
             "count": 45,
@@ -520,6 +608,28 @@
             "any_error_rate": 100.0,
             "serious_error_rate": 58.0
           },
+          "Qwen2.5-3B-LoRA (final)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 10.0,
+              "reqem_tarix_sehvi": 14.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 78.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 5,
+              "reqem_tarix_sehvi": 7,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 39,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 84.0,
+            "serious_error_rate": 24.0
+          },
           "Qwen2.5-3B-QLoRA (pilot)": {
             "count": 50,
             "rates": {
@@ -632,6 +742,28 @@
             "any_error_rate": 96.0,
             "serious_error_rate": 56.0
           },
+          "Qwen2.5-3B-LoRA (final)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 12.0,
+              "reqem_tarix_sehvi": 8.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 50.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 6,
+              "reqem_tarix_sehvi": 4,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 25,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 62.0,
+            "serious_error_rate": 20.0
+          },
           "Qwen2.5-3B-QLoRA (pilot)": {
             "count": 50,
             "rates": {
@@ -743,6 +875,28 @@
             "format_noise_rate": 92.0,
             "any_error_rate": 94.0,
             "serious_error_rate": 50.0
+          },
+          "Qwen2.5-3B-LoRA (final)": {
+            "count": 50,
+            "rates": {
+              "mena_itkisi": 0.0,
+              "sert_istisna_atilib": 6.0,
+              "reqem_tarix_sehvi": 4.0,
+              "halusinasiya": 0.0,
+              "seviyyeye_uygun_deyil": 42.0,
+              "dil_sehvi_kalka": 0.0
+            },
+            "counts": {
+              "mena_itkisi": 0,
+              "sert_istisna_atilib": 3,
+              "reqem_tarix_sehvi": 2,
+              "halusinasiya": 0,
+              "seviyyeye_uygun_deyil": 21,
+              "dil_sehvi_kalka": 0
+            },
+            "format_noise_rate": 0.0,
+            "any_error_rate": 46.0,
+            "serious_error_rate": 10.0
           },
           "Qwen2.5-3B-QLoRA (pilot)": {
             "count": 50,
