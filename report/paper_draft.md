@@ -92,6 +92,83 @@ All commercial and local models are evaluated through a single reproducible suit
 
 ---
 
+## IV. Results
+
+All systems are evaluated on Benchmark-50 (50 source passages × 3 target levels = 150 outputs per system; 15 bank, 20 legal and 15 news passages), which has zero overlap with the training data. The local model is `Qwen2.5-3B-Instruct` with a LoRA adapter trained on all 1,082 training pairs (132 validation pairs) for 3 epochs on a Kaggle T4 GPU (271.5 min). Validation loss fell from 0.750 to 0.715 to 0.713 across epochs, and we use the best checkpoint (`checkpoint-204`, epoch 3). All local outputs use greedy decoding (seed 42). Our primary metric is **Clean%**: the share of outputs that pass every automatic red-line check in `src/checks.py` (no dropped number or date, no dropped protected legal word, no added forbidden word, every sentence within the level's length limit, no format noise).
+
+### A. Overall Comparison
+
+**Table IV — Benchmark-50, all levels (N = 150 per system).** Num! / Word! = outputs that drop a number or a protected word. Serious / Any = human-audited error rates from the 6-category taxonomy (Section III.C). Len = output/source word ratio.
+
+| System | Train pairs | Avg sent. (words) | Len | Clean% | Num!% | Word!% | Format!% | Copy% | Serious% | Any% |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Identity (copy source) | — | 31.0 | 1.00 | 11.3 | 0.0 | 0.0 | 0.0 | 100.0 | — | — |
+| Qwen2.5-3B zero-shot | 0 | 11.9 | 1.19 | 14.0 | 6.0 | 4.0 | 86.0 | 0.7 | 54.7 | 96.7 |
+| Qwen2.5-3B QLoRA (pilot) | 387 | 18.1 | 1.00 | 26.0 | 5.3 | 4.0 | 0.0 | 2.7 | 10.0 | 82.0 |
+| **Qwen2.5-3B LoRA (final)** | **1,082** | **13.7** | **1.08** | **40.0** | **8.7** | **9.3** | **0.0** | **0.7** | **18.0** | **64.0** |
+| DeepSeek-chat | — | 14.4 | 1.08 | 38.0 | 0.7 | 2.7 | 0.0 | 2.0 | 11.3 | 70.0 |
+| Gemini 3.1 Flash-Lite (teacher) | — | 10.9 | 1.05 | 68.0 | 2.0 | 7.3 | 0.0 | 0.0 | — | — |
+| GPT-6.2 Sol (High) | — | 10.9 | 1.32 | 91.3 | 0.0 | 1.3 | 0.0 | 0.0 | 0.0 | 8.7 |
+| Gemini Neon (High) | — | 12.3 | 1.22 | 93.3 | 0.0 | 0.7 | 0.0 | 0.0 | 0.7 | 8.0 |
+
+Fine-tuning has a large effect. Clean% grows from 14.0% (zero-shot) to 26.0% (387 pairs) to 40.0% (1,082 pairs). Format noise, which made 86% of zero-shot outputs unusable (meta-comments, explanations, the `"Açıqlama:"` prefix), falls to 0/150. Hallucination falls from 48.0% to 0.0%. The final local model reaches **44% of GPT-6.2's Clean%** (40.0 / 91.3) and 59% of its own teacher's (40.0 / 68.0).
+
+The final model's Clean% is close to DeepSeek-chat's (40.0% vs. 38.0%). This difference equals three outputs out of 150 and should not be read as the local model being better. The two systems fail in different ways. DeepSeek mostly misses the target level (66.7% level errors) and hallucinates more (8.0%). Our model keeps the level better but drops numbers (8.7% vs. 0.7%) and legal conditions (9.3% vs. 4.0%), which leads to a higher serious-error rate (18.0% vs. 11.3%).
+
+The two frontier models remain far ahead: 91–93% clean outputs with almost no serious errors. Their main remaining issue is level mismatch (8–9%).
+
+### B. Readability Level Control
+
+**Table V — Results by target level (average sentence length in words / Clean%).** Length limits: child ≤12, teen ≤18, general ≤25.
+
+| System | uşaq (child) | yeniyetmə (teen) | ümumi (general) |
+|---|---|---|---|
+| Qwen2.5-3B zero-shot | 13.6 / 0.0 | 11.2 / 6.0 | 11.0 / 36.0 |
+| Qwen2.5-3B QLoRA (pilot) | 15.9 / 4.0 | 19.0 / 24.0 | 19.5 / 50.0 |
+| **Qwen2.5-3B LoRA (final)** | **10.4 / 18.0** | **14.3 / 38.0** | **16.4 / 64.0** |
+| DeepSeek-chat | 11.4 / 20.0 | 15.5 / 32.0 | 16.2 / 62.0 |
+| Gemini 3.1 Flash-Lite (teacher) | 8.4 / 54.0 | 12.1 / 66.0 | 12.2 / 84.0 |
+| GPT-6.2 Sol (High) | 8.6 / 86.0 | 11.7 / 90.0 | 12.5 / 98.0 |
+| Gemini Neon (High) | 9.6 / 90.0 | 13.1 / 92.0 | 14.3 / 98.0 |
+
+The zero-shot model reverses the level order: its "child" outputs have the longest sentences. The pilot restores the correct order but stays above the length limits. The final model is the first local system with all three levels inside their limits and in the correct order (10.4 < 14.3 < 16.4). Every system shows the same pattern: the harder the simplification, the lower the clean rate. For our model the child level is the hardest (18.0% clean). It also has the highest number-loss rate (14.0%, compared with 8.0% for teen and 4.0% for general), because the model shortens sentences by dropping details instead of splitting them. The readability classifier (Section III.E) puts 66.7% of GPT outputs and 68.0% of Gemini Neon outputs in the requested level. We did not run it on the final LoRA outputs.
+
+### C. Domain Analysis
+
+**Table VI — Clean% by domain.**
+
+| System | bank (45) | qanun (60) | xəbər (45) |
+|---|---:|---:|---:|
+| Qwen2.5-3B zero-shot | 4.4 | 13.3 | 24.4 |
+| Qwen2.5-3B QLoRA (pilot) | 17.8 | 28.3 | 31.1 |
+| **Qwen2.5-3B LoRA (final)** | **35.6** | **41.7** | **42.2** |
+| DeepSeek-chat | 24.4 | 40.0 | 48.9 |
+| Gemini 3.1 Flash-Lite (teacher) | 57.8 | 71.7 | 73.3 |
+| GPT-6.2 Sol (High) | 86.7 | 93.3 | 93.3 |
+| Gemini Neon (High) | 82.2 | 98.3 | 97.8 |
+
+Banking clauses are the hardest domain for every system. Going from 387 to 1,082 training pairs doubled the local model's bank Clean% (17.8% → 35.6%). However, the bank domain also has the highest number-loss rate for this model (17.8% of outputs) and its highest serious-error rate (24.4%). Banking texts are dense with amounts, rates and dates, and only a small part of our training data comes from banking. A 3B model trained on this data is not yet safe for banking documents without a post-generation number check.
+
+### D. Reference-Based Evaluation (SARI)
+
+The gold set contains 182 human-reviewed references (5 annotators, one annotator per item). It covers all 150 Benchmark-50 items. Annotators edited 64 of the 182 teacher outputs (35.2%) and accepted the rest unchanged.
+
+**Table VII — SARI against the gold reference (Benchmark-50, N = 150, single reference).**
+
+| System | SARI |
+|---|---:|
+| Qwen2.5-3B zero-shot | 40.7 |
+| Qwen2.5-3B QLoRA (pilot) | 43.9 |
+| **Qwen2.5-3B LoRA (final)** | **46.1** |
+| Identity (copy source) | 49.4 |
+| GPT-6.2 Sol (High) | 51.7 |
+| Gemini Neon (High) | 53.4 |
+| DeepSeek-chat | 54.9 |
+
+SARI rises steadily with fine-tuning (40.7 → 43.9 → 46.1). However, SARI does not separate the systems well in our setting: copying the source unchanged scores 49.4, above our model and close to GPT-6.2 (51.7). There are two reasons. Each item has only one reference, and that reference is usually the teacher's own fairly conservative output. We therefore leave the teacher out of Table VII (its SARI is 96.2 because most references are its own outputs). We also do not report a "% of GPT" figure based on SARI, and we treat Clean% and the human error audit as our main evidence. We did not compute BERTScore against the reference.
+
+---
+
 ## References (Key Citations)
 [1] L. Martin et al., "Controllable Sentence Simplification," *LREC*, 2020.  
 [2] H. Saggion et al., "Findings of the TSAR-2022 Shared Task on Multilingual Lexical Simplification," *TSAR @ EMNLP*, 2022.  
