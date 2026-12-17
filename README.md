@@ -65,9 +65,9 @@ python src/local_model/train_lora.py --model Qwen/Qwen2.5-3B-Instruct --train da
 
 **4. Demo** (Gradio, oflayn):
 ```bash
-python src/local_model/demo.py --adapter runs/lora_qwen3b/checkpoint-204
+python src/local_model/demo.py --adapter runs/lora_qwen3b
 ```
-Adapter faylları (`runs/lora_qwen3b/checkpoint-*/`) git-də deyil. Təlim komandası ilə yenidən yaradıla bilər, ya da komandadan istənə bilər.
+Yekun adapter (`checkpoint-204`, 30 MB) repodadır: `runs/lora_qwen3b/adapter_model.safetensors`. Baza model (Qwen2.5-3B-Instruct) ilk işə salmada Hugging Face-dən avtomatik yüklənir. Aralıq checkpoint-lər git-də deyil.
 
 Bütün run-lar `seed=42` ilə, greedy decoding (`do_sample=False`) ilə aparılıb.
 

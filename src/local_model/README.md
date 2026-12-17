@@ -74,7 +74,7 @@ Qeyd: Kaggle T4-də `torch` bf16 dəstəyini "var" kimi qaytardığı üçün ru
 Əvvəlki run-lar: `baseline_identity/` (qanun 23.7 söz/cümlə, 36.4% uzun söz; bank 30.9, 26.3%), `zeroshot_*` (yuxarıda), `lora_smoke_cpu/` (3 nümunə, loss 0.063 → 0.002).
 Hər run qovluğunda `params.json` və `log.jsonl` var. Adapter faylları (`*.safetensors`) git-ə yüklənmir.
 
-**Seçilmiş checkpoint:** `runs/lora_qwen3b/checkpoint-204` (ən kiçik dev loss 0.713, epoch 3; epoch 2 = 0.715, praktiki olaraq eyni).
+**Seçilmiş checkpoint:** `runs/lora_qwen3b/checkpoint-204` (ən kiçik dev loss 0.713, epoch 3; epoch 2 = 0.715, praktiki olaraq eyni). Onun adapteri repoda `runs/lora_qwen3b/adapter_model.safetensors` kimi saxlanılıb (30 MB).
 
 ## Generasiya və qiymətləndirmə (`generate_lora.py`)
 ```
@@ -105,7 +105,7 @@ Metriklər Hissə 4-ün skripti ilə hesablanır. Gold test yalnız bir dəfə, 
 ## Demo (`demo.py`)
 Gradio: mətn → səviyyə → sadə mətn + oxunaqlılıq (əvvəl → sonra). Generasiya benchmark-dakı ilə eynidir.
 ```
-python src/local_model/demo.py --adapter runs/lora_qwen3b/checkpoint-<N>          # serverdə
+python src/local_model/demo.py --adapter runs/lora_qwen3b                          # yekun adapter (repoda)
 python src/local_model/demo.py --adapter runs/lora_qwen3b/checkpoint-<N> --share  # Kaggle/Colab: ictimai link
 ```
 
