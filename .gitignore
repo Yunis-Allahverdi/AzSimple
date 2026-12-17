@@ -231,6 +231,7 @@ __marimo__/
 *.bin
 *.pt
 runs/**/checkpoint-*/
+!runs/lora_qwen3b/adapter_model.safetensors
 checkpoints/
 outputs/
 wandb/
