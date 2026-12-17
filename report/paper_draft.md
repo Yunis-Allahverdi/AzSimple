@@ -116,7 +116,7 @@ All systems are evaluated on Benchmark-50 (50 source passages × 3 target levels
 
 ### A. Overall Comparison
 
-**Table IV — Benchmark-50, all levels (N = 150 per system).** Num! / Word! = outputs that drop a number or a protected word. Serious / Any = human-audited error rates from the 6-category taxonomy (Section III.C). Len = output/source word ratio.
+**Table IV — Benchmark-50, all levels (N = 150 per system).** Num! / Word! = outputs that drop a number or a protected word. Serious / Any = hybrid-audited error rates from the 6-category taxonomy (Section III.C; deterministic rule/heuristic screening across all 1,128 outputs combined with manual review of flagged cases and 19 verified overrides). Len = output/source word ratio.
 
 | System | Train pairs | Avg sent. (words) | Len | Clean% | Num!% | Word!% | Format!% | Copy% | Serious% | Any% |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -183,7 +183,7 @@ The gold set contains 182 human-reviewed references (5 annotators, one annotator
 | Gemini Neon (High) | 53.4 |
 | DeepSeek-chat | 54.9 |
 
-SARI rises steadily with fine-tuning (40.7 → 43.9 → 46.1). However, SARI does not separate the systems well in our setting: copying the source unchanged scores 49.4, above our model and close to GPT-6.2 (51.7). There are two reasons. Each item has only one reference, and that reference is usually the teacher's own fairly conservative output. We therefore leave the teacher out of Table VII (its SARI is 96.2 because most references are its own outputs). We also do not report a "% of GPT" figure based on SARI, and we treat Clean% and the human error audit as our main evidence. We did not compute BERTScore against the reference.
+SARI rises steadily with fine-tuning (40.7 → 43.9 → 46.1). However, SARI does not separate the systems well in our setting: copying the source unchanged scores 49.4, above our model and close to GPT-6.2 (51.7). There are two reasons. Each item has only one reference, and that reference is usually the teacher's own fairly conservative output. We therefore leave the teacher out of Table VII (its SARI is 96.2 because most references are its own outputs). We also do not report a "% of GPT" figure based on SARI, and we treat Clean% and the hybrid error-taxonomy audit as our main evidence. We did not compute BERTScore against the reference.
 
 ---
 
@@ -195,9 +195,9 @@ With about one thousand pairs, the 3B model learns the *form* of the task well: 
 The student is also limited by its teacher. It is trained on filtered outputs of Gemini 3.1 Flash-Lite, which itself reaches only 68.0% Clean% on Benchmark-50. Our model reaches 59% of that. To get significantly closer to GPT-level quality, the training data would have to come from a stronger teacher or from human-written simplifications, not only from more teacher outputs.
 
 ### B. Evaluation Limitations
-- **SARI.** Each item has a single reference, and 65% of the references are teacher outputs accepted without edits. In this setting SARI does not discriminate between systems: the copy baseline (49.4) scores above our model (46.1) and close to GPT-6.2 (51.7) (Section IV.D). We report SARI for completeness but base our conclusions on Clean% and the human audit.
+- **SARI.** Each item has a single reference, and 65% of the references are teacher outputs accepted without edits. In this setting SARI does not discriminate between systems: the copy baseline (49.4) scores above our model (46.1) and close to GPT-6.2 (51.7) (Section IV.D). We report SARI for completeness but base our conclusions on Clean% and the hybrid error-taxonomy audit.
 - **Gold annotation.** Each item was reviewed by one annotator, so we cannot report inter-annotator agreement (e.g., Cohen's κ). Annotator strictness also varied widely: the number of edited items per annotator ranged from 0 to 28 out of about 36. The gold set therefore partly reflects who reviewed which items.
-- **Automatic checks.** Clean% catches surface red-line violations (lost numerals, lost protected words, sentence length, format noise). It cannot see a condition that was paraphrased away, which is why we pair it with the human error audit.
+- **Automatic checks.** Clean% catches surface red-line violations (lost numerals, lost protected words, sentence length, format noise). It cannot see a condition that was paraphrased away, which is why we pair it with the hybrid error-taxonomy audit and manual Top-10 failure analysis.
 - **Collection protocol.** API systems (DeepSeek, Gemini Flash-Lite) and local models received one request per level. The two web-chat systems (GPT-6.2, Gemini Neon) were queried in fresh sessions with five passages × three levels per chat, so they could see all three target levels together. This may give them a small advantage in separating the levels.
 - **Missing measures.** BERTScore against the gold reference and the level classifier were not run on the final LoRA outputs because of time constraints. All results come from a single training run (seed 42), so we cannot report variance across seeds.
 
@@ -211,7 +211,7 @@ Simplified legal or financial text is not legal or financial advice. Even the be
 We presented AzSimple, the first dataset, benchmark and local model for readability-controlled text simplification in Azerbaijani. Frontier LLMs already simplify Azerbaijani legal, banking and news text at three reading levels with very few serious errors. A 3B model fine-tuned on 1,082 synthetic pairs runs offline and learns level control and output format. It reaches 44% of GPT-6.2's clean rate but still drops numbers and conditions too often for unsupervised use in high-stakes domains. Two directions follow most directly from our results: verification-guided generation (checking every output against the source's numbers and legal markers, and regenerating it on failure) and multi-reference gold data with double annotation, which would make reference-based metrics meaningful. We release our code, prompts, checks and evaluation outputs to support future work on Azerbaijani and other low-resource Turkic languages.
 
 ## AI Use Disclosure
-LLMs were used in three roles. (1) **As a data teacher:** Gemini 3.1 Flash-Lite generated all parallel simplifications (Section III.B). (2) **As evaluated systems:** GPT-6.2, Gemini Neon, DeepSeek-chat and Gemini Flash-Lite (Section IV). (3) **As assistants:** team members used AI assistants (Claude, ChatGPT, Gemini, DeepSeek, Kimi) to write and debug code and to draft and edit text. Every number in this paper is produced by scripts in the repository (`runs/`, `src/eval/`, `src/benchmark/`), and the authors reviewed all text. Gold references and the error audit were produced by team members.
+LLMs were used in three roles. (1) **As a data teacher:** Gemini 3.1 Flash-Lite generated all parallel simplifications (Section III.B). (2) **As evaluated systems:** GPT-6.2, Gemini Neon, DeepSeek-chat and Gemini Flash-Lite (Section IV). (3) **As assistants:** team members used AI assistants (Claude, ChatGPT, Gemini, DeepSeek, Kimi) to write and debug code and to draft and edit text. Every number in this paper is produced by scripts in the repository (`runs/`, `src/eval/`, `src/benchmark/`), and the authors reviewed all text. Gold references (182 items) were reviewed by all five team members, and the 6-category error audit combined deterministic Python screening (`src/benchmark/populate_audit.py`) with manual review of flagged outputs and Top-10 failure cases.
 
 ---
 

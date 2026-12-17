@@ -3,7 +3,7 @@
 > **Author:** İlahə (Hissə 3 · Benchmark)  
 > **Target Section:** Section IV-A / IV-B of the IEEE paper (`report/paper_draft.md`)  
 > **Reproducibility:** Generated from raw unmodified outputs via `bash scripts/reproduce_benchmark.sh` (`seed=42`, prompt `v4`).  
-> **Pending Plug-ins:** `[TBD: Gold-Test SARI(ref) & BERTScore(ref) + "X% of GPT"]`, `[TBD: GPU BS(src) & level_eval.json for Final LoRA]`, and `[TBD: 50-Item Human Agreement % / Cohen's κ]`.
+> **Status:** Complete (`runs/benchmark_summary/summary.md`, `runs/benchmark_gold/summary.md`, `runs/benchmark_summary/error_taxonomy_summary.md`); integrated into `report/paper_draft.md` Section IV. Optional future work: `BERTScore(ref)`, `level_eval.json` for Final LoRA, and scoring `data/benchmark/human_audit_50.csv`.
 
 ---
 
@@ -36,17 +36,19 @@ Table I summarizes GPU `BERTScore(src)` (`xlm-roberta-base`), overall readabilit
 
 | Model | Suite (`N`) | BS(src) | Avg Sent | Long% | Auto Clean% | Raw Format!% | Level Hit% | Serious Err% | Any Err% | SARI (Gold) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| **Identity baseline** (unchanged) | Bench-50 (150) | 100.00 | 31.0 | 31.7% | 11.3% | 0.0% | 33.3% | — | — | `[TBD]` *(47.05 P19)* |
-| **Gemini Neon (High)** | Bench-50 (150) | 93.26 | 12.3 | 27.9% | **93.3%** | **0.0%** | **68.0%** | 0.7% | **8.0%** | `[TBD]` |
-| **GPT-6.2 Sol (High)** | Bench-50 (150) | 91.68 | **10.9** | 28.9% | 91.3% | **0.0%** | 66.7% | **0.0%** | 8.7% | `[TBD]` |
-| **Gemini 3.1 Flash-Lite** *(teacher API)* | Bench-50 (150) | — | **10.9** | **26.5%** | 68.0% | **0.0%** | — | — | — | `[TBD]` |
-| **Qwen2.5-3B LoRA (Final, 1,082p)**‡ | Bench-50 (150) | `[TBD]` | 13.7 | 29.7% | **40.0%** | **0.0%** | `[TBD]` | 18.0% | **64.0%** | `[TBD]` (`X%` of GPT) |
-| **DeepSeek (`deepseek-chat`)** | Bench-50 (150) | 95.82 | 14.4 | 28.7% | 38.0% | **0.0%** | 40.7% | 11.3% | 70.0% | `[TBD]` |
-| **Qwen2.5-3B QLoRA (Pilot, 387p)**† | Bench-50 (150) | **96.18** | 18.1 | 31.8% | 26.0% | **0.0%** | 35.3% | 10.0% | 82.0% | `[TBD]` |
-| **Qwen2.5-3B-Instruct** *(Zero-Shot, v4)* | Bench-50 (150) | 95.03 | 11.9 | 30.9% | 14.0% | 86.0% | `[TBD]` | 54.7% | 96.7% | `[TBD]` *(40.91 P19)* |
+| **Identity baseline** (unchanged) | Bench-50 (150) | 100.00 | 31.0 | 31.7% | 11.3% | 0.0% | 33.3% | — | — | 49.40 |
+| **Gemini Neon (High)** | Bench-50 (150) | 93.26 | 12.3 | 27.9% | **93.3%** | **0.0%** | **68.0%** | 0.7% | **8.0%** | 53.35 |
+| **GPT-6.2 Sol (High)** | Bench-50 (150) | 91.68 | **10.9** | 28.9% | 91.3% | **0.0%** | 66.7% | **0.0%** | 8.7% | 51.68 |
+| **Gemini 3.1 Flash-Lite** *(teacher API)* | Bench-50 (150) | — | **10.9** | **26.5%** | 68.0% | **0.0%** | — | — | — | 96.20§ |
+| **Qwen2.5-3B LoRA (Final, 1,082p)**‡ | Bench-50 (150) | — | 13.7 | 29.7% | **40.0%** *(44% of GPT)* | **0.0%** | — | 18.0% | **64.0%** | 46.13 |
+| **DeepSeek (`deepseek-chat`)** | Bench-50 (150) | 95.82 | 14.4 | 28.7% | 38.0% | **0.0%** | 40.7% | 11.3% | 70.0% | **54.89** |
+| **Qwen2.5-3B QLoRA (Pilot, 387p)**† | Bench-50 (150) | **96.18** | 18.1 | 31.8% | 26.0% | **0.0%** | 35.3% | 10.0% | 82.0% | 43.91 |
+| **Qwen2.5-3B-Instruct** *(Zero-Shot, v4)* | Bench-50 (150) | 95.03 | 11.9 | 30.9% | 14.0% | 86.0% | — | 54.7% | 96.7% | 40.70 |
 | **Llama-3.2-3B-Instruct** *(Zero-Shot)* | Pilot-19 (57) | — | 26.4 | 34.8% | 14.0% | **0.0%** | — | 3.5%* | 96.5% | *(41.76 P19)* |
 | **gemma-2-2b-it** *(Zero-Shot)* | Pilot-19 (57) | — | 25.0 | 36.7% | 21.1% | 33.3% | — | 24.6% | 86.0% | *(37.36 P19)* |
 | **Qwen2.5-1.5B-Instruct** *(Zero-Shot)* | Pilot-19 (57) | — | 13.3 | 29.4% | 12.3% | 63.2% | — | 87.7% | 98.2% | *(38.67 P19)* |
+
+*§Teacher `Gemini 3.1 Flash-Lite` scores 96.20 SARI against `data/gold/gold.jsonl` because 64.8% of the 182 human-reviewed gold references are teacher outputs accepted without edits; single-reference SARI also ranks `identity` (49.40) above `LoRA Final` (46.13), so `Auto Clean%` and the 6-category hybrid error audit serve as primary metrics.*
 
 *†Pilot fine-tune on RTX 3070 Ti (8GB) using 4-bit NF4 QLoRA (`r=16, alpha=32, lr=2e-4, max_len=1024`, Epoch 2 best `dev_loss=0.8182`, checkpoint-50) on 387 initial training pairs (`12` bank).*  
 *‡Final fine-tune (`runs/lora_qwen3b`, `checkpoint-204`, `bf16` LoRA, `r=16, alpha=32, lr=2e-4, max_len=1024`, effective batch 16, 3 epochs, best `dev_loss=0.7129`) on all 1,082 training pairs / 132 validation pairs (0% Benchmark-50 leakage).*  
